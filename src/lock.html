@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>🔒 Organisers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;min-height:100dvh}
+  body{
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(212,162,58,.24), transparent 52%),
+      radial-gradient(circle at 50% 30%, #7d1335, #3a0617 65%, #22030d);
+    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:#fff;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));
+  }
+  .box{
+    width:100%;max-width:400px;text-align:center;
+    background:rgba(255,255,255,.06);backdrop-filter:blur(16px);
+    border:1px solid rgba(246,226,174,.38);border-radius:24px;
+    padding:34px 26px 26px;
+    box-shadow:0 24px 64px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .ic-ring{
+    width:72px;height:72px;margin:0 auto 14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:34px;
+    background:radial-gradient(circle, rgba(246,226,174,.22), rgba(212,162,58,.06));
+    border:1px solid rgba(246,226,174,.45);
+    box-shadow:0 0 32px rgba(212,162,58,.24);
+  }
+  h1{font-family:"Playfair Display","Noto Sans Tamil",serif;font-size:22px;font-weight:700;color:#f6e2ae;margin:0 0 6px}
+  p{margin:0 0 20px;font-size:13.5px;color:#f3dfc0;opacity:.85}
+  input[type=password]{
+    width:100%;min-height:48px;padding:12px 16px;border-radius:12px;
+    border:1px solid rgba(246,226,174,.45);background:rgba(0,0,0,.28);
+    color:#fff;font:inherit;font-size:16px;text-align:center;outline:none;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  input[type=password]:focus{border-color:#f6e2ae;box-shadow:0 0 0 3px rgba(212,162,58,.25)}
+  label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;margin:14px 0 16px;color:#f3dfc0;opacity:.9;min-height:36px;cursor:pointer}
+  button{
+    width:100%;min-height:48px;padding:12px;border:none;border-radius:12px;
+    background:linear-gradient(135deg,#f6e2ae,#d4a23a 55%,#b88425);
+    color:#320614;font:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .15s, filter .15s;
+  }
+  button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  button:disabled{opacity:.6;transform:none}
+  .err{color:#ffb8b8;font-size:13px;min-height:20px;margin-top:12px}
+  .back{display:inline-block;margin-top:14px;color:#f6e2ae;opacity:.8;font-size:13px;text-decoration:none;border-bottom:1px dashed rgba(246,226,174,.45)}
+  .back:hover{opacity:1}
+</style>
+</head>
+<body>
+<form class="box" id="f" autocomplete="off">
+  <div class="ic-ring">🪔</div>
+  <h1>Organisers Portal · ஏற்பாட்டாளர்கள்</h1>
+  <p>Enter the passphrase to unlock · கடவுச்சொல்லை உள்ளிடவும்</p>
+  <input type="password" id="pw" placeholder="••••••••••••" autofocus required>
+  <label><input type="checkbox" id="rem"> Remember on this device · இந்த சாதனத்தில் நினைவில் கொள்</label>
+  <button id="go">Unlock Portal · திற</button>
+  <div class="err" id="err"></div>
+  <a class="back" href="./index.html">← Back to Wedding Invitation · அழைப்பிதழுக்குத் திரும்பு</a>
+</form>
+<script>
+const P = { salt:'__SALT__', iv:'__IV__', iter:__ITER__, ct:'__CT__' };
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+async function derive(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return crypto.subtle.deriveBits({ name:'PBKDF2', salt:b64(P.salt), iterations:P.iter, hash:'SHA-256' }, base, 256);
+}
+async function decrypt(raw) {
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(P.iv) }, key, b64(P.ct));
+  return new TextDecoder().decode(pt);
+}
+function show(html) { document.open(); document.write(html); document.close(); }
+
+async function tryStored() {
+  for (const store of [localStorage, sessionStorage]) {
+    try {
+      const s = JSON.parse(store.getItem('wp_key') || 'null');
+      if (s && s.salt === P.salt) return show(await decrypt(b64(s.key)));
+    } catch { store.removeItem('wp_key'); }
+  }
+}
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('go'), err = document.getElementById('err');
+  btn.disabled = true; err.textContent = 'Unlocking… · திறக்கிறது…';
+  try {
+    const raw = await derive(document.getElementById('pw').value);
+    const html = await decrypt(raw);
+    const store = document.getElementById('rem').checked ? localStorage : sessionStorage;
+    store.setItem('wp_key', JSON.stringify({ salt:P.salt, key:toB64(raw) }));
+    show(html);
+  } catch {
+    err.textContent = 'Wrong password · தவறான கடவுச்சொல்';
+    btn.disabled = false;
+  }
+});
+
+if (!window.crypto || !crypto.subtle) document.getElementById('err').textContent = 'Please open this page over https.';
+else tryStored();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "wedding-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup-sheet": "node scripts/setup-sheet.mjs",
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "refresh": "node scripts/fetch.mjs && node scripts/build.mjs"
+  }
+}
+

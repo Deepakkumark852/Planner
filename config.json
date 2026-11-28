@@ -1,0 +1,34 @@
+{
+  "spreadsheetId": "1cdS4V-r6DnaxSOaBeI5l3n2gsYXZVocbl-EdB6ezxcE",
+  "title": {
+    "en": "Surya & Bhavadharani — Wedding Planner",
+    "ta": "சூர்யா & பவதாரணி — திருமண ஏற்பாடுகள்"
+  },
+  "wedding": {
+    "blessing": { "en": "Sri Rama Jayam", "ta": "ஸ்ரீ ராம ஜெயம்" },
+    "groom": { "en": "Surya M", "ta": "சூர்யா M" },
+    "groomParents": { "en": "S/o. Shri Manian V R S & Shrimathi Sowmithiri S", "ta": "திரு. மணியன் V R S & திருமதி சௌமித்திரி S அவர்களின் புதல்வன்" },
+    "bride": { "en": "Bhavadharani K M", "ta": "பவதாரணி K M" },
+    "brideParents": { "en": "D/o. Dr. Shri Murugavel K N & Shrimathi Sivagami M", "ta": "டாக்டர். திரு. முருகவேல் K N & திருமதி சிவகாமி M அவர்களின் புதல்வி" },
+    "city": "Madurai",
+    "date": "2027-02-01",
+    "muhurthamTime": "9:40 AM – 10:10 AM (Meenam Lagnam)",
+    "venue": "Kalyaani Mahal",
+    "venueAddress": "A venture of Aakash Family Club, P.R.K. Nagar, Near AIBEA \"B\" Colony, Near Pepsi, Paravai, Madurai - 625 402",
+    "venueMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kalyaani+Mahal+Paravai+Madurai+625402",
+    "hallManager": null,
+    "hallManagerPhone": null
+  },
+  "irctcAdvanceDays": 60,
+  "irctcOpenTime": "08:00",
+  "sync": {
+    "webAppUrl": "",
+    "token": ""
+  },
+  "tabs": {
+    "Train":  { "mode": "train", "direction": "onward", "from": "Chennai", "to": "Madurai" },
+    "Bus":    { "mode": "van",   "direction": "onward", "from": "Chennai", "to": "Madurai", "date": null },
+    "Hosur":  { "mode": "road",  "direction": "onward", "from": "Hosur",   "to": "Madurai", "date": "2027-01-30" },
+    "Return": { "mode": "mixed", "direction": "return", "from": "Madurai", "to": "Chennai" }
+  }
+}

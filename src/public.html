@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6d0f2e; --maroon2:#3e0619; --maroon3:#8a173d;
+    --gold:#d4a23a; --gold2:#f6e2ae; --gold-soft:#fbf2dc;
+    --cream:#fcf7ee; --card:#ffffff; --ink:#2a1812; --muted:#746054; --line:#eadbc0;
+    --shadow:0 10px 30px rgba(62,6,25,.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(212,162,58,.11), transparent 36%),
+      radial-gradient(circle at 88% 82%, rgba(109,15,46,.07), transparent 40%),
+      var(--cream);
+    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI","Nirmala UI",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .thoranam{height:7px;background:repeating-linear-gradient(90deg,#255f32 0 18px,#e5a933 18px 26px,#d94f26 26px 32px)}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 18px;background:rgba(62,6,25,.92);backdrop-filter:blur(12px);
+    color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(246,226,174,.2);
+  }
+  .topbar .brand{font-family:"Playfair Display","Noto Sans Tamil",serif;font-weight:700;color:var(--gold2);font-size:16.5px;letter-spacing:.02em}
+  .topbar .btns{display:flex;gap:8px}
+  .hbtn,a.hbtn{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(246,226,174,.38);
+    border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;min-height:36px;transition:all .18s ease;
+  }
+  .hbtn:hover,a.hbtn:hover{background:rgba(212,162,58,.24);border-color:var(--gold2);transform:translateY(-1px)}
+
+  /* Royal Invitation Hero */
+  .hero{
+    position:relative;overflow:hidden;text-align:center;color:#fff;
+    padding:46px 20px 44px;
+    background:
+      radial-gradient(circle at 50% 15%, rgba(212,162,58,.24), transparent 55%),
+      radial-gradient(circle at 50% 0%, var(--maroon3), var(--maroon) 48%, var(--maroon2));
+    border-bottom:4px solid var(--gold);
+  }
+  .hero-frame{
+    max-width:720px;margin:0 auto;padding:30px 24px;
+    border:1px solid rgba(246,226,174,.36);border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    box-shadow:0 24px 60px rgba(0,0,0,.28), inset 0 0 0 4px rgba(62,6,25,.35), inset 0 0 0 5px rgba(246,226,174,.18);
+  }
+  .blessing{color:var(--gold2);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .invite-line{font-size:14.5px;opacity:.9;max-width:520px;margin:0 auto 16px;font-weight:400}
+  .couple{
+    font-family:"Playfair Display","Noto Sans Tamil",Georgia,serif;
+    font-size:clamp(28px,6.2vw,46px);font-weight:700;line-height:1.18;margin:8px 0 6px;
+    background:linear-gradient(180deg,#fff6dc,#f0ca72 60%,#d4a23a);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 12px rgba(0,0,0,.25));
+  }
+  .amp{font-style:italic;font-weight:500;margin:0 8px;opacity:.92}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto;opacity:.85}
+  .ornament::before,.ornament::after{content:"";height:1px;width:68px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+  .parents{font-size:13.5px;color:#f8e8c8;opacity:.9;max-width:560px;margin:5px auto}
+  .date-badge{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    background:linear-gradient(135deg,#f6e2ae,#d4a23a);color:#3a0718;
+    box-shadow:0 6px 20px rgba(0,0,0,.24);
+  }
+  .countdown{
+    display:inline-flex;gap:12px;margin-top:20px;
+    background:rgba(0,0,0,.22);backdrop-filter:blur(8px);
+    border:1px solid rgba(246,226,174,.32);border-radius:16px;padding:12px 20px;
+  }
+  .cd-box{min-width:60px;padding:2px 6px}
+  .cd-box + .cd-box{border-left:1px solid rgba(246,226,174,.2)}
+  .cd-n{font-family:"Playfair Display",serif;font-size:26px;font-weight:700;color:var(--gold2);line-height:1.1}
+  .cd-l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.82;margin-top:2px}
+
+  main{max-width:820px;margin:-20px auto 0;padding:0 16px 52px;position:relative;z-index:5}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px;margin-bottom:18px;box-shadow:var(--shadow);
+    border-top:3px solid var(--gold);
+  }
+  h2{
+    font-family:"Playfair Display","Noto Sans Tamil",serif;
+    margin:0 0 14px;font-size:21px;color:var(--maroon);
+    display:flex;align-items:center;gap:8px;
+  }
+  .muted{color:var(--muted);font-size:13.5px}
+  .ev-day{margin-top:16px}
+  .ev-day:first-of-type{margin-top:4px}
+  .ev-day h3{
+    margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--maroon2);
+    background:var(--gold-soft);display:inline-block;padding:4px 12px;border-radius:999px;
+    border:1px solid var(--line);
+  }
+  .ev-list{border-left:2px solid var(--gold);margin-left:10px;padding-left:16px}
+  .ev-row{
+    position:relative;display:flex;gap:12px;align-items:flex-start;
+    padding:10px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap;
+  }
+  .ev-row::before{
+    content:"";position:absolute;left:-22px;top:16px;width:10px;height:10px;
+    border-radius:50%;background:var(--maroon);border:2px solid var(--gold);
+  }
+  .ev-row:last-child{border-bottom:none}
+  .ev-time{
+    min-width:146px;font-weight:700;color:var(--maroon);font-size:13.5px;
+    background:#fff7e6;padding:3px 10px;border-radius:8px;border:1px solid #f0dfb6;text-align:center;
+  }
+  .ev-info{flex:1;min-width:180px}
+  .ev-name{font-size:15.5px;font-weight:700;color:var(--ink)}
+  .venue-name{font-family:"Playfair Display","Noto Sans Tamil",serif;font-size:20px;font-weight:700;color:var(--maroon2)}
+  .venue-box{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:8px}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn,a.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;
+    border:1px solid var(--maroon);border-radius:12px;padding:11px 18px;
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:46px;
+    box-shadow:0 4px 14px rgba(109,15,46,.22);transition:all .18s ease;
+  }
+  .btn:hover,a.btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(109,15,46,.3)}
+  .btn.ghost,a.btn.ghost{background:#fff;color:var(--maroon);box-shadow:none}
+  .btn.ghost:hover,a.btn.ghost:hover{background:#fff8eb}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 40px}
+  footer a{color:var(--maroon);text-decoration:none;font-weight:600;border-bottom:1px dashed var(--gold)}
+  @media (max-width:640px){
+    .hero{padding:26px 12px 32px}
+    .hero-frame{padding:22px 14px;border-radius:18px}
+    .card{padding:18px 16px;border-radius:16px}
+    .btn-row .btn{flex:1;min-width:140px}
+    .ev-time{min-width:auto;width:fit-content}
+    .countdown{gap:6px;padding:10px 12px}
+    .cd-box{min-width:52px}
+  }
+</style>
+</head>
+<body>
+<div class="thoranam"></div>
+<div class="topbar">
+  <span class="brand" id="topBrand">🪔</span>
+  <div class="btns">
+    <button class="hbtn" id="langBtn"></button>
+    <a class="hbtn" id="orgBtn" href="./organiser.html">🔒 Organisers</a>
+  </div>
+</div>
+
+<div class="hero" id="hero"></div>
+<main>
+  <div class="card" id="progCard"></div>
+  <div class="card" id="venueCard"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const PUB = /*__PUBLIC_DATA__*/null;
+
+const T = {
+  en: {
+    invite: 'We cordially invite you and your family to bless the couple on the auspicious occasion of their Vivaaha Subha Muhurtham',
+    programme: 'Wedding Programme',
+    venue: 'Wedding Venue',
+    muhurtham: 'Muhurtham',
+    maps: '📍 Open in Google Maps',
+    cal: '📅 Add to Calendar',
+    share: '📤 Share Invitation',
+    organiser: '🔒 Organisers',
+    organiser_note: 'For family organisers: ',
+    organiser_link: 'Open Organiser Portal (Password Protected) →',
+    days: 'Days', hrs: 'Hrs', mins: 'Mins',
+    lang_other: 'தமிழ்',
+    with_blessings: 'We look forward to celebrating with you in Madurai!'
+  },
+  ta: {
+    invite: 'எங்கள் இல்லத் திருமண சுப முகூர்த்த வைபவத்திற்குத் தாங்கள் தங்கள் சுற்றமும் நட்பும் சூழ வருகை தந்து மணமக்களை வாழ்த்தியருள அன்புடன் அழைக்கிறோம்',
+    programme: 'திருமண நிகழ்ச்சி நிரல்',
+    venue: 'திருமண மண்டபம்',
+    muhurtham: 'முகூர்த்த நேரம்',
+    maps: '📍 Google Maps-இல் திற',
+    cal: '📅 நாட்காட்டியில் சேர்',
+    share: '📤 அழைப்பிதழைப் பகிர்',
+    organiser: '🔒 ஏற்பாட்டாளர்கள்',
+    organiser_note: 'ஏற்பாட்டாளர்களுக்கு: ',
+    organiser_link: 'ஏற்பாட்டாளர் தளம் (கடவுச்சொல் தேவை) →',
+    days: 'நாட்கள்', hrs: 'மணி', mins: 'நிமிடம்',
+    lang_other: 'English',
+    with_blessings: 'மதுரையில் உங்களை அன்புடன் வரவேற்கிறோம்!'
+  }
+};
+
+let lang = localStorage.getItem('wp_lang') || 'en';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+const loc = () => lang === 'ta' ? 'ta-IN' : 'en-IN';
+const toUTC = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const fmtDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? new Date(toUTC(iso)).toLocaleDateString(loc(), { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }) : (iso || '');
+
+function downloadICS() {
+  const W = PUB.wedding || {};
+  const dt = (W.date || '2027-02-01').replace(/-/g, '');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding//EN', 'BEGIN:VEVENT',
+    `DTSTART;TZID=Asia/Kolkata:${dt}T094000`, `DTEND;TZID=Asia/Kolkata:${dt}T110000`,
+    `SUMMARY:${(W.groom?.en || 'Surya')} & ${(W.bride?.en || 'Bhavadharani')} Wedding`,
+    `LOCATION:${(W.venue || '')}, ${(W.venueAddress || W.city || 'Madurai')}`,
+    `DESCRIPTION:Muhurtham: ${W.muhurthamTime || ''}`,
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
+  a.download = 'wedding-invitation.ics';
+  a.click();
+}
+
+function render() {
+  const W = PUB.wedding || {};
+  const g = W.groom?.[lang] || W.groom?.en || 'Surya M';
+  const b = W.bride?.[lang] || W.bride?.en || 'Bhavadharani K M';
+  document.documentElement.lang = lang === 'ta' ? 'ta' : 'en';
+  document.title = `${g} & ${b}`;
+  $('#topBrand').textContent = `🪔 ${g} & ${b}`;
+  $('#langBtn').textContent = t('lang_other');
+  $('#orgBtn').textContent = t('organiser');
+  $('#orgBtn').href = PUB.organiserUrl || './organiser.html';
+
+  let cd = '';
+  if (W.date) {
+    const target = Date.parse(`${W.date}T09:40:00+05:30`);
+    const diff = Math.max(0, target - Date.now());
+    if (diff > 0) {
+      const days = Math.floor(diff / 864e5);
+      const hrs = Math.floor((diff % 864e5) / 36e5);
+      const mins = Math.floor((diff % 36e5) / 6e4);
+      cd = `<div class="countdown">
+        <div class="cd-box"><div class="cd-n">${days}</div><div class="cd-l">${t('days')}</div></div>
+        <div class="cd-box"><div class="cd-n">${hrs}</div><div class="cd-l">${t('hrs')}</div></div>
+        <div class="cd-box"><div class="cd-n">${mins}</div><div class="cd-l">${t('mins')}</div></div>
+      </div>`;
+    }
+  }
+
+  $('#hero').innerHTML = `<div class="hero-frame">
+    <div class="blessing">உ · ${esc(W.blessing?.[lang] || W.blessing?.en || 'Sri Rama Jayam')}</div>
+    <div class="invite-line">${esc(t('invite'))}</div>
+    <div class="couple">${esc(g)} <span class="amp">&amp;</span> ${esc(b)}</div>
+    <div class="ornament">✦ 🪷 ✦</div>
+    ${W.groomParents ? `<div class="parents">${esc(W.groomParents[lang] || W.groomParents.en)}</div>` : ''}
+    ${W.brideParents ? `<div class="parents">${esc(W.brideParents[lang] || W.brideParents.en)}</div>` : ''}
+    ${W.date ? `<div><span class="date-badge">💍 ${esc(fmtDate(W.date))}${W.muhurthamTime ? ' · ' + esc(W.muhurthamTime) : ''}</span></div>` : ''}
+    ${cd}
+  </div>`;
+
+  const evs = PUB.events || [];
+  const byDate = new Map();
+  evs.forEach(ev => { const k = ev.date || ''; if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(ev); });
+  let ph = `<h2>🪔 ${t('programme')}</h2>`;
+  for (const [d, list] of byDate.entries()) {
+    ph += `<div class="ev-day">${d ? `<h3>📅 ${esc(fmtDate(d))}</h3>` : ''}<div class="ev-list">`;
+    for (const ev of list) {
+      const nm = lang === 'ta' ? (ev.nameTa || ev.nameEn) : (ev.nameEn || ev.nameTa);
+      const sub = lang === 'ta' ? (ev.nameTa && ev.nameEn ? ev.nameEn : '') : (ev.nameTa || '');
+      ph += `<div class="ev-row">
+        <div class="ev-time">🕒 ${esc(ev.time || '')}</div>
+        <div class="ev-info"><div class="ev-name">${esc(nm)}${sub ? ` <span class="muted" style="font-weight:500">(${esc(sub)})</span>` : ''}</div>
+          ${ev.notes ? `<div class="muted" style="margin-top:2px">${esc(ev.notes)}</div>` : ''}</div>
+      </div>`;
+    }
+    ph += `</div></div>`;
+  }
+  $('#progCard').innerHTML = ph;
+
+  $('#venueCard').innerHTML = `<h2>📍 ${t('venue')}</h2>
+    <div class="venue-box">
+      <div class="venue-name">${esc(W.venue || '')}</div>
+      <div class="muted" style="margin-top:4px">${esc(W.venueAddress || W.city || '')}</div>
+    </div>
+    <div class="btn-row">
+      ${W.venueMapsUrl ? `<a class="btn" href="${esc(W.venueMapsUrl)}" target="_blank" rel="noopener">${t('maps')}</a>` : ''}
+      <button class="btn ghost" id="calBtn">${t('cal')}</button>
+      <button class="btn ghost" id="shareBtn">${t('share')}</button>
+    </div>`;
+
+  $('#calBtn').onclick = downloadICS;
+  $('#shareBtn').onclick = () => {
+    const text = `💍 ${g} & ${b}\n📅 ${fmtDate(W.date)}\n🕒 ${t('muhurtham')}: ${W.muhurthamTime || ''}\n📍 ${W.venue || ''}, ${W.venueAddress || ''}\n${W.venueMapsUrl || ''}`;
+    if (navigator.share) navigator.share({ title: `${g} & ${b}`, text }).catch(() => {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  };
+
+  $('#foot').innerHTML = `${esc(t('with_blessings'))}<br><br>${esc(t('organiser_note'))}<a href="${esc(PUB.organiserUrl || './organiser.html')}">${esc(t('organiser_link'))}</a>`;
+}
+
+$('#langBtn').onclick = () => { lang = lang === 'en' ? 'ta' : 'en'; localStorage.setItem('wp_lang', lang); render(); };
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>

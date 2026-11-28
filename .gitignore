@@ -1,0 +1,7 @@
+# Raw guest data and the password must NEVER be committed.
+data/
+.secret
+.salt
+.sync.json
+preview/
+node_modules/

@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6d0f2e; --maroon2:#3e0619; --maroon3:#8a173d;
+    --gold:#d4a23a; --gold-l:#f6e2ae; --gold-soft:#fbf2dc;
+    --cream:#fcf7ee; --card:#ffffff; --ink:#2a1812; --muted:#746054;
+    --green:#246334; --red:#b92b27; --amber:#b77315; --line:#eadbc0;
+    --shadow:0 6px 22px rgba(62,6,25,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);
+    background:
+      radial-gradient(circle at 8% 0%, rgba(212,162,58,.1), transparent 34%),
+      radial-gradient(circle at 95% 100%, rgba(109,15,46,.06), transparent 36%),
+      var(--cream);
+    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI","Nirmala UI",Latha,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  header{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(135deg,rgba(109,15,46,.97),rgba(62,6,25,.97));
+    backdrop-filter:blur(12px);color:#fff;
+    box-shadow:0 4px 20px rgba(62,6,25,.24);
+    border-bottom:2px solid rgba(212,162,58,.45);
+  }
+  .thoranam{height:6px;background:repeating-linear-gradient(90deg,#255f32 0 18px,#e5a933 18px 26px,#d94f26 26px 32px)}
+  .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;max-width:1180px;margin:0 auto}
+  .bar h1{
+    font-family:"Playfair Display","Noto Sans Tamil",Georgia,serif;
+    font-size:19px;margin:0;flex:1;font-weight:700;color:var(--gold-l);letter-spacing:.01em;
+  }
+  .hbtn,a.hbtn{
+    display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+    background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(246,226,174,.34);
+    border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:500;
+    cursor:pointer;transition:all .16s ease;
+  }
+  .hbtn:hover,a.hbtn:hover{background:rgba(212,162,58,.24);border-color:var(--gold-l);transform:translateY(-1px)}
+  .hbtn.live{background:rgba(36,99,52,.45);border-color:#8fd69f;color:#e7ffec}
+  nav{display:flex;gap:5px;overflow-x:auto;padding:0 12px 10px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    flex:none;background:rgba(255,255,255,.06);border:1px solid transparent;
+    color:#f6e7c8;padding:7px 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:500;
+    cursor:pointer;white-space:nowrap;transition:all .16s ease;
+  }
+  nav button:hover{background:rgba(255,255,255,.14)}
+  nav button.on{
+    background:linear-gradient(135deg,#f6e2ae,#d4a23a);color:#3a0718;font-weight:700;
+    box-shadow:0 3px 12px rgba(0,0,0,.22);
+  }
+  main{max-width:1180px;margin:0 auto;padding:18px 16px}
+  section{display:none;animation:fadeIn .18s ease} section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:14px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .grid .card{margin-bottom:0;border-top:3px solid var(--gold-l)}
+  .stat .n{font-family:"Playfair Display","Plus Jakarta Sans",serif;font-size:28px;font-weight:700;color:var(--maroon);line-height:1.15}
+  .stat .l{color:var(--muted);font-size:12.5px;margin-top:4px;font-weight:500}
+  .stat.red{border-top-color:#f3a8a4} .stat.red .n{color:var(--red)}
+  .stat.green{border-top-color:#98d3a4} .stat.green .n{color:var(--green)}
+  .stat[data-go]{cursor:pointer;transition:transform .16s ease, box-shadow .16s ease}
+  .stat[data-go]:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(109,15,46,.11)}
+  .hero{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(212,162,58,.24), transparent 62%),
+      linear-gradient(135deg,#6d0f2e,#43071b);
+    color:#fff;border:1px solid rgba(212,162,58,.55);border-top:4px solid var(--gold);
+    text-align:center;padding:24px 20px;box-shadow:0 12px 32px rgba(62,6,25,.18);
+  }
+  .hero .muted{color:#f5dfc0;opacity:.92}
+  .hero .big{
+    font-family:"Playfair Display","Noto Sans Tamil",serif;
+    font-size:28px;color:var(--gold-l);font-weight:700;margin:6px 0 4px;
+  }
+  .hero-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .hero .btn{background:linear-gradient(135deg,#f6e2ae,#d4a23a);color:#3a0718;border-color:transparent;font-weight:700}
+  .hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(246,226,174,.45)}
+  .sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-family:"Playfair Display","Noto Sans Tamil",serif;margin:0;font-size:21px;color:var(--maroon)}
+  .sec-head .acts{display:flex;gap:8px;flex-wrap:wrap}
+  h2{font-family:"Playfair Display","Noto Sans Tamil",serif;font-size:18px;margin:2px 0 10px;color:var(--maroon)}
+  h3{font-size:15px;margin:0;font-weight:700;color:var(--maroon2)}
+  .muted{color:var(--muted);font-size:13px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;letter-spacing:.01em}
+  .pill.tap{cursor:pointer;border:1px dashed rgba(0,0,0,.22);transition:transform .12s}
+  .pill.tap:hover{transform:scale(1.04)}
+  .p-red{background:#fde5e3;color:var(--red)} .p-amber{background:#fef1d6;color:var(--amber)} .p-green{background:#e2f3e6;color:var(--green)} .p-grey{background:#f0ece6;color:#665c55} .p-gold{background:var(--gold-l);color:var(--maroon2)}
+  .tbl{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.8px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #f1e6d2;vertical-align:middle}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;background:#fdf8ee;white-space:nowrap}
+  tbody tr:hover{background:#fffaf0}
+  tfoot td{font-weight:700;background:#fdf8ee}
+  .num{text-align:right;white-space:nowrap}
+  .miss{color:var(--red);font-size:12px;font-style:italic}
+  .trip-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+  .trip-h .ic{font-size:26px}
+  .trip-h .t{flex:1;min-width:180px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .btn,a.btn{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;
+    border:1px solid var(--maroon);border-radius:10px;padding:8px 14px;
+    font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    box-shadow:0 3px 10px rgba(109,15,46,.16);transition:all .15s ease;
+  }
+  .btn:hover,a.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(109,15,46,.24)}
+  .btn.ghost,a.btn.ghost{background:#fff;color:var(--maroon);box-shadow:none}
+  .btn.ghost:hover,a.btn.ghost:hover{background:#fff7e6}
+  .btn.danger{background:#fff;color:var(--red);border-color:#e8b4ae;box-shadow:none}
+  .btn.sm,a.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+  .ic-btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;font-size:12.5px;color:var(--ink);transition:all .14s}
+  .ic-btn:hover{background:#fff6e3;border-color:var(--gold);transform:translateY(-1px)}
+  .ic-btn.del:hover{background:#fde5e3;border-color:var(--red);color:var(--red)}
+  .grp{margin-top:14px;margin-bottom:6px;font-weight:700;color:var(--green);font-size:13px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--ink);transition:all .14s}
+  .chip:hover{border-color:var(--gold);background:#fffaf0}
+  .chip.on{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-color:var(--maroon);font-weight:600;box-shadow:0 2px 8px rgba(109,15,46,.18)}
+  .search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .search input[type=search]{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .search input[type=search]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,58,.18)}
+  .issue{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f1e6d2}
+  .issue:last-child{border-bottom:none}
+  .issue ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+  details summary{cursor:pointer;color:var(--maroon);font-size:13px;margin-top:4px}
+  .empty{text-align:center;padding:34px 18px}
+  .empty .ic{font-size:44px;margin-bottom:8px}
+  .empty p{max-width:520px;margin:6px auto 16px}
+  .tip{background:#f1f8f3;border-left:4px solid var(--green);padding:9px 12px;border-radius:8px;font-size:13px;margin-top:12px}
+  .guide{background:linear-gradient(135deg,#fffaf0,#fdf1d3);border:1px solid #e9d197;border-radius:16px;padding:13px 16px;margin-bottom:14px;font-size:13.5px}
+  .guide summary{font-weight:700;color:var(--maroon);font-size:14px;margin:0}
+  .guide ul{margin:8px 0 0;padding-left:18px}
+  .guide li{margin-bottom:4px}
+  .edit-bar{display:none;background:linear-gradient(90deg,#e7f6eb,#f2fbf4);border-bottom:1px solid #b5dec0;padding:9px 16px;font-size:13px}
+  .edit-bar.show{display:block}
+  .edit-bar .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .deadline{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f1e6d2;flex-wrap:wrap}
+  .deadline:last-child{border-bottom:none}
+  .deadline .d{min-width:136px;font-weight:700;color:var(--maroon2)}
+  .deadline .m{flex:1;min-width:180px;font-size:13.8px}
+  .timeline{border-left:3px solid var(--gold);padding-left:16px;margin-left:8px}
+  .tl-item{position:relative;padding:0 0 16px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-23px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--maroon);border:2px solid var(--gold)}
+  .bar-bg{height:9px;background:#efe6d4;border-radius:999px;overflow:hidden;margin-top:5px}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--maroon));border-radius:999px;transition:width .25s ease}
+  .v-card{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #f1e6d2}
+  .v-card:last-child{border-bottom:none}
+  .fgroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .flabel{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;min-width:72px}
+  .sort-th{cursor:pointer;user-select:none}
+  .sort-th:hover{color:var(--maroon)}
+  .g-row{cursor:pointer;transition:background .1s}
+  .g-row:hover{background:#fdf7ea}
+  .g-row.checked{background:#eff8f1}
+  .g-detail td{background:#faf4e6;font-size:13px;padding:12px 14px}
+  .g-detail-grid{display:grid;gap:6px 14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .chk-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .14s}
+  .chk-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .bulk-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#fff6df,#fffaf0);border:1px solid #ebd49d;border-radius:12px;padding:9px 14px;margin-bottom:12px;font-size:13px}
+  .agg-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:14px}
+  .mini-bar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
+  .mini-bar .lbl{min-width:88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .mini-bar .track{flex:1;height:8px;background:#efe6d4;border-radius:999px;overflow:hidden}
+  .mini-bar .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--maroon));border-radius:999px}
+  .mini-bar .val{min-width:50px;text-align:right;font-weight:700;color:var(--maroon)}
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(28,5,13,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:14px;z-index:40}
+  .modal-bg.open{display:flex;animation:fadeIn .15s ease}
+  .modal{background:#fff;border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.38);border-top:4px solid var(--gold)}
+  .modal h2{margin:0 0 6px}
+  .m-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:12px}
+  .m-field{display:flex;flex-direction:column;gap:4px}
+  .m-field.full{grid-column:1 / -1}
+  .m-field label{font-size:12px;font-weight:700;color:var(--maroon2)}
+  .m-field input,.m-field select,.m-field textarea{padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;outline:none}
+  .m-field input:focus,.m-field select:focus,.m-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,58,.18)}
+  .m-field textarea{min-height:64px;resize:vertical}
+  .m-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+  footer{max-width:1180px;margin:0 auto;padding:8px 16px 44px;color:var(--muted);font-size:12px;text-align:center}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2a121a;color:#f6e2ae;border:1px solid rgba(212,162,58,.5);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .toast.show{opacity:1}
+  /* Mobile bottom navigation & More sheet */
+  .bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(62,6,25,.1);padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;padding:6px 2px;font:inherit;font-size:11px;color:var(--muted);cursor:pointer;min-height:48px;border-radius:12px}
+  .bnav button .bi{font-size:19px;line-height:1}
+  .bnav button.on{color:var(--maroon);font-weight:700;background:#fff5e0}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 8px;border:1px solid var(--line);border-radius:14px;background:#fffaf0;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:76px}
+  .more-tile.on{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-color:var(--maroon)}
+  .more-tile .mi{font-size:22px}
+  /* Mobile guest cards */
+  .g-cards{display:flex;flex-direction:column;gap:10px}
+  .g-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:0 2px 8px rgba(62,6,25,.04)}
+  .g-card.checked{background:#eff8f1;border-color:#b2dbb9}
+  .g-card-top{display:flex;align-items:flex-start;gap:8px}
+  .g-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .g-card-acts{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #f1e6d2}
+  .g-card-det{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}
+  /* Notes board */
+  .n-composer{background:linear-gradient(180deg,#fffdf8,#fff8ea);border:1px solid #e9d197;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .n-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .n-composer input,.n-composer select,.n-composer textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;outline:none}
+  .n-composer textarea{min-height:76px;resize:vertical;margin-top:10px}
+  .n-composer input:focus,.n-composer select:focus,.n-composer textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,58,.18)}
+  .n-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .n-card.pinned{background:linear-gradient(180deg,#fffcf2,#fff);border-color:#e6c778;border-left-color:var(--maroon)}
+  .n-card.urgent{border-left-color:var(--red)}
+  .n-card.resolved{opacity:.78;border-left-color:var(--green)}
+  .n-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .n-body{white-space:pre-wrap;font-size:14.2px;line-height:1.55;margin:6px 0 10px;color:var(--ink)}
+  .n-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+  /* Device-adaptive rules (set dynamically by detectDevice()) */
+  html[data-device="mobile"] #nav{display:none}
+  html[data-device="mobile"] .bnav{display:flex}
+  html[data-device="mobile"] main{padding:12px 10px 92px}
+  html[data-device="mobile"] footer{padding-bottom:96px}
+  html[data-device="mobile"] .toast{bottom:82px}
+  html[data-device="mobile"] .bar{padding:9px 10px;gap:5px}
+  html[data-device="mobile"] .bar h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-device="mobile"] .hbtn,html[data-device="mobile"] a.hbtn{padding:6px 10px;font-size:12px;min-height:36px}
+  html[data-device="mobile"] .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  html[data-device="mobile"] .stat .n{font-size:22px}
+  html[data-device="mobile"] .sec-head{flex-direction:column;align-items:stretch}
+  html[data-device="mobile"] .sec-head .acts{width:100%}
+  html[data-device="mobile"] .sec-head .acts .btn{flex:1;justify-content:center}
+  html[data-device="mobile"] .modal-bg{align-items:flex-end;padding:0}
+  html[data-device="mobile"] .modal{max-width:100%;max-height:88dvh;border-radius:20px 20px 0 0;padding:18px 14px calc(16px + env(safe-area-inset-bottom))}
+  html[data-device="mobile"] .m-grid{grid-template-columns:1fr}
+  html[data-device="mobile"] .m-foot{position:sticky;bottom:-16px;background:#fff;padding:10px 0 4px}
+  html[data-device="mobile"] .m-foot .btn{flex:1;justify-content:center;min-height:44px}
+  html[data-touch="1"] .btn,html[data-touch="1"] .chip,html[data-touch="1"] .chk-btn,html[data-touch="1"] .ic-btn{min-height:38px}
+  html[data-touch="1"] input,html[data-touch="1"] select,html[data-touch="1"] textarea{font-size:16px!important}
+  html[data-device="tablet"] .grid{grid-template-columns:repeat(3,1fr)}
+  @media print{
+    header,.bnav,.edit-bar,.actions,.chips,.search,footer,.noprint,.sec-head .acts,.ic-btn,.bulk-bar{display:none!important}
+    body{background:#fff} .card{box-shadow:none;break-inside:avoid;border-color:#ccc}
+    body.print-one .card:not(.print-target){display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="thoranam"></div>
+  <div class="bar">
+    <h1 id="title"></h1>
+    <button class="hbtn" id="syncBtn" title="Google Sheets Sync"></button>
+    <a class="hbtn" id="pubBtn" href="./index.html" title="Public Guest Page">🌐</a>
+    <button class="hbtn" id="helpBtn" title="Guide">❓</button>
+    <button class="hbtn" id="langBtn"></button>
+    <button class="hbtn" id="lockBtn"></button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<div class="edit-bar" id="editBar"><div class="in" id="editBarIn"></div></div>
+<main>
+  <section id="sec-overview"></section>
+  <section id="sec-events"></section>
+  <section id="sec-travel"></section>
+  <section id="sec-rooms"></section>
+  <section id="sec-catering"></section>
+  <section id="sec-supplies"></section>
+  <section id="sec-vendors"></section>
+  <section id="sec-budget"></section>
+  <section id="sec-checklist"></section>
+  <section id="sec-notes"></section>
+  <section id="sec-guests"></section>
+  <section id="sec-checks"></section>
+  <section id="sec-other"></section>
+</main>
+<footer id="footer"></footer>
+<nav class="bnav" id="bnav"></nav>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE_DATA = /*__DATA__*/null;
+const STORAGE_KEY = 'wp_crud_v1';
+
+const I18N = {
+  en: {
+    nav_overview:'Overview', nav_events:'Events', nav_travel:'Travel', nav_rooms:'Rooms',
+    nav_catering:'Catering', nav_supplies:'Supplies', nav_vendors:'Vendors', nav_budget:'Budget',
+    nav_checklist:'Tasks', nav_notes:'Notes', nav_guests:'Guests', nav_checks:'Checks', nav_other:'Other',
+    lock:'🔒 Lock', lang_other:'தமிழ்',
+    guide_title:'How to use this Wedding Planner (Quick Guide)',
+    guide_1:'<b>Add, Edit & Delete directly:</b> Use the <b>+ Add</b> button on any tab, or tap ✏️ / 🗑️ on any row. Tap any status badge (like <i>Pending</i> or <i>To Book</i>) to advance it in one tap.',
+    guide_2:'<b>Saved automatically on your device:</b> All changes update totals, charts, and checks right away and stay saved even if you close the browser.',
+    guide_3:'<b>Sync back to Google Sheets:</b> Use <b>📋 Copy for Sheet</b> on any tab (paste into row 2 of that Sheet tab) or click <b>⬇️ Export Changes</b> in the green bar above.',
+    guide_4:'<b>Tamil & English:</b> Tap <b>தமிழ் / English</b> in the top bar anytime. Works offline once unlocked.',
+    sub_events:'Ceremony schedule & timings at Kalyaani Mahal. Tap any status badge to mark Confirmed / Done.',
+    sub_rooms:'Madurai Mandapam rooms & nearby lodges. Track elder-friendly ground floor / lift access and family assignments.',
+    sub_catering:'Plan meals, expected headcounts, and Panthi (dining batch) counts automatically.',
+    sub_supplies:'Track Pooja/Vadhyar items, Seer Varisai, and Thamboolam bags — what comes from Chennai vs Madurai.',
+    sub_vendors:'All vendor contacts with one-tap Call & WhatsApp buttons, quotes, advances, and pending balances.',
+    sub_budget:'Track Estimated vs Actual vs Paid expenses by category and wedding-day cash envelopes.',
+    sub_checklist:'Assign tasks to family organisers by timeline. Tap a status badge to mark In Progress or Done.',
+    sub_notes:'Shared organiser bulletin board — post updates, urgent issues, decisions, or reminders for the family team.',
+    sub_guests:'Search, filter, group, run live aggregates, check in travellers, or add/edit guest travel details.',
+    edits_banner:'✏️ {n} local change(s) saved on this device (not yet in Google Sheet)',
+    export_json:'⬇️ Export Changes (JSON)', revert_edits:'↩️ Reset to Sheet Data', confirm_revert:'Discard all local edits on this device and restore the last Google Sheet snapshot?',
+    copy_sheet:'📋 Copy for Sheet', copied_sheet:'Copied rows! Paste into row 2 of the Google Sheet tab.',
+    add:'Add', edit:'Edit', del:'Delete', save:'Save', cancel:'Cancel', confirm_del:'Delete this item?',
+    add_guest:'Add Guest', edit_guest:'Edit Guest', add_event:'Add Ceremony', edit_event:'Edit Ceremony',
+    add_room:'Add Room', edit_room:'Edit Room', add_meal:'Add Meal', edit_meal:'Edit Meal',
+    add_supply:'Add Item', edit_supply:'Edit Item', add_vendor:'Add Vendor', edit_vendor:'Edit Vendor',
+    add_budget:'Add Expense', edit_budget:'Edit Expense', add_task:'Add Task', edit_task:'Edit Task',
+    add_note:'Post Note', edit_note:'Edit Note', pinned_notes:'Pinned Organiser Notes',
+    n_author_ph:'Your name (e.g. Deepak, Murugavel)', n_title_ph:'Short title (e.g. Pandian Exp booking plan)', n_msg_ph:'Write details, issues, phone numbers, or questions for other organisers…',
+    n_pin_label:'Pin to top & Overview', n_empty_title:'No organiser notes yet', n_empty_body:'Post a note above to share updates, issues, or decisions with other organisers.',
+    n_pinned:'Pinned', n_open:'Open', n_resolved:'Resolved',
+    saved_toast:'Saved!', deleted_toast:'Deleted', status_updated:'Status updated',
+    wedding_date_unset:'Wedding date & hall not added yet', first_departure:'First departure', days_to_go:'{n} days to go', today:'Today',
+    muhurtham:'Muhurtham', open_maps:'📍 Open in Google Maps', call_hall:'📞 Call Hall Manager',
+    total_people:'People travelling', urgent_items:'Urgent to fix', rooms_booked:'Rooms booked', budget_paid:'Budget paid', tasks_done:'Tasks done',
+    mode_train:'Train', mode_van:'Van', mode_road:'Road', mode_bus:'Bus', mode_car:'Car', mode_flight:'Flight',
+    onward_tab:'To Madurai', return_tab:'Return to Chennai',
+    deadlines:'Train booking dates (IRCTC)',
+    deadline_note:'Booking opens {d} days before the journey, at 8:00 AM IST. Max 6 passengers per PNR.',
+    opens_on:'Booking opens', journey:'Journey',
+    st_today:'Opens TODAY 8:00 AM', st_tomorrow:'Opens TOMORROW 8:00 AM', st_in:'Opens in {n} days', st_open:'Booking open – book now', st_done:'Journey done',
+    pnr_needed:'{n} PNRs needed', pnr_needed_1:'1 PNR needed',
+    arrivals:'Arrivals by date', arrivals_note:'Use this to plan Madurai rooms, pickups and meals.', total:'Total',
+    date_unset:'Date not set', all:'All', people:'{n} people', people_1:'1 person',
+    seats_needed:'Seats needed', group:'Booking group {n}',
+    col_name:'Name', col_age:'Age', col_gender:'Gender', col_berth:'Berth', col_id:'ID proof', col_count:'Count', col_mode:'Travel', col_date:'Date',
+    col_pnr:'Train / PNR', col_hotel:'Hotel / Lodge', col_room:'Room', col_type:'Type', col_floor:'Floor / Lift', col_assigned:'Assigned To', col_stay:'Check-in / Out', col_status:'Status',
+    col_meal:'Meal', col_time:'Time', col_expected:'Guests', col_panthi:'Panthi Batches', col_menu:'Menu & Notes',
+    col_cat:'Category', col_item:'Item', col_qty:'Qty', col_from:'Bring From', col_owner:'Owner', col_task:'Task', col_due:'Due', col_prio:'Priority',
+    col_est:'Estimated', col_act:'Actual', col_paid:'Paid', col_bal:'Balance', col_by:'Paid By / Mode', col_actions:'Actions',
+    missing:'missing', sheet_tab:'Sheet tab',
+    copy:'Copy list', copied:'Copied!', share:'Share', print:'Print', call:'Call', whatsapp:'WhatsApp',
+    elder_only:'Elder-friendly only', elder_badge:'👴 Elder friendly',
+    return_empty_title:'Return travel not added yet',
+    return_empty_body:'Add return travellers right here (or in the "Return" tab of your Google Sheet). {n} people will need a way back to Chennai/Hosur.',
+    events_empty_title:'No ceremonies added yet',
+    events_empty_body:'Add your wedding ceremonies here (Viradham, Nichayathartham, Reception, Muhurtham).',
+    rooms_empty_title:'Madurai rooms not added yet',
+    rooms_empty_body:'Start adding Mandapam rooms and nearby Madurai hotels/lodges here to map families to rooms.',
+    catering_empty_title:'Catering & meal plan not added yet',
+    catering_empty_body:'Add each meal (Reception Dinner, Muhurtham Breakfast, Kalyana Virundhu, Return Food Packets) to plan guest counts and panthi batches.',
+    supplies_empty_title:'Ritual supplies & shopping list is empty',
+    supplies_empty_body:'Add Pooja items, Seer Varisai, Thamboolam bags, and garlands to track what comes from Chennai vs Madurai.',
+    vendors_empty_title:'No vendors added yet',
+    vendors_empty_body:'Add Mandapam, Catering, Decor, Photo/Video, Nadaswaram, Vadhyar, and Travels contacts with quotes and balances.',
+    budget_empty_title:'No budget items added yet',
+    budget_empty_body:'Add estimated and actual expenses here to see category progress bars and total remaining balance.',
+    checklist_empty_title:'No tasks added yet',
+    checklist_empty_body:'Add tasks for family organisers grouped by timeline (60 Days Before → Wedding Day).',
+    search:'Search…', only_missing:'Only with missing details', showing:'Showing {n} of {m}',
+    checks_all_good:'Everything looks good!', show_list:'Show list',
+    chk_age:'Age missing – needed for IRCTC booking', chk_gender:'Gender missing – needed for IRCTC booking',
+    chk_id:'ID proof not recorded', chk_undated:'Trip has no travel date',
+    chk_slgap:'Serial number skipped in "{tab}": {from} → {to}',
+    chk_companions:'Companions not named ("+1") – names needed for the passenger list',
+    chk_dupes:'Same name in more than one list – check for double counting',
+    chk_return:'Return travel to Chennai not planned', chk_wedding:'Wedding date / hall not entered in config.json',
+    chk_rooms_unbooked:'Rooms still marked "To Book"', chk_vendor_bal:'Vendors with pending balance',
+    sev_high:'Urgent', sev_med:'Important', sev_low:'Later',
+    data_as_of:'Sheet snapshot', readonly_note:'Edits made here are saved on this device. Export or Copy for Sheet to sync back to Google Sheets.',
+    vh_car:'Fits in one car (Innova / Ertiga, up to 7)', vh_tt12:'One 12-seat Tempo Traveller', vh_tt17:'One 17-seat Tempo Traveller',
+    vh_mini:'One 20–26 seat mini-bus (or two Tempo Travellers)', vh_bus:'One full-size bus (35–50 seats)', vh_multi:'Several vehicles needed',
+    irctc_tips:'Tip: save passengers in the IRCTC Master List beforehand, log in by 7:50 AM, and have family members book 1 PNR each in parallel.',
+    other_empty:'No other sheets.',
+    quote:'Quote', advance:'Advance', balance:'Balance', due:'Due', batches:'{n} batches',
+    budget_by_cat:'By category', payment_log:'All items & payments',
+    g_entries:'{n} entries', g_headcount:'Filtered headcount', g_ready:'Data ready', g_elders:'Elders (60+)', g_checked:'Checked in (this device)',
+    g_by_mode:'Breakdown by Travel Mode', g_by_city:'Breakdown by Origin & Age', g_avg_age:'Avg age (known)', g_age_known:'ages recorded',
+    g_filter_mode:'Mode', g_filter_city:'Origin', g_filter_date:'Date', g_filter_quick:'Quick', g_group_by:'Group by',
+    g_grp_none:'Flat Table', g_grp_date:'Arrival Date', g_grp_mode:'Travel Mode', g_grp_city:'Origin City', g_grp_tab:'Sheet Tab', g_grp_status:'Readiness',
+    g_only_elders:'Elders (60+)', g_only_multi:'Multi-person (+1)', g_only_checked:'Checked in', g_reset:'Reset filters',
+    g_col_origin:'Origin', g_col_status:'Readiness', g_col_roll:'Roll call', g_col_entries:'Entries', g_col_share:'Share',
+    g_status_ready:'Ready', g_status_missing:'Needs info', g_selected:'Selected: {e} entries ({p} people)', g_all_filtered:'All filtered: {e} entries ({p} people)',
+    g_export_csv:'Export CSV', g_mark_checked:'Check in', g_uncheck:'Checked ✓', g_reset_checks:'Clear check-ins',
+    g_no_match:'No guests match the current filters.', g_missing_fields:'Missing', g_all_set:'All required travel details present',
+    g_filter_side:'Side', g_filter_prio:'Priority', g_col_rel:'Side & Relation', g_col_prio:'Priority',
+    g_grp_prio:'Priority', g_grp_side:'Bride / Groom Side', g_vip_count:'VIP & Close Family', g_unset:'Unset'
+  },
+  ta: {
+    nav_overview:'மேலோட்டம்', nav_events:'நிகழ்ச்சிகள்', nav_travel:'பயணம்', nav_rooms:'அறைகள்',
+    nav_catering:'உணவு', nav_supplies:'பொருட்கள்', nav_vendors:'சேவையாளர்கள்', nav_budget:'பட்ஜெட்',
+    nav_checklist:'பணிகள்', nav_notes:'குறிப்புகள்', nav_guests:'விருந்தினர்', nav_checks:'சரிபார்ப்பு', nav_other:'பிற',
+    lock:'🔒 பூட்டு', lang_other:'English',
+    guide_title:'இந்த திருமண ஏற்பாட்டுத் தளத்தைப் பயன்படுத்துவது எப்படி? (வழிகாட்டி)',
+    guide_1:'<b>நேரடியாக சேர் / திருத்து / அழி:</b> எந்த தாளிலும் உள்ள <b>+ சேர்</b> பொத்தானை அழுத்தவும், அல்லது ✏️ / 🗑️ பயன்படுத்தவும். நிலை (Status) பேட்ஜைத் தொட்டு உடனே மாற்றலாம்.',
+    guide_2:'<b>உங்கள் சாதனத்தில் தானாக சேமிக்கப்படும்:</b> மாற்றங்கள் உடனடியாக மொத்த எண்ணிக்கை மற்றும் கணக்குகளைப் புதுப்பிக்கும்.',
+    guide_3:'<b>Google Sheet-உடன் இணைக்க:</b> எந்த தாளிலும் <b>📋 Sheet-க்கு நகலெடு</b> என்பதை அழுத்தி Google Sheet-இல் ஒட்டலாம், அல்லது மேலே உள்ள பச்சைப் பட்டையில் <b>⬇️ மாற்றங்களைப் பதிவிறக்கு</b> பயன்படுத்தவும்.',
+    guide_4:'<b>தமிழ் & English:</b> மேலே உள்ள பொத்தானை அழுத்தி எப்போது வேண்டுமானாலும் மொழியை மாற்றலாம்.',
+    sub_events:'கல்யாணி மஹாலில் நடக்கும் நிகழ்ச்சிகள் & நேரங்கள். நிலை பேட்ஜைத் தொட்டு உறுதிப்படுத்தலாம்.',
+    sub_rooms:'மதுரை மண்டப அறைகள் & அருகிலுள்ள ஹோட்டல்கள். பெரியவர்களுக்கு ஏற்ற தரை தளம் / லிஃப்ட் வசதியைக் கண்காணிக்கவும்.',
+    sub_catering:'உணவு வேளைகள், விருந்தினர் எண்ணிக்கை மற்றும் பந்தி எண்ணிக்கையைத் தானாகக் கணக்கிடுங்கள்.',
+    sub_supplies:'பூஜை பொருட்கள், சீர்வரிசை, தாம்பூலப் பைகள் — சென்னையிலிருந்து கொண்டு வருபவை vs மதுரையில் வாங்குபவை.',
+    sub_vendors:'சேவையாளர் எண்கள் (நேரடி அழைப்பு & WhatsApp), மொத்த தொகை, முன்பணம் மற்றும் மீதம்.',
+    sub_budget:'பிரிவு வாரியாக மதிப்பீடு, உண்மை செலவு மற்றும் செலுத்திய தொகை விவரங்கள்.',
+    sub_checklist:'குடும்ப பொறுப்பாளர்களுக்கான பணிகள். நிலை பேட்ஜைத் தொட்டு முடிந்ததாகக் குறிக்கவும்.',
+    sub_notes:'ஏற்பாட்டாளர்களுக்கு இடையே தகவல்கள், சிக்கல்கள், முடிவுகள் மற்றும் நினைவூட்டல்களைப் பகிரும் பலகை.',
+    sub_guests:'விருந்தினர்களைத் தேடவும், வடிகட்டவும், குழுவாக்கவும், வருகை பதிவு செய்யவும் மற்றும் சேர்/திருத்தவும்.',
+    edits_banner:'✏️ இந்த சாதனத்தில் {n} மாற்றம் சேமிக்கப்பட்டுள்ளது (Google Sheet-இல் இன்னும் சேர்க்கப்படவில்லை)',
+    export_json:'⬇️ மாற்றங்களைப் பதிவிறக்கு (JSON)', revert_edits:'↩️ Sheet தகவலுக்கு மீட்டமை', confirm_revert:'இந்த சாதனத்தில் செய்த அனைத்து மாற்றங்களையும் அழித்து Google Sheet தகவலை மீட்டமைக்கவா?',
+    copy_sheet:'📋 Sheet-க்கு நகலெடு', copied_sheet:'நகலெடுக்கப்பட்டது! Google Sheet தாளில் வரிசை 2-இல் ஒட்டவும்.',
+    add:'சேர்', edit:'திருத்து', del:'அழி', save:'சேமி', cancel:'ரத்து', confirm_del:'இதை அழிக்கவா?',
+    add_guest:'விருந்தினர் சேர்', edit_guest:'விருந்தினர் திருத்து', add_event:'நிகழ்ச்சி சேர்', edit_event:'நிகழ்ச்சி திருத்து',
+    add_room:'அறை சேர்', edit_room:'அறை திருத்து', add_meal:'உணவு சேர்', edit_meal:'உணவு திருத்து',
+    add_supply:'பொருள் சேர்', edit_supply:'பொருள் திருத்து', add_vendor:'சேவையாளர் சேர்', edit_vendor:'சேவையாளர் திருத்து',
+    add_budget:'செலவு சேர்', edit_budget:'செலவு திருத்து', add_task:'பணி சேர்', edit_task:'பணி திருத்து',
+    add_note:'குறிப்பு சேர்', edit_note:'குறிப்பு திருத்து', pinned_notes:'முக்கிய குறிப்புகள்',
+    n_author_ph:'உங்கள் பெயர் (எ.கா. தீபக்)', n_title_ph:'தலைப்பு', n_msg_ph:'ஏற்பாட்டாளர்களுடன் பகிர வேண்டிய விவரம் அல்லது சிக்கலை எழுதவும்…',
+    n_pin_label:'மேலே & மேலோட்டத்தில் பொருத்து', n_empty_title:'குறிப்புகள் இன்னும் இல்லை', n_empty_body:'தகவல்கள், சிக்கல்கள் அல்லது முடிவுகளைப் பகிர மேலே குறிப்பைச் சேர்க்கவும்.',
+    n_pinned:'முக்கியம்', n_open:'திறந்துள்ளது', n_resolved:'முடிந்தது',
+    saved_toast:'சேமிக்கப்பட்டது!', deleted_toast:'அழிக்கப்பட்டது', status_updated:'நிலை மாற்றப்பட்டது',
+    wedding_date_unset:'திருமண தேதி & மண்டபம் இன்னும் சேர்க்கப்படவில்லை', first_departure:'முதல் பயணம்', days_to_go:'இன்னும் {n} நாட்கள்', today:'இன்று',
+    muhurtham:'முகூர்த்தம்', open_maps:'📍 Google Maps-இல் திற', call_hall:'📞 மண்டப மேலாளர்',
+    total_people:'பயணிக்கும் நபர்கள்', urgent_items:'உடனே சரிசெய்ய', rooms_booked:'பதிவான அறைகள்', budget_paid:'செலுத்திய தொகை', tasks_done:'முடிந்த பணிகள்',
+    mode_train:'ரயில்', mode_van:'வேன்', mode_road:'சாலை வழி', mode_bus:'பேருந்து', mode_car:'கார்', mode_flight:'விமானம்',
+    onward_tab:'மதுரைக்கு', return_tab:'சென்னை திரும்புதல்',
+    deadlines:'ரயில் முன்பதிவு தேதிகள் (IRCTC)',
+    deadline_note:'பயண தேதிக்கு {d} நாட்களுக்கு முன், காலை 8:00 மணிக்கு முன்பதிவு தொடங்கும். ஒரு PNR-க்கு அதிகபட்சம் 6 பயணிகள்.',
+    opens_on:'முன்பதிவு தொடக்கம்', journey:'பயணம்',
+    st_today:'இன்று காலை 8:00 மணிக்கு தொடக்கம்', st_tomorrow:'நாளை காலை 8:00 மணிக்கு தொடக்கம்', st_in:'{n} நாட்களில் தொடக்கம்', st_open:'முன்பதிவு திறந்துள்ளது – உடனே பதிவு செய்யவும்', st_done:'பயணம் முடிந்தது',
+    pnr_needed:'{n} PNR தேவை', pnr_needed_1:'1 PNR தேவை',
+    arrivals:'தேதி வாரியாக வருகை', arrivals_note:'மதுரையில் அறைகள், வரவேற்பு மற்றும் உணவு ஏற்பாடுகளுக்கு இதைப் பயன்படுத்தவும்.', total:'மொத்தம்',
+    date_unset:'தேதி இல்லை', all:'அனைத்தும்', people:'{n} நபர்கள்', people_1:'1 நபர்',
+    seats_needed:'தேவையான இருக்கைகள்', group:'முன்பதிவு குழு {n}',
+    col_name:'பெயர்', col_age:'வயது', col_gender:'பாலினம்', col_berth:'படுக்கை', col_id:'அடையாளச் சான்று', col_count:'எண்ணிக்கை', col_mode:'பயணம்', col_date:'தேதி',
+    col_pnr:'ரயில் / PNR', col_hotel:'ஹோட்டல் / தங்குமிடம்', col_room:'அறை', col_type:'வகை', col_floor:'தளம் / லிஃப்ட்', col_assigned:'ஒதுக்கப்பட்டவர்', col_stay:'வருக / புறப்பாடு', col_status:'நிலை',
+    col_meal:'உணவு வேளை', col_time:'நேரம்', col_expected:'விருந்தினர்', col_panthi:'பந்தி எண்ணிக்கை', col_menu:'உணவுப் பட்டியல் & குறிப்புகள்',
+    col_cat:'பிரிவு', col_item:'பொருள்', col_qty:'அளவு', col_from:'எங்கிருந்து', col_owner:'பொறுப்பாளர்', col_task:'பணி', col_due:'கடைசி தேதி', col_prio:'முன்னுரிமை',
+    col_est:'மதிப்பீடு', col_act:'உண்மை செலவு', col_paid:'செலுத்தியது', col_bal:'மீதம்', col_by:'செலுத்தியவர் / முறை', col_actions:'செயல்',
+    missing:'இல்லை', sheet_tab:'தாள்',
+    copy:'நகலெடு', copied:'நகலெடுக்கப்பட்டது!', share:'பகிர்', print:'அச்சிடு', call:'அழை', whatsapp:'WhatsApp',
+    elder_only:'பெரியவர்களுக்கு ஏற்றவை மட்டும்', elder_badge:'👴 பெரியவர்களுக்கு ஏற்றது',
+    return_empty_title:'சென்னை திரும்பும் பயணம் இன்னும் சேர்க்கப்படவில்லை',
+    return_empty_body:'திரும்பும் பயணிகளை இங்கேயே சேர்க்கவும் (அல்லது Google Sheet-இல் உள்ள "Return" தாளில் சேர்க்கவும்). {n} நபர்களுக்கு திரும்ப ஏற்பாடு தேவை.',
+    events_empty_title:'நிகழ்ச்சிகள் இன்னும் சேர்க்கப்படவில்லை',
+    events_empty_body:'திருமண நிகழ்ச்சிகளை இங்கே சேர்க்கவும் (விரதம், நிச்சயதார்த்தம், வரவேற்பு, முகூர்த்தம்).',
+    rooms_empty_title:'மதுரை அறைகள் இன்னும் சேர்க்கப்படவில்லை',
+    rooms_empty_body:'மண்டப அறைகள் மற்றும் அருகிலுள்ள மதுரை ஹோட்டல் அறைகளை இங்கே சேர்க்கவும்.',
+    catering_empty_title:'உணவு ஏற்பாடுகள் இன்னும் சேர்க்கப்படவில்லை',
+    catering_empty_body:'ஒவ்வொரு உணவு வேளையையும் சேர்த்து விருந்தினர் & பந்தி எண்ணிக்கையைத் திட்டமிடுங்கள்.',
+    supplies_empty_title:'சீர்வரிசை & பொருட்கள் பட்டியல் காலியாக உள்ளது',
+    supplies_empty_body:'பூஜை பொருட்கள், சீர்வரிசை, தாம்பூலப் பைகள் மற்றும் மாலைகள் விவரத்தைச் சேர்க்கவும்.',
+    vendors_empty_title:'சேவையாளர்கள் இன்னும் சேர்க்கப்படவில்லை',
+    vendors_empty_body:'மண்டபம், சமையல், அலங்காரம், புகைப்படம், நாதஸ்வரம், வாத்தியார் விவரங்களைச் சேர்க்கவும்.',
+    budget_empty_title:'பட்ஜெட் விவரங்கள் இன்னும் சேர்க்கப்படவில்லை',
+    budget_empty_body:'மதிப்பீடு மற்றும் செலவுகளை இங்கே சேர்த்து மொத்த மீதத் தொகையைக் கண்காணிக்கவும்.',
+    checklist_empty_title:'பணிகள் இன்னும் சேர்க்கப்படவில்லை',
+    checklist_empty_body:'குடும்ப பொறுப்பாளர்களுக்கான பணிகளை இங்கே சேர்க்கவும்.',
+    search:'தேடுக…', only_missing:'விவரம் குறைவாக உள்ளவை மட்டும்', showing:'{m} இல் {n} காட்டப்படுகிறது',
+    checks_all_good:'அனைத்தும் சரியாக உள்ளது!', show_list:'பட்டியலைக் காட்டு',
+    chk_age:'வயது இல்லை – IRCTC முன்பதிவுக்கு தேவை', chk_gender:'பாலினம் இல்லை – IRCTC முன்பதிவுக்கு தேவை',
+    chk_id:'அடையாளச் சான்று பதிவு செய்யப்படவில்லை', chk_undated:'பயணத்திற்கு தேதி இல்லை',
+    chk_slgap:'"{tab}" தாளில் வரிசை எண் விடுபட்டுள்ளது: {from} → {to}',
+    chk_companions:'உடன் வருபவர்களின் பெயர் இல்லை ("+1") – பயணிகள் பட்டியலுக்கு பெயர்கள் தேவை',
+    chk_dupes:'ஒரே பெயர் பல பட்டியல்களில் உள்ளது – இரட்டிப்பு எண்ணிக்கையா என சரிபார்க்கவும்',
+    chk_return:'சென்னை திரும்பும் பயணம் திட்டமிடப்படவில்லை', chk_wedding:'திருமண தேதி / மண்டபம் config.json-இல் சேர்க்கப்படவில்லை',
+    chk_rooms_unbooked:'இன்னும் முன்பதிவு செய்யப்படாத அறைகள்', chk_vendor_bal:'மீதத் தொகை செலுத்த வேண்டிய சேவையாளர்கள்',
+    sev_high:'அவசரம்', sev_med:'முக்கியம்', sev_low:'பின்னர்',
+    data_as_of:'Sheet தகவல்', readonly_note:'இங்கு செய்யும் மாற்றங்கள் இந்த சாதனத்தில் சேமிக்கப்படும். Google Sheet-இல் சேர்க்க Copy அல்லது Export பயன்படுத்தவும்.',
+    vh_car:'ஒரு கார் போதும் (இன்னோவா / எர்டிகா, 7 பேர் வரை)', vh_tt12:'ஒரு 12 இருக்கை டெம்போ டிராவலர்', vh_tt17:'ஒரு 17 இருக்கை டெம்போ டிராவலர்',
+    vh_mini:'ஒரு 20–26 இருக்கை மினி பஸ் (அல்லது இரண்டு டெம்போ டிராவலர்)', vh_bus:'ஒரு பெரிய பேருந்து (35–50 இருக்கைகள்)', vh_multi:'பல வாகனங்கள் தேவை',
+    irctc_tips:'குறிப்பு: அனைத்து பயணிகளையும் முன்கூட்டியே IRCTC Master List-இல் சேமிக்கவும், காலை 7:50-க்குள் உள்நுழையவும்.',
+    other_empty:'பிற தாள்கள் இல்லை.',
+    quote:'மொத்தம்', advance:'முன்பணம்', balance:'மீதம்', due:'கடைசி தேதி', batches:'{n} பந்திகள்',
+    budget_by_cat:'பிரிவு வாரியாக', payment_log:'அனைத்து செலவுகள்',
+    g_entries:'{n} பதிவுகள்', g_headcount:'வடிகட்டிய மொத்தம்', g_ready:'தயார் நிலை', g_elders:'பெரியவர்கள் (60+)', g_checked:'வருகை பதிவு (இந்த சாதனம்)',
+    g_by_mode:'பயண முறை வாரியாக', g_by_city:'ஊர் & வயது விவரம்', g_avg_age:'சராசரி வயது', g_age_known:'வயது பதிவு',
+    g_filter_mode:'பயணம்', g_filter_city:'ஊர்', g_filter_date:'தேதி', g_filter_quick:'விரைவு', g_group_by:'குழுவாக்கம்',
+    g_grp_none:'சாதாரண பட்டியல்', g_grp_date:'வருகை தேதி', g_grp_mode:'பயண முறை', g_grp_city:'புறப்படும் ஊர்', g_grp_tab:'தாள்', g_grp_status:'தயார் நிலை',
+    g_only_elders:'பெரியவர்கள் (60+)', g_only_multi:'குடும்பம் (+1)', g_only_checked:'வருகை பதிவானோர்', g_reset:'அனைத்தையும் மீட்டமை',
+    g_col_origin:'ஊர்', g_col_status:'நிலை', g_col_roll:'வருகை', g_col_entries:'பதிவுகள்', g_col_share:'பங்கு',
+    g_status_ready:'தயார்', g_status_missing:'விவரம் தேவை', g_selected:'தேர்ந்தெடுத்தவை: {e} பதிவுகள் ({p} நபர்கள்)', g_all_filtered:'மொத்தம்: {e} பதிவுகள் ({p} நபர்கள்)',
+    g_export_csv:'CSV பதிவிறக்கம்', g_mark_checked:'பதிவு செய்', g_uncheck:'வந்தார் ✓', g_reset_checks:'வருகை அழி',
+    g_no_match:'தேடலுக்கு பொருந்தும் விருந்தினர்கள் இல்லை.', g_missing_fields:'விடுபட்டவை', g_all_set:'அனைத்து பயண விவரங்களும் உள்ளது',
+    g_filter_side:'தரப்பு', g_filter_prio:'முன்னுரிமை', g_col_rel:'தரப்பு & உறவு', g_col_prio:'முன்னுரிமை',
+    g_grp_prio:'முன்னுரிமை', g_grp_side:'மணமகள் / மணமகன் தரப்பு', g_vip_count:'VIP & நெருங்கிய உறவினர்', g_unset:'குறிப்பிடவில்லை'
+  }
+};
+
+// ---------- Working state with localStorage CRUD ----------
+const clone = x => JSON.parse(JSON.stringify(x));
+let STATE, trips, onward, ret, M, totalOnward;
+const cmpDate = (a, b) => (a || '9999') < (b || '9999') ? -1 : (a || '9999') > (b || '9999') ? 1 : 0;
+const MODE_ORDER = { train:0, flight:1, bus:2, van:3, car:4, road:5 };
+const heads = x => x.people.reduce((s, p) => s + Number(p.count || 1), 0);
+
+function initState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && saved.trips && saved.modules) { STATE = saved; syncDerived(); return; }
+  } catch {}
+  STATE = { baseFetchedAt: BASE_DATA.fetchedAt, changeCount: 0, trips: clone(BASE_DATA.trips || []), modules: clone(BASE_DATA.modules || { events:[], rooms:[], vendors:[], budget:[], checklist:[], catering:[], supplies:[] }) };
+  syncDerived();
+}
+function syncDerived() {
+  M = STATE.modules;
+  if (!Array.isArray(M.notes)) M.notes = [];
+  trips = (STATE.trips || []).slice().sort((a, b) =>
+    (a.direction === b.direction ? 0 : a.direction === 'return' ? 1 : -1) || cmpDate(a.date, b.date) || (MODE_ORDER[a.mode] ?? 9) - (MODE_ORDER[b.mode] ?? 9));
+  onward = trips.filter(x => x.direction !== 'return');
+  ret = trips.filter(x => x.direction === 'return');
+  totalOnward = onward.reduce((s, x) => s + heads(x), 0);
+}
+const SYNC = BASE_DATA.config?.sync || {};
+const isLiveSync = () => !!(SYNC.webAppUrl && SYNC.token);
+let syncState = isLiveSync() ? 'ready' : 'local';
+
+async function pushToSheet(payload) {
+  if (!isLiveSync()) return;
+  syncState = 'syncing'; renderSyncBtn();
+  try {
+    const res = await fetch(SYNC.webAppUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: SYNC.token, ...payload }),
+    });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'Sync failed');
+    syncState = 'synced';
+    STATE.changeCount = 0;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+    renderEditBar(); renderSyncBtn();
+    toast('☁️ Synced to Google Sheet');
+  } catch (err) {
+    syncState = 'error'; renderSyncBtn();
+    toast('⚠️ Saved locally (Sheet sync failed)');
+  }
+}
+
+async function pullFromSheet() {
+  if (!isLiveSync()) {
+    $('#modalBox').innerHTML = `<h2>☁️ Live Google Sheets Sync</h2>
+      <p class="muted">Right now edits save locally on this device (you can use <b>📋 Copy for Sheet</b> or <b>⬇️ Export JSON</b> anytime).</p>
+      <p style="font-size:13.5px">To enable <b>automatic real-time sync</b> with Google Sheets (2-minute one-time setup):</p>
+      <ol style="font-size:13.5px;padding-left:20px;line-height:1.6">
+        <li>Open your Google Sheet → <b>Extensions → Apps Script</b>.</li>
+        <li>Paste the code from <code>wedding/google-apps-script/Code.gs</code> and set a secret token.</li>
+        <li>Click <b>Deploy → New deployment → Web app</b> (Execute as: Me, Access: Anyone).</li>
+        <li>Add the Web App URL and secret token to <code>wedding/config.json</code> under <code>"sync"</code> and run <code>npm run build</code>.</li>
+      </ol>
+      <div class="m-foot"><button class="btn" id="mOk">Got it</button></div>`;
+    $('#modalBg').classList.add('open');
+    $('#mOk').onclick = closeModal;
+    return;
+  }
+  syncState = 'syncing'; renderSyncBtn();
+  try {
+    const res = await fetch(`${SYNC.webAppUrl}?token=${encodeURIComponent(SYNC.token)}`);
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'Pull failed');
+    if (j.modules) STATE.modules = { ...STATE.modules, ...j.modules };
+    STATE.changeCount = 0;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+    syncDerived(); syncState = 'synced'; renderAll();
+    toast('☁️ Pulled latest from Google Sheet');
+  } catch {
+    syncState = 'error'; renderSyncBtn();
+    toast('⚠️ Could not reach Google Sheet');
+  }
+}
+
+function renderSyncBtn() {
+  const btn = $('#syncBtn');
+  if (!btn) return;
+  if (!isLiveSync()) { btn.className = 'hbtn'; btn.textContent = DEVICE === 'mobile' ? '💾' : '💾 Local'; return; }
+  btn.className = 'hbtn live';
+  btn.textContent = syncState === 'syncing' ? '⏳ Sync…' : syncState === 'error' ? '⚠️ Retry' : (DEVICE === 'mobile' ? '☁️' : '☁️ Synced');
+}
+
+function commitEdit(msg, syncPayload) {
+  STATE.changeCount = (STATE.changeCount || 0) + 1;
+  STATE.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+  syncDerived();
+  renderAll();
+  if (msg) toast(msg);
+  if (syncPayload && isLiveSync()) pushToSheet(syncPayload);
+}
+
+let lang = localStorage.getItem('wp_lang') || 'en';
+let current = localStorage.getItem('wp_tab') || 'overview';
+let showGuide = localStorage.getItem('wp_guide') !== '0';
+let DEVICE = 'desktop', IS_TOUCH = false;
+function detectDevice() {
+  const w = window.innerWidth;
+  IS_TOUCH = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  const next = w < 680 ? 'mobile' : w <= 1024 ? 'tablet' : 'desktop';
+  document.documentElement.dataset.device = next;
+  document.documentElement.dataset.touch = IS_TOUCH ? '1' : '0';
+  const changed = next !== DEVICE;
+  DEVICE = next;
+  return changed;
+}
+detectDevice();
+let gFiltersOpen = DEVICE !== 'mobile';
+let travelDir = 'onward', travelFilter = 'all';
+let roomElderOnly = false, roomHotel = 'all';
+let vendorCat = 'all', supplyCat = 'all', taskFilter = 'all', noteFilter = 'all', noteQuery = '';
+let guestQuery = '', guestMissing = false;
+let gMode = 'all', gCity = 'all', gDate = 'all', gSide = 'all', gPrio = 'all', gOnlyElders = false, gOnlyMulti = false, gOnlyChecked = false;
+let gGroupBy = 'none', gSortKey = 'date', gSortDir = 1;
+const PRIO_ORDER = { 'VIP':0, 'Close Family':1, 'Family':2, 'Friend':3, 'General':4 };
+const prioCls = p => p === 'VIP' ? 'p-red' : p === 'Close Family' ? 'p-gold' : p === 'Family' ? 'p-green' : p === 'Friend' ? 'p-amber' : 'p-grey';
+const gSelected = new Set(), gExpanded = new Set();
+const gChecked = new Set(JSON.parse(localStorage.getItem('wp_checked') || '[]'));
+const saveChecked = () => localStorage.setItem('wp_checked', JSON.stringify([...gChecked]));
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function t(k, vars) {
+  let s = (I18N[lang] && I18N[lang][k]) ?? I18N.en[k] ?? k;
+  if (vars) for (const [a, b] of Object.entries(vars)) s = s.split('{' + a + '}').join(b);
+  return s;
+}
+const peopleLabel = n => n === 1 ? t('people_1') : t('people', { n });
+const pnrLabel = n => n === 1 ? t('pnr_needed_1') : t('pnr_needed', { n });
+const CITY_TA = { chennai:'சென்னை', madurai:'மதுரை', hosur:'ஓசூர்', coimbatore:'கோயம்புத்தூர்', trichy:'திருச்சி', bangalore:'பெங்களூரு', salem:'சேலம்' };
+const city = c => lang === 'ta' ? (CITY_TA[String(c || '').toLowerCase()] || c) : c;
+const ICON = { train:'🚆', van:'🚐', road:'🚗', car:'🚗', bus:'🚌', flight:'✈️' };
+const modeName = m => t('mode_' + m);
+const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
+const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const digits = p => String(p || '').replace(/[^\d+]/g, '');
+const waPhone = p => { const d = digits(p).replace(/^\+/, ''); return d.length === 10 ? '91' + d : d; };
+
+const IST = 5.5 * 3600e3;
+const istTodayISO = () => new Date(Date.now() + IST).toISOString().slice(0, 10);
+const toUTC = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const addDays = (iso, n) => new Date(toUTC(iso) + n * 864e5).toISOString().slice(0, 10);
+const diffDays = (a, b) => Math.round((toUTC(b) - toUTC(a)) / 864e5);
+const loc = () => lang === 'ta' ? 'ta-IN' : 'en-IN';
+function fmtDate(iso, short) {
+  if (!iso) return t('date_unset');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const o = short ? { day:'numeric', month:'short', timeZone:'UTC' } : { weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC' };
+  return new Date(toUTC(iso)).toLocaleDateString(loc(), o);
+}
+const fmtDateTime = ts => new Date(ts).toLocaleString(loc(), { timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'numeric', minute:'2-digit' });
+
+const statusCls = s => {
+  const v = String(s || '').toLowerCase();
+  if (/done|paid|booked|confirmed|packed|bought|checked|resolved/.test(v)) return 'p-green';
+  if (/progress|advance|ordered|shortlist|open|decision|reminder/.test(v)) return 'p-amber';
+  if (/high|urgent|to book|pending|to buy/.test(v)) return 'p-red';
+  return 'p-grey';
+};
+
+const STATUS_CYCLE = {
+  events: ['Planned', 'Confirmed', 'Done'],
+  rooms: ['To Book', 'Booked', 'Checked In'],
+  catering: ['Planned', 'Confirmed', 'Done'],
+  supplies: ['To Buy', 'Ordered', 'Bought', 'Packed'],
+  vendors: ['Shortlisted', 'Booked', 'Advance Paid', 'Fully Paid'],
+  checklist: ['Pending', 'In Progress', 'Done'],
+  notes: ['Open', 'Resolved'],
+};
+
+function irctc(x) {
+  if (x.mode !== 'train' || !x.date || !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return null;
+  const adv = BASE_DATA.config.irctcAdvanceDays || 60;
+  const openDate = addDays(x.date, -adv);
+  const [hh, mm] = (BASE_DATA.config.irctcOpenTime || '08:00').split(':').map(Number);
+  const openMs = toUTC(openDate) + (hh * 60 + mm) * 60e3 - IST;
+  const today = istTodayISO();
+  let status, cls;
+  if (today > x.date) { status = t('st_done'); cls = 'p-grey'; }
+  else if (Date.now() >= openMs) { status = t('st_open'); cls = 'p-red'; }
+  else {
+    const n = diffDays(today, openDate);
+    status = n === 0 ? t('st_today') : n === 1 ? t('st_tomorrow') : t('st_in', { n });
+    cls = n <= 3 ? 'p-red' : n <= 10 ? 'p-amber' : 'p-green';
+  }
+  return { openDate, status, cls, pnrs: Math.ceil(x.people.length / 6) };
+}
+
+const vehicle = n => n <= 7 ? t('vh_car') : n <= 12 ? t('vh_tt12') : n <= 17 ? t('vh_tt17') : n <= 26 ? t('vh_mini') : n <= 50 ? t('vh_bus') : t('vh_multi');
+const where = x => `${x.tab}${x.date ? ' · ' + fmtDate(x.date, true) : ''}`;
+
+function computeIssues() {
+  const out = [];
+  const train = trips.filter(x => x.mode === 'train').flatMap(x => x.people.map(p => ({ p, x })));
+  const noAge = train.filter(o => !o.p.age);
+  if (noAge.length) out.push({ sev:'high', text:t('chk_age'), items:noAge.map(o => `${o.p.name} — ${where(o.x)}`) });
+  const noGender = train.filter(o => !o.p.gender);
+  if (noGender.length) out.push({ sev:'high', text:t('chk_gender'), items:noGender.map(o => `${o.p.name} — ${where(o.x)}`) });
+  const undated = trips.filter(x => !x.date);
+  if (undated.length) out.push({ sev:'high', text:t('chk_undated'), items:undated.map(x => `${ICON[x.mode] || ''} ${x.tab}: ${city(x.from)} → ${city(x.to)} (${peopleLabel(heads(x))})`) });
+  if (!ret.length) out.push({ sev:'high', text:t('chk_return'), items:[] });
+
+  const unbookedRooms = M.rooms.filter(r => /to book/i.test(r.status));
+  if (unbookedRooms.length) out.push({ sev:'high', text:t('chk_rooms_unbooked'), items:unbookedRooms.map(r => `${r.hotel || 'Room'} ${r.roomNo} (${r.assignedTo || '-'})`) });
+
+  const comp = trips.flatMap(x => x.people.filter(p => p.companions).map(p => ({ p, x })));
+  if (comp.length) out.push({ sev:'med', text:t('chk_companions'), items:comp.map(o => `${o.p.name} — ${where(o.x)}`) });
+
+  const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/\+\s*\d+/g, '').replace(/[^a-z\u0B80-\u0BFF]/g, '');
+  const seen = new Map();
+  for (const x of onward) for (const p of x.people) {
+    const k = norm(p.name); if (!k) continue;
+    if (!seen.has(k)) seen.set(k, []);
+    seen.get(k).push(`${p.name} (${where(x)})`);
+  }
+  const dupes = [...seen.values()].filter(v => v.length > 1);
+  if (dupes.length) out.push({ sev:'med', text:t('chk_dupes'), items:dupes.map(v => v.join('  ↔  ')) });
+
+  const unpaidVendors = M.vendors.filter(v => v.balance > 0);
+  if (unpaidVendors.length) out.push({ sev:'med', text:t('chk_vendor_bal'), items:unpaidVendors.map(v => `${v.name} (${v.category}): ${inr(v.balance)}${v.dueDate ? ' · ' + fmtDate(v.dueDate, true) : ''}`) });
+
+  const noId = trips.flatMap(x => x.people.filter(p => !p.idType && !p.idDetails).map(p => ({ p, x })));
+  if (noId.length) out.push({ sev:'med', text:t('chk_id'), items:noId.map(o => `${o.p.name} — ${where(o.x)}`) });
+
+  for (const w of BASE_DATA.warnings || []) if (w.type === 'slGap') out.push({ sev:'low', text:t('chk_slgap', w), items:[] });
+  const W = BASE_DATA.config.wedding || {};
+  if (!W.date || !W.venue) out.push({ sev:'low', text:t('chk_wedding'), items:[] });
+  return out;
+}
+
+const stat = (n, l, extra = '', go = '') => `<div class="card stat ${extra}" ${go ? `data-go="${go}"` : ''}><div class="n">${n}</div><div class="l">${l}</div></div>`;
+const cellReq = v => v ? esc(v) : `<span class="miss">${t('missing')}</span>`;
+const cellOpt = v => v ? esc(v) : '<span class="muted">–</span>';
+const secHead = (ic, titleKey, subKey, mod, addKey) => `<div class="sec-head">
+  <div><h2>${ic} ${t(titleKey)}</h2><div class="muted">${t(subKey)}</div></div>
+  <div class="acts">
+    ${mod ? `<button class="btn" data-add="${mod}">＋ ${t(addKey)}</button>` : ''}
+    ${mod && mod !== 'guest' ? `<button class="btn ghost" data-tsv="${mod}">${t('copy_sheet')}</button>` : ''}
+  </div></div>`;
+const emptyCard = (ic, tk, bk, mod, addKey, extra) => `<div class="card empty"><div class="ic">${ic}</div><h2>${t(tk)}</h2><p class="muted">${esc(t(bk, extra))}</p>
+  ${mod ? `<button class="btn" data-add="${mod}">＋ ${t(addKey)}</button>` : ''}</div>`;
+
+// ---------- CRUD Schemas for all 7 planning modules ----------
+const SCHEMAS = {
+  events: {
+    addKey:'add_event', editKey:'edit_event',
+    tsvCols:['date','time','nameEn','nameTa','location','dressCode','coordinator','status','notes'],
+    fields:[
+      { k:'date', l:'Date', type:'date' },
+      { k:'time', l:'Time', ph:'e.g. 9:40 AM – 10:10 AM' },
+      { k:'nameEn', l:'Event Name (English)', req:true, ph:'e.g. Muhurtham' },
+      { k:'nameTa', l:'Event Name (Tamil)', ph:'எ.கா. முகூர்த்தம்' },
+      { k:'location', l:'Location', ph:'Kalyaani Mahal, Paravai' },
+      { k:'dressCode', l:'Dress Code', ph:'Traditional Silk / Veshti' },
+      { k:'coordinator', l:'Coordinator', ph:'Who leads this?' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.events },
+      { k:'notes', l:'Notes', type:'textarea', full:true, ph:'Auspicious time, lagnam, ritual notes…' },
+    ],
+  },
+  rooms: {
+    addKey:'add_room', editKey:'edit_room',
+    tsvCols:['hotel','roomNo','roomType','floor','beds','assignedTo','guestsCount','checkIn','checkOut','elderFriendly','status','notes'],
+    fields:[
+      { k:'hotel', l:'Hotel / Lodge / Mandapam', req:true, ph:'e.g. Kalyaani Mahal Rooms' },
+      { k:'roomNo', l:'Room No', ph:'e.g. 102' },
+      { k:'roomType', l:'Room Type', opts:['AC Double','AC Triple','AC Family','Non-AC Double','Mandapam Room','Suite'] },
+      { k:'floor', l:'Floor / Lift', opts:['Ground Floor','Lift Available','1st Floor','2nd Floor+'] },
+      { k:'beds', l:'Beds', type:'number', def:2 },
+      { k:'assignedTo', l:'Assigned To (Family / Names)', ph:'e.g. Mohanan & Parvanthi' },
+      { k:'guestsCount', l:'Guests Count', type:'number', def:2 },
+      { k:'checkIn', l:'Check-in Date', type:'date' },
+      { k:'checkOut', l:'Check-out Date', type:'date' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.rooms },
+      { k:'elderFriendly', l:'Elder Friendly (Ground floor / Lift)', type:'checkbox', full:true },
+      { k:'notes', l:'Contact / Notes', type:'textarea', full:true, ph:'Reception phone, distance to hall…' },
+    ],
+  },
+  catering: {
+    addKey:'add_meal', editKey:'edit_meal',
+    tsvCols:['date','meal','time','expected','panthiCapacity','menu','dietary','coordinator','status'],
+    fields:[
+      { k:'date', l:'Date', type:'date' },
+      { k:'meal', l:'Meal', req:true, ph:'e.g. Kalyana Virundhu (Lunch)' },
+      { k:'time', l:'Time', ph:'e.g. 11:30 AM – 2:30 PM' },
+      { k:'expected', l:'Expected Guests', type:'number', def:250 },
+      { k:'panthiCapacity', l:'Panthi Capacity (per batch)', type:'number', def:80 },
+      { k:'coordinator', l:'Coordinator' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.catering },
+      { k:'menu', l:'Menu Highlights', type:'textarea', full:true, ph:'Sweet, Payasam, Sambar, Rasam, Kootu…' },
+      { k:'dietary', l:'Dietary / Elder Notes', full:true, ph:'Diabetic friendly, soft food, water bottles…' },
+    ],
+  },
+  supplies: {
+    addKey:'add_supply', editKey:'edit_supply',
+    tsvCols:['category','item','quantity','bringFrom','assignedTo','status','notes'],
+    fields:[
+      { k:'category', l:'Category', opts:['Pooja / Vadhyar','Seer Varisai','Thamboolam / Gifts','Garlands & Flowers','Apparel','Invitations','General'] },
+      { k:'item', l:'Item Name', req:true, ph:'e.g. Thamboolam Bags (Coconuts + Manjal)' },
+      { k:'quantity', l:'Quantity', ph:'e.g. 200 bags' },
+      { k:'bringFrom', l:'Bring From', opts:['Chennai','Buy in Madurai','Vendor Provided'] },
+      { k:'assignedTo', l:'Assigned To', ph:'Who is bringing/buying?' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.supplies },
+      { k:'notes', l:'Notes', type:'textarea', full:true },
+    ],
+  },
+  vendors: {
+    addKey:'add_vendor', editKey:'edit_vendor',
+    tsvCols:['category','name','contact','phone','quote','advance','balance','dueDate','status','notes'],
+    fields:[
+      { k:'category', l:'Category', opts:['Mandapam','Catering','Decor & Flowers','Photo & Video','Nadaswaram / Music','Vadhyar','Makeup / Draping','Travels / Cabs','Hotels','Other'] },
+      { k:'name', l:'Vendor / Business Name', req:true, ph:'e.g. Sri Meenakshi Caterers' },
+      { k:'contact', l:'Contact Person' },
+      { k:'phone', l:'Phone / WhatsApp', ph:'e.g. 98400 12345' },
+      { k:'quote', l:'Total Quote (INR)', type:'number', def:0 },
+      { k:'advance', l:'Advance Paid (INR)', type:'number', def:0 },
+      { k:'dueDate', l:'Balance Due Date', type:'date' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.vendors },
+      { k:'notes', l:'Notes / Deliverables', type:'textarea', full:true },
+    ],
+  },
+  budget: {
+    addKey:'add_budget', editKey:'edit_budget',
+    tsvCols:['category','item','estimated','actual','paid','paidBy','mode','date','notes'],
+    fields:[
+      { k:'category', l:'Category', opts:['Mandapam','Catering','Travel','Accommodation','Decor & Flowers','Photo & Video','Music / Vadhyar','Apparel & Gold','Thamboolam & Gifts','Cash Envelopes / Tips','Misc'] },
+      { k:'item', l:'Item / Description', req:true, ph:'e.g. Kalyaani Mahal Advance' },
+      { k:'estimated', l:'Estimated (INR)', type:'number', def:0 },
+      { k:'actual', l:'Actual (INR)', type:'number', def:0 },
+      { k:'paid', l:'Paid So Far (INR)', type:'number', def:0 },
+      { k:'paidBy', l:'Paid By', ph:'Who paid?' },
+      { k:'mode', l:'Payment Mode', opts:['UPI','Bank Transfer','Cash','Card'] },
+      { k:'date', l:'Payment Date', type:'date' },
+      { k:'notes', l:'Notes / Receipt Ref', type:'textarea', full:true },
+    ],
+  },
+  checklist: {
+    addKey:'add_task', editKey:'edit_task',
+    tsvCols:['timeline','area','task','owner','dueDate','priority','status','notes'],
+    fields:[
+      { k:'timeline', l:'Timeline', opts:['60 Days Before','30 Days Before','14 Days Before','7 Days Before','1 Day Before','Wedding Day','Post Wedding'] },
+      { k:'area', l:'Area', opts:['Transport','Rooms','Hall & Stage','Catering','Rituals & Seer','Vendors','Guests & Invites','General'] },
+      { k:'task', l:'Task', req:true, full:true, ph:'e.g. Book 28 Jan Pandian Express tickets (2 PNRs)' },
+      { k:'owner', l:'Owner', ph:'Family member responsible' },
+      { k:'dueDate', l:'Due Date', type:'date' },
+      { k:'priority', l:'Priority', opts:['High','Medium','Low'] },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.checklist },
+      { k:'notes', l:'Notes', type:'textarea', full:true },
+    ],
+  },
+  notes: {
+    addKey:'add_note', editKey:'edit_note',
+    tsvCols:['date','author','category','title','message','pinned','status'],
+    fields:[
+      { k:'author', l:'Posted By (Organiser Name)', req:true, ph:'e.g. Deepak, Murugavel' },
+      { k:'category', l:'Category', opts:['General','Urgent Issue','Decision','Travel','Rooms','Vendors','Rituals','Reminder'] },
+      { k:'title', l:'Title', req:true, full:true, ph:'Short summary' },
+      { k:'message', l:'Message / Details', type:'textarea', req:true, full:true, ph:'Details, issues, contacts, or questions…' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.notes },
+      { k:'date', l:'Date / Time', ph:'Auto-filled if blank' },
+      { k:'pinned', l:'Pin to top & Overview', type:'checkbox', full:true },
+    ],
+  },
+};
+
+function openModuleModal(mod, idx = null) {
+  const sc = SCHEMAS[mod];
+  const item = idx !== null ? M[mod][idx] : {};
+  let fhtml = sc.fields.map(f => {
+    const val = item[f.k] ?? f.def ?? '';
+    let inp = '';
+    if (f.opts) {
+      inp = `<select name="${f.k}">${f.opts.map(o => `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    } else if (f.type === 'textarea') {
+      inp = `<textarea name="${f.k}" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
+    } else if (f.type === 'checkbox') {
+      return `<div class="m-field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="${f.k}" ${val ? 'checked' : ''}> ${esc(f.l)}</label></div>`;
+    } else {
+      inp = `<input type="${f.type || 'text'}" name="${f.k}" value="${esc(val)}" ${f.req ? 'required' : ''} placeholder="${esc(f.ph || '')}">`;
+    }
+    return `<div class="m-field ${f.full ? 'full' : ''}"><label>${esc(f.l)}${f.req ? ' *' : ''}</label>${inp}</div>`;
+  }).join('');
+
+  $('#modalBox').innerHTML = `<form id="mForm">
+    <h2>${idx !== null ? '✏️ ' + t(sc.editKey) : '＋ ' + t(sc.addKey)}</h2>
+    <div class="m-grid">${fhtml}</div>
+    <div class="m-foot">
+      ${idx !== null ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">🗑️ ${t('del')}</button>` : ''}
+      <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
+      <button type="submit" class="btn">💾 ${t('save')}</button>
+    </div></form>`;
+  $('#modalBg').classList.add('open');
+  $('#mCancel').onclick = closeModal;
+  if ($('#mDel')) $('#mDel').onclick = () => {
+    if (!confirm(t('confirm_del'))) return;
+    M[mod].splice(idx, 1);
+    closeModal(); commitEdit(t('deleted_toast'), { module: mod, items: M[mod] });
+  };
+  $('#mForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), obj = {};
+    for (const f of sc.fields) {
+      if (f.type === 'checkbox') obj[f.k] = !!fd.get(f.k);
+      else if (f.type === 'number') obj[f.k] = Number(fd.get(f.k) || 0);
+      else obj[f.k] = String(fd.get(f.k) || '').trim();
+    }
+    if (mod === 'vendors') obj.balance = Math.max(0, (obj.quote || 0) - (obj.advance || 0));
+    if (mod === 'notes' && !obj.date) obj.date = fmtDateTime(Date.now());
+    if (idx !== null) M[mod][idx] = obj; else M[mod].push(obj);
+    closeModal(); commitEdit(t('saved_toast'), { module: mod, items: M[mod] });
+  };
+}
+
+function openGuestModal(gid = null, defaultDir = 'onward') {
+  let found = null;
+  if (gid) {
+    for (let ti = 0; ti < STATE.trips.length; ti++) {
+      const tr = STATE.trips[ti];
+      const pi = tr.people.findIndex((p, idx) => `${tr.id}|${p.sl || idx}|${p.name}` === gid);
+      if (pi >= 0) { found = { ti, pi, tr, p: tr.people[pi] }; break; }
+    }
+  }
+  const p = found ? found.p : { name:'', count:1, age:'', gender:'', berth:'', idType:'', idDetails:'', phone:'', vehicle:'', pnr:'', side:'', relation:'', priority:'', notes:'' };
+  const tr = found ? found.tr : { direction: defaultDir, mode:'train', from: defaultDir === 'return' ? 'Madurai' : 'Chennai', to: defaultDir === 'return' ? 'Chennai' : 'Madurai', date: defaultDir === 'return' ? '2027-02-01' : '' };
+
+  $('#modalBox').innerHTML = `<form id="mForm">
+    <h2>${found ? '✏️ ' + t('edit_guest') : '＋ ' + t('add_guest')}</h2>
+    <div class="m-grid">
+      <div class="m-field"><label>Name *</label><input name="name" required value="${esc(p.name)}" placeholder="e.g. K.M. Mohanan"></div>
+      <div class="m-field"><label>Count (Headcount)</label><input type="number" min="1" name="count" value="${esc(p.count || 1)}"></div>
+      <div class="m-field"><label>Side (Bride / Groom)</label><select name="side">
+        ${['','Bride','Groom','Common'].map(s => `<option value="${s}" ${(p.side || '') === s ? 'selected' : ''}>${s || '—'}</option>`).join('')}
+      </select></div>
+      <div class="m-field"><label>Relation</label><input name="relation" value="${esc(p.relation || '')}" placeholder="e.g. Parents, Maternal Uncle, Cousin, Friend"></div>
+      <div class="m-field"><label>Guest Priority</label><select name="priority">
+        ${['','VIP','Close Family','Family','Friend','General'].map(pr => `<option value="${pr}" ${(p.priority || '') === pr ? 'selected' : ''}>${pr || '—'}</option>`).join('')}
+      </select></div>
+      <div class="m-field"><label>Direction</label><select name="direction">
+        <option value="onward" ${tr.direction !== 'return' ? 'selected' : ''}>To Madurai (Onward)</option>
+        <option value="return" ${tr.direction === 'return' ? 'selected' : ''}>Return to Chennai / Hosur</option>
+      </select></div>
+      <div class="m-field"><label>Travel Mode</label><select name="mode">
+        ${['train','van','bus','car','road','flight'].map(m => `<option value="${m}" ${tr.mode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}
+      </select></div>
+      <div class="m-field"><label>From City</label><input name="from" value="${esc(tr.from || '')}" placeholder="Chennai / Hosur / Madurai"></div>
+      <div class="m-field"><label>To City</label><input name="to" value="${esc(tr.to || '')}" placeholder="Madurai / Chennai"></div>
+      <div class="m-field"><label>Travel Date</label><input type="date" name="date" value="${esc(tr.date || '')}"></div>
+      <div class="m-field"><label>Age</label><input name="age" value="${esc(p.age || '')}" placeholder="e.g. 58"></div>
+      <div class="m-field"><label>Gender</label><select name="gender">
+        <option value="" ${!p.gender ? 'selected' : ''}>—</option>
+        <option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option>
+        <option value="Female" ${p.gender === 'Female' ? 'selected' : ''}>Female</option>
+      </select></div>
+      <div class="m-field"><label>Berth Preference</label><select name="berth">
+        ${['','Lower','Middle','Upper','Side Lower','Side Upper','No Preference'].map(b => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b || '—'}</option>`).join('')}
+      </select></div>
+      <div class="m-field"><label>ID Proof Type</label><input name="idType" value="${esc(p.idType || '')}" placeholder="Aadhaar / Voter ID"></div>
+      <div class="m-field"><label>ID Proof Details</label><input name="idDetails" value="${esc(p.idDetails || '')}" placeholder="Last 4 digits or ID no"></div>
+      <div class="m-field"><label>Phone</label><input name="phone" value="${esc(p.phone || '')}" placeholder="98400 12345"></div>
+      <div class="m-field"><label>Train / Vehicle & PNR</label><input name="pnr" value="${esc(p.pnr || '')}" placeholder="Pandian Exp / PNR / Seat"></div>
+      <div class="m-field full"><label>Notes</label><textarea name="notes">${esc(p.notes || '')}</textarea></div>
+    </div>
+    <div class="m-foot">
+      ${found ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">🗑️ ${t('del')}</button>` : ''}
+      <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
+      <button type="submit" class="btn">💾 ${t('save')}</button>
+    </div></form>`;
+  $('#modalBg').classList.add('open');
+  $('#mCancel').onclick = closeModal;
+  if ($('#mDel')) $('#mDel').onclick = () => {
+    if (!confirm(t('confirm_del'))) return;
+    STATE.trips[found.ti].people.splice(found.pi, 1);
+    if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
+    closeModal(); commitEdit(t('deleted_toast'));
+  };
+  $('#mForm').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const dir = fd.get('direction'), mode = fd.get('mode'), from = String(fd.get('from') || '').trim(), to = String(fd.get('to') || '').trim(), date = String(fd.get('date') || '').trim() || null;
+    const name = String(fd.get('name') || '').trim();
+    const newPerson = {
+      sl: found ? found.p.sl : '',
+      name,
+      count: Math.max(1, Number(fd.get('count') || 1)),
+      age: String(fd.get('age') || '').trim(),
+      gender: String(fd.get('gender') || '').trim(),
+      berth: String(fd.get('berth') || '').trim(),
+      idType: String(fd.get('idType') || '').trim(),
+      idDetails: String(fd.get('idDetails') || '').trim(),
+      phone: String(fd.get('phone') || '').trim(),
+      vehicle: found ? (found.p.vehicle || '') : '',
+      pnr: String(fd.get('pnr') || '').trim(),
+      side: String(fd.get('side') || '').trim(),
+      relation: String(fd.get('relation') || '').trim(),
+      priority: String(fd.get('priority') || '').trim(),
+      notes: String(fd.get('notes') || '').trim(),
+      companions: /\+\s*\d+/.test(name),
+    };
+    if (found) {
+      STATE.trips[found.ti].people.splice(found.pi, 1);
+      if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
+    }
+    let dest = STATE.trips.find(x => x.direction === dir && x.mode === mode && (x.date || null) === date && (x.from || '').toLowerCase() === from.toLowerCase());
+    if (!dest) {
+      const tabName = dir === 'return' ? 'Return' : (mode === 'train' ? 'Train' : mode === 'van' ? 'Bus' : from || 'Road');
+      dest = { id: `${tabName}|${mode}|${date || 'undated'}|${from}|${to}`, tab: tabName, title: tabName, mode, direction: dir, from, to, date, fields: [], people: [] };
+      STATE.trips.push(dest);
+    }
+    if (!newPerson.sl) newPerson.sl = String(dest.people.length + 1);
+    dest.people.push(newPerson);
+    const syncJob = dir === 'return'
+      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
+      : { module: 'guest_upsert', prevName: found ? found.p.name : newPerson.name, guest: { ...newPerson, tab: dest.tab } };
+    closeModal(); commitEdit(t('saved_toast'), syncJob);
+  };
+}
+const closeModal = () => $('#modalBg').classList.remove('open');
+
+function copyTabTSV(mod) {
+  const sc = SCHEMAS[mod];
+  const rows = (M[mod] || []).map(item => sc.tsvCols.map(k => {
+    const v = item[k];
+    return typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v ?? '').replace(/\t|\r?\n/g, ' ');
+  }).join('\t'));
+  if (!rows.length) { toast('Nothing to copy yet'); return; }
+  copyText(rows.join('\n'), t('copied_sheet'));
+}
+
+function exportStateJSON() {
+  const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wedding-updates.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function renderEditBar() {
+  const n = STATE.changeCount || 0;
+  $('#editBar').classList.toggle('show', n > 0);
+  if (!n) return;
+  $('#editBarIn').innerHTML = `<span style="flex:1"><b>${t('edits_banner', { n })}</b></span>
+    <button class="btn sm" id="btnExportJson">${t('export_json')}</button>
+    <button class="btn ghost sm" id="btnRevert">${t('revert_edits')}</button>`;
+  $('#btnExportJson').onclick = exportStateJSON;
+  $('#btnRevert').onclick = () => {
+    if (!confirm(t('confirm_revert'))) return;
+    localStorage.removeItem(STORAGE_KEY);
+    initState(); renderAll(); toast('Restored');
+  };
+}
+
+// ---------- 1. Overview ----------
+function renderOverview() {
+  const W = BASE_DATA.config.wedding || {};
+  const today = istTodayISO();
+  const firstDep = onward.map(x => x.date).filter(Boolean).sort()[0];
+  let h = `<details class="guide" id="guideBox" ${showGuide ? 'open' : ''}>
+    <summary>💡 ${t('guide_title')}</summary>
+    <ul><li>${t('guide_1')}</li><li>${t('guide_2')}</li><li>${t('guide_3')}</li><li>${t('guide_4')}</li></ul>
+  </details>`;
+
+  h += `<div class="card hero"><div class="muted">📍 ${esc(city(W.city || 'Madurai'))}${W.venue ? ' · <b>' + esc(W.venue) + '</b>' : ''}</div>`;
+  if (W.venueAddress) h += `<div class="muted">${esc(W.venueAddress)}</div>`;
+  if (W.date) {
+    const n = diffDays(today, W.date);
+    h += `<div class="big">💍 ${fmtDate(W.date)}</div><div>${W.muhurthamTime ? t('muhurtham') + ': <b>' + esc(W.muhurthamTime) + '</b> · ' : ''}${n > 0 ? t('days_to_go', { n }) : n === 0 ? t('today') : ''}</div>`;
+  } else h += `<div class="muted" style="margin:4px 0">${t('wedding_date_unset')}</div>`;
+  if (firstDep) {
+    const n = diffDays(today, firstDep);
+    h += `<div style="margin-top:6px">${t('first_departure')}: <b>${fmtDate(firstDep)}</b>${n > 0 ? ' · ' + t('days_to_go', { n }) : ''}</div>`;
+  }
+  if (W.venueMapsUrl || W.hallManagerPhone) {
+    h += `<div class="hero-links">`;
+    if (W.venueMapsUrl) h += `<a class="btn sm" href="${esc(W.venueMapsUrl)}" target="_blank" rel="noopener">${t('open_maps')}</a>`;
+    if (W.hallManagerPhone) h += `<a class="btn ghost sm" href="tel:${esc(digits(W.hallManagerPhone))}">${t('call_hall')}${W.hallManager ? ' (' + esc(W.hallManager) + ')' : ''}</a>`;
+    h += `</div>`;
+  }
+  h += `</div>`;
+
+  const byMode = {};
+  onward.forEach(x => byMode[x.mode] = (byMode[x.mode] || 0) + heads(x));
+  const urgent = computeIssues().filter(i => i.sev === 'high').length;
+  const bookedRooms = M.rooms.filter(r => /booked|checked/i.test(r.status)).length;
+  const budgetPaid = M.budget.reduce((s, b) => s + Number(b.paid || 0), 0);
+  const doneTasks = M.checklist.filter(c => /done/i.test(c.status)).length;
+
+  h += `<div class="grid">
+    ${stat(totalOnward, t('total_people'), '', 'guests')}
+    ${stat(`${bookedRooms}/${M.rooms.length}`, '🏨 ' + t('rooms_booked'), '', 'rooms')}
+    ${stat(inr(budgetPaid), '💰 ' + t('budget_paid'), '', 'budget')}
+    ${stat(`${doneTasks}/${M.checklist.length}`, '✅ ' + t('tasks_done'), 'green', 'checklist')}
+    ${stat(urgent, '⚠️ ' + t('urgent_items'), urgent ? 'red' : '', 'checks')}
+  </div>`;
+
+  const dl = trips.map(x => ({ x, ir: irctc(x) })).filter(o => o.ir && o.ir.cls !== 'p-grey').sort((a, b) => cmpDate(a.ir.openDate, b.ir.openDate));
+  const pinnedNotes = (M.notes || []).filter(n => n.pinned && !/resolved/i.test(n.status));
+  if (pinnedNotes.length) {
+    h += `<div class="card" style="border-top:3px solid var(--gold)"><h2>📌 ${t('pinned_notes')}</h2>`;
+    for (const n of pinnedNotes) {
+      h += `<div style="padding:8px 0;border-bottom:1px dashed var(--line)">
+        <div><span class="pill ${statusCls(n.category)}">${esc(n.category)}</span> <b>${esc(n.title)}</b> <span class="muted">— ${esc(n.author)}${n.date ? ' · ' + esc(n.date) : ''}</span></div>
+        <div style="font-size:13.5px;margin-top:3px;white-space:pre-wrap">${esc(n.message)}</div></div>`;
+    }
+    h += `<div style="margin-top:10px"><button class="btn ghost sm" data-go="notes">📝 ${t('nav_notes')} →</button></div></div>`;
+  }
+  if (dl.length) {
+    h += `<div class="card"><h2>🚆 ${t('deadlines')}</h2><div class="muted">${t('deadline_note', { d: BASE_DATA.config.irctcAdvanceDays || 60 })}</div>`;
+    for (const { x, ir } of dl) h += `<div class="deadline"><div class="d">${fmtDate(ir.openDate)}</div><div class="m">${t('journey')}: ${fmtDate(x.date, true)} · ${esc(city(x.from))} → ${esc(city(x.to))} · ${peopleLabel(x.people.length)} · ${pnrLabel(ir.pnrs)}</div><span class="pill ${ir.cls}">${esc(ir.status)}</span></div>`;
+    h += `</div>`;
+  }
+
+  const dates = [...new Set(onward.map(x => x.date || ''))].sort(cmpDate);
+  const modes = [...new Set(onward.map(x => x.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
+  const cnt = (d, m) => onward.filter(x => (x.date || '') === d && x.mode === m).reduce((s, x) => s + heads(x), 0);
+  h += `<div class="card"><h2>📅 ${t('arrivals')}</h2><div class="muted">${t('arrivals_note')}</div><div class="tbl"><table><thead><tr><th>${t('col_date')}</th>${modes.map(m => `<th class="num">${ICON[m] || ''} ${modeName(m)}</th>`).join('')}<th class="num">${t('total')}</th></tr></thead><tbody>`;
+  for (const d of dates) {
+    const row = modes.map(m => cnt(d, m));
+    h += `<tr><td>${d ? fmtDate(d) : `<span class="miss">${t('date_unset')}</span>`}</td>${row.map(n => `<td class="num">${n || '–'}</td>`).join('')}<td class="num"><b>${row.reduce((a, b) => a + b, 0)}</b></td></tr>`;
+  }
+  h += `</tbody><tfoot><tr><td>${t('total')}</td>${modes.map(m => `<td class="num">${byMode[m]}</td>`).join('')}<td class="num">${totalOnward}</td></tr></tfoot></table></div></div>`;
+  $('#sec-overview').innerHTML = h;
+  $('#guideBox').addEventListener('toggle', e => { showGuide = e.target.open; localStorage.setItem('wp_guide', showGuide ? '1' : '0'); });
+}
+
+// ---------- 2. Events ----------
+function renderEvents() {
+  let h = secHead('🪔', 'nav_events', 'sub_events', 'events', 'add_event');
+  if (!M.events.length) { $('#sec-events').innerHTML = h + emptyCard('🪔', 'events_empty_title', 'events_empty_body', 'events', 'add_event'); return; }
+  const indexed = M.events.map((ev, idx) => ({ ev, idx })).sort((a, b) => cmpDate(a.ev.date, b.ev.date));
+  const byDate = new Map();
+  indexed.forEach(o => { const k = o.ev.date || 'undated'; if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(o); });
+  for (const [d, list] of byDate.entries()) {
+    h += `<div class="card"><h2>📅 ${d === 'undated' ? t('date_unset') : fmtDate(d)}</h2><div class="timeline">`;
+    for (const { ev, idx } of list) {
+      const title = lang === 'ta' ? (ev.nameTa || ev.nameEn) : (ev.nameEn || ev.nameTa);
+      const sub = lang === 'ta' ? (ev.nameTa && ev.nameEn ? ev.nameEn : '') : (ev.nameTa || '');
+      h += `<div class="tl-item"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${ev.time ? `<span class="pill p-gold">🕒 ${esc(ev.time)}</span>` : ''}
+        <b>${esc(title)}</b>${sub ? ` <span class="muted">(${esc(sub)})</span>` : ''}
+        <span class="pill tap ${statusCls(ev.status)}" data-cycle="events:${idx}" title="Tap to change status">${esc(ev.status)}</span>
+        <span style="margin-left:auto;display:flex;gap:4px">
+          <button class="ic-btn" data-edit="events:${idx}">✏️</button>
+          <button class="ic-btn del" data-del="events:${idx}">🗑️</button>
+        </span></div>
+        <div class="muted" style="margin-top:3px">${[ev.location && '📍 ' + ev.location, ev.dressCode && '👗 ' + ev.dressCode, ev.coordinator && '👤 ' + ev.coordinator].filter(Boolean).map(esc).join(' · ')}</div>
+        ${ev.notes ? `<div style="font-size:13px;margin-top:3px">${esc(ev.notes)}</div>` : ''}</div>`;
+    }
+    h += `</div></div>`;
+  }
+  $('#sec-events').innerHTML = h;
+}
+
+// ---------- 3. Travel ----------
+function tripCard(x) {
+  const n = heads(x), ir = irctc(x), isTrain = x.mode === 'train';
+  const hasPnr = x.people.some(p => p.vehicle || p.pnr);
+  let h = `<div class="card trip" data-id="${esc(x.id)}"><div class="trip-h"><span class="ic">${ICON[x.mode] || '🚗'}</span>
+    <div class="t"><h3>${modeName(x.mode)} · ${esc(city(x.from))} → ${esc(city(x.to))}</h3><div class="muted">${fmtDate(x.date)} · ${t('sheet_tab')}: ${esc(x.tab)}</div></div>
+    <span class="pill p-gold">${peopleLabel(n)}</span></div>`;
+  if (ir) h += `<div><span class="pill ${ir.cls}">${esc(ir.status)}</span> <span class="muted">${t('opens_on')}: ${fmtDate(ir.openDate)} · ${pnrLabel(ir.pnrs)}</span></div>`;
+  if (!isTrain) h += `<div class="muted">${t('seats_needed')}: <b>${n}</b> — ${esc(vehicle(n))}</div>`;
+  (isTrain ? chunk(x.people, 6) : [x.people]).forEach((g, i) => {
+    if (isTrain) h += `<div class="grp">${t('group', { n: i + 1 })} · ${peopleLabel(g.length)}</div>`;
+    h += `<div class="tbl"><table><thead><tr><th>#</th><th>${t('col_name')}</th>` +
+      (isTrain ? `<th>${t('col_age')}</th><th>${t('col_gender')}</th><th>${t('col_berth')}</th>` : `<th class="num">${t('col_count')}</th><th>${t('col_age')}</th>`) +
+      (hasPnr ? `<th>${t('col_pnr')}</th>` : `<th>${t('col_id')}</th>`) + `<th></th></tr></thead><tbody>`;
+    g.forEach((p, idx) => {
+      const pi = x.people.indexOf(p);
+      const gid = `${x.id}|${p.sl || pi}|${p.name}`;
+      h += `<tr><td>${esc(p.sl)}</td><td>${esc(p.name)}</td>` +
+        (isTrain ? `<td>${cellReq(p.age)}</td><td>${cellReq(p.gender)}</td><td>${cellOpt(p.berth)}</td>` : `<td class="num">${p.count}</td><td>${cellOpt(p.age)}</td>`) +
+        (hasPnr ? `<td>${cellOpt([p.vehicle, p.pnr].filter(Boolean).join(' / '))}</td>` : `<td>${cellOpt([p.idType, p.idDetails].filter(Boolean).join(': '))}</td>`) +
+        `<td style="white-space:nowrap"><button class="ic-btn" data-gedit="${esc(gid)}">✏️</button></td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+  });
+  if (ir && ir.cls !== 'p-grey') h += `<div class="tip">💡 ${t('irctc_tips')}</div>`;
+  h += `<div class="actions"><button class="btn" data-act="copy">📋 ${t('copy')}</button><button class="btn ghost" data-act="share">📤 ${t('share')}</button><button class="btn ghost" data-act="print">🖨️ ${t('print')}</button></div></div>`;
+  return h;
+}
+
+function tripText(x) {
+  const isTrain = x.mode === 'train';
+  const lines = [`${ICON[x.mode] || ''} ${modeName(x.mode)} · ${city(x.from)} → ${city(x.to)}`, fmtDate(x.date), peopleLabel(heads(x)), ''];
+  (isTrain ? chunk(x.people, 6) : [x.people]).forEach((g, i) => {
+    if (isTrain) lines.push(`— ${t('group', { n: i + 1 })} —`);
+    g.forEach((p, j) => {
+      const extra = [p.age, p.gender, p.pnr].filter(Boolean).join(', ');
+      lines.push(`${isTrain ? j + 1 : (p.sl || j + 1)}. ${p.name}${extra ? ` (${extra})` : ''}${!isTrain && p.count > 1 && !p.companions ? ` ×${p.count}` : ''}`);
+    });
+    lines.push('');
+  });
+  return lines.join('\n').trim();
+}
+
+function renderTravel() {
+  const retCount = ret.reduce((s, x) => s + heads(x), 0);
+  let h = `<div class="sec-head">
+    <div class="chips" style="margin:0">
+      <button class="chip ${travelDir === 'onward' ? 'on' : ''}" data-tdir="onward">➡️ ${t('onward_tab')} (${totalOnward})</button>
+      <button class="chip ${travelDir === 'return' ? 'on' : ''}" data-tdir="return">🏠 ${t('return_tab')} (${retCount})</button>
+    </div>
+    <button class="btn" data-add="guest:${travelDir}">＋ ${t('add_guest')}</button>
+  </div>`;
+  const list = travelDir === 'onward' ? onward : ret;
+  if (!list.length) {
+    h += emptyCard('🏠', 'return_empty_title', 'return_empty_body', 'guest:' + travelDir, 'add_guest', { n: totalOnward });
+    $('#sec-travel').innerHTML = h;
+    return;
+  }
+  const dates = [...new Set(list.map(x => x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
+  const total = list.reduce((s, x) => s + heads(x), 0);
+  h += `<div class="chips"><button class="chip ${travelFilter === 'all' ? 'on' : ''}" data-filter="all">${t('all')} (${total})</button>`;
+  for (const d of dates) {
+    const n = list.filter(x => (x.date || 'none') === d).reduce((s, x) => s + heads(x), 0);
+    h += `<button class="chip ${travelFilter === d ? 'on' : ''}" data-filter="${d}">${d === 'none' ? t('date_unset') : fmtDate(d, true)} (${n})</button>`;
+  }
+  h += `</div>`;
+  h += list.filter(x => travelFilter === 'all' || (x.date || 'none') === travelFilter).map(tripCard).join('');
+  $('#sec-travel').innerHTML = h;
+}
+
+// ---------- 4. Rooms ----------
+function renderRooms() {
+  let h = secHead('🏨', 'nav_rooms', 'sub_rooms', 'rooms', 'add_room');
+  if (!M.rooms.length) { $('#sec-rooms').innerHTML = h + emptyCard('🏨', 'rooms_empty_title', 'rooms_empty_body', 'rooms', 'add_room'); return; }
+  const hotels = [...new Set(M.rooms.map(r => r.hotel || 'Other'))];
+  const indexed = M.rooms.map((r, idx) => ({ r, idx })).filter(({ r }) => (roomHotel === 'all' || (r.hotel || 'Other') === roomHotel) && (!roomElderOnly || r.elderFriendly));
+  const totalBeds = indexed.reduce((s, o) => s + Number(o.r.beds || 0), 0);
+  const assignedGuests = indexed.reduce((s, o) => s + Number(o.r.guestsCount || 0), 0);
+  h += `<div class="grid">${stat(indexed.length, '🏨 ' + t('nav_rooms'))}${stat(totalBeds, '🛏️ Beds')}${stat(assignedGuests, '👥 ' + t('col_expected'))}</div>`;
+  h += `<div class="chips"><button class="chip ${roomHotel === 'all' ? 'on' : ''}" data-rhotel="all">${t('all')}</button>` +
+    hotels.map(ht => `<button class="chip ${roomHotel === ht ? 'on' : ''}" data-rhotel="${esc(ht)}">${esc(ht)}</button>`).join('') +
+    `<button class="chip ${roomElderOnly ? 'on' : ''}" data-relder="1">${t('elder_only')}</button></div>`;
+  h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_hotel')}</th><th>${t('col_room')}</th><th>${t('col_type')}</th><th>${t('col_floor')}</th><th>${t('col_assigned')}</th><th>${t('col_stay')}</th><th>${t('col_status')}</th><th>${t('col_actions')}</th></tr></thead><tbody>`;
+  for (const { r, idx } of indexed) {
+    h += `<tr><td><b>${esc(r.hotel)}</b>${r.notes ? `<div class="muted">${esc(r.notes)}</div>` : ''}</td>
+      <td>${esc(r.roomNo || '–')}</td><td>${esc(r.roomType || '–')}</td>
+      <td>${esc(r.floor || '–')}${r.elderFriendly ? `<div><span class="pill p-green">${t('elder_badge')}</span></div>` : ''}</td>
+      <td>${esc(r.assignedTo || '–')}${r.guestsCount ? ` <span class="muted">(${r.guestsCount})</span>` : ''}</td>
+      <td>${r.checkIn ? fmtDate(r.checkIn, true) : '–'} → ${r.checkOut ? fmtDate(r.checkOut, true) : '–'}</td>
+      <td><span class="pill tap ${statusCls(r.status)}" data-cycle="rooms:${idx}">${esc(r.status)}</span></td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-edit="rooms:${idx}">✏️</button> <button class="ic-btn del" data-del="rooms:${idx}">🗑️</button></td></tr>`;
+  }
+  h += `</tbody></table></div></div>`;
+  $('#sec-rooms').innerHTML = h;
+}
+
+// ---------- 5. Catering ----------
+function renderCatering() {
+  let h = secHead('🍛', 'nav_catering', 'sub_catering', 'catering', 'add_meal');
+  if (!M.catering.length) { $('#sec-catering').innerHTML = h + emptyCard('🍛', 'catering_empty_title', 'catering_empty_body', 'catering', 'add_meal'); return; }
+  h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_date')}</th><th>${t('col_meal')}</th><th>${t('col_time')}</th><th class="num">${t('col_expected')}</th><th class="num">${t('col_panthi')}</th><th>${t('col_menu')}</th><th>${t('col_status')}</th><th>${t('col_actions')}</th></tr></thead><tbody>`;
+  M.catering.forEach((c, idx) => {
+    const batches = c.expected && c.panthiCapacity ? Math.ceil(c.expected / c.panthiCapacity) : 0;
+    h += `<tr><td>${c.date ? fmtDate(c.date, true) : '–'}</td><td><b>${esc(c.meal)}</b>${c.coordinator ? `<div class="muted">👤 ${esc(c.coordinator)}</div>` : ''}</td>
+      <td>${esc(c.time || '–')}</td><td class="num"><b>${c.expected || '–'}</b></td>
+      <td class="num">${batches ? `<span class="pill p-gold">${t('batches', { n: batches })}</span><div class="muted">${c.panthiCapacity}/batch</div>` : '–'}</td>
+      <td>${esc(c.menu || '–')}${c.dietary ? `<div class="muted">🥗 ${esc(c.dietary)}</div>` : ''}</td>
+      <td><span class="pill tap ${statusCls(c.status)}" data-cycle="catering:${idx}">${esc(c.status)}</span></td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-edit="catering:${idx}">✏️</button> <button class="ic-btn del" data-del="catering:${idx}">🗑️</button></td></tr>`;
+  });
+  h += `</tbody></table></div></div>`;
+  $('#sec-catering').innerHTML = h;
+}
+
+// ---------- 6. Supplies ----------
+function renderSupplies() {
+  let h = secHead('🛍️', 'nav_supplies', 'sub_supplies', 'supplies', 'add_supply');
+  if (!M.supplies.length) { $('#sec-supplies').innerHTML = h + emptyCard('🛍️', 'supplies_empty_title', 'supplies_empty_body', 'supplies', 'add_supply'); return; }
+  const cats = [...new Set(M.supplies.map(s => s.category))];
+  const indexed = M.supplies.map((s, idx) => ({ s, idx })).filter(o => supplyCat === 'all' || o.s.category === supplyCat);
+  h += `<div class="chips"><button class="chip ${supplyCat === 'all' ? 'on' : ''}" data-scat="all">${t('all')} (${M.supplies.length})</button>` +
+    cats.map(c => `<button class="chip ${supplyCat === c ? 'on' : ''}" data-scat="${esc(c)}">${esc(c)}</button>`).join('') + `</div>`;
+  h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_cat')}</th><th>${t('col_item')}</th><th>${t('col_qty')}</th><th>${t('col_from')}</th><th>${t('col_owner')}</th><th>${t('col_status')}</th><th>${t('col_actions')}</th></tr></thead><tbody>`;
+  for (const { s, idx } of indexed) {
+    h += `<tr><td>${esc(s.category)}</td><td><b>${esc(s.item)}</b>${s.notes ? `<div class="muted">${esc(s.notes)}</div>` : ''}</td>
+      <td>${esc(s.quantity || '–')}</td><td>${esc(s.bringFrom)}</td><td>${esc(s.assignedTo || '–')}</td>
+      <td><span class="pill tap ${statusCls(s.status)}" data-cycle="supplies:${idx}">${esc(s.status)}</span></td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-edit="supplies:${idx}">✏️</button> <button class="ic-btn del" data-del="supplies:${idx}">🗑️</button></td></tr>`;
+  }
+  h += `</tbody></table></div></div>`;
+  $('#sec-supplies').innerHTML = h;
+}
+
+// ---------- 7. Vendors ----------
+function renderVendors() {
+  let h = secHead('📞', 'nav_vendors', 'sub_vendors', 'vendors', 'add_vendor');
+  if (!M.vendors.length) { $('#sec-vendors').innerHTML = h + emptyCard('📞', 'vendors_empty_title', 'vendors_empty_body', 'vendors', 'add_vendor'); return; }
+  const cats = [...new Set(M.vendors.map(v => v.category))];
+  const indexed = M.vendors.map((v, idx) => ({ v, idx })).filter(o => vendorCat === 'all' || o.v.category === vendorCat);
+  const totQuote = indexed.reduce((s, o) => s + Number(o.v.quote || 0), 0);
+  const totAdv = indexed.reduce((s, o) => s + Number(o.v.advance || 0), 0);
+  const totBal = indexed.reduce((s, o) => s + Number(o.v.balance || 0), 0);
+  h += `<div class="grid">${stat(inr(totQuote), t('quote'))}${stat(inr(totAdv), t('advance'), 'green')}${stat(inr(totBal), t('balance'), totBal ? 'red' : '')}</div>`;
+  h += `<div class="chips"><button class="chip ${vendorCat === 'all' ? 'on' : ''}" data-vcat="all">${t('all')} (${M.vendors.length})</button>` +
+    cats.map(c => `<button class="chip ${vendorCat === c ? 'on' : ''}" data-vcat="${esc(c)}">${esc(c)}</button>`).join('') + `</div>`;
+  h += `<div class="card">` + indexed.map(({ v, idx }) => `<div class="v-card"><div style="flex:1;min-width:200px">
+    <div><span class="pill p-gold">${esc(v.category)}</span> <b>${esc(v.name)}</b> <span class="pill tap ${statusCls(v.status)}" data-cycle="vendors:${idx}">${esc(v.status)}</span></div>
+    <div class="muted" style="margin-top:4px">${[v.contact && '👤 ' + v.contact, v.phone && '📱 ' + v.phone, v.dueDate && t('due') + ': ' + fmtDate(v.dueDate, true)].filter(Boolean).map(esc).join(' · ')}</div>
+    <div style="font-size:13px;margin-top:4px">${t('quote')}: <b>${inr(v.quote)}</b> · ${t('advance')}: ${inr(v.advance)} · ${t('balance')}: <b style="color:${v.balance ? 'var(--red)' : 'var(--green)'}">${inr(v.balance)}</b></div>
+    ${v.notes ? `<div class="muted" style="margin-top:2px">${esc(v.notes)}</div>` : ''}</div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      ${v.phone ? `<a class="btn sm" href="tel:${esc(digits(v.phone))}">📞 ${t('call')}</a><a class="btn ghost sm" href="https://wa.me/${esc(waPhone(v.phone))}" target="_blank" rel="noopener">💬 ${t('whatsapp')}</a>` : ''}
+      <button class="ic-btn" data-edit="vendors:${idx}">✏️</button><button class="ic-btn del" data-del="vendors:${idx}">🗑️</button>
+    </div></div>`).join('') + `</div>`;
+  $('#sec-vendors').innerHTML = h;
+}
+
+// ---------- 8. Budget ----------
+function renderBudget() {
+  let h = secHead('💰', 'nav_budget', 'sub_budget', 'budget', 'add_budget');
+  if (!M.budget.length) { $('#sec-budget').innerHTML = h + emptyCard('💰', 'budget_empty_title', 'budget_empty_body', 'budget', 'add_budget'); return; }
+  const est = M.budget.reduce((s, b) => s + Number(b.estimated || 0), 0);
+  const act = M.budget.reduce((s, b) => s + Number(b.actual || b.estimated || 0), 0);
+  const paid = M.budget.reduce((s, b) => s + Number(b.paid || 0), 0);
+  const bal = Math.max(0, act - paid);
+  h += `<div class="grid">${stat(inr(est), t('col_est'))}${stat(inr(act), t('col_act'))}${stat(inr(paid), t('col_paid'), 'green')}${stat(inr(bal), t('col_bal'), bal ? 'red' : '')}</div>`;
+
+  const byCat = new Map();
+  for (const b of M.budget) {
+    const cur = byCat.get(b.category) || { est:0, act:0, paid:0 };
+    cur.est += Number(b.estimated || 0); cur.act += Number(b.actual || b.estimated || 0); cur.paid += Number(b.paid || 0);
+    byCat.set(b.category, cur);
+  }
+  h += `<div class="card"><h2>📊 ${t('budget_by_cat')}</h2>`;
+  for (const [cat, v] of byCat.entries()) {
+    const pct = v.act ? Math.min(100, Math.round((v.paid / v.act) * 100)) : 0;
+    h += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${esc(cat)}</b><span>${inr(v.paid)} / ${inr(v.act)} (${pct}%)</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+  }
+  h += `</div>`;
+
+  h += `<div class="card"><h2>🧾 ${t('payment_log')}</h2><div class="tbl"><table><thead><tr><th>${t('col_cat')}</th><th>${t('col_item')}</th><th class="num">${t('col_est')}</th><th class="num">${t('col_act')}</th><th class="num">${t('col_paid')}</th><th>${t('col_by')}</th><th>${t('col_actions')}</th></tr></thead><tbody>`;
+  M.budget.forEach((b, idx) => {
+    h += `<tr><td>${esc(b.category)}</td><td><b>${esc(b.item)}</b>${b.notes ? `<div class="muted">${esc(b.notes)}</div>` : ''}</td>
+      <td class="num">${inr(b.estimated)}</td><td class="num">${b.actual ? inr(b.actual) : '–'}</td><td class="num"><b>${inr(b.paid)}</b></td>
+      <td>${[b.paidBy, b.mode, b.date && fmtDate(b.date, true)].filter(Boolean).map(esc).join(' · ') || '–'}</td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-edit="budget:${idx}">✏️</button> <button class="ic-btn del" data-del="budget:${idx}">🗑️</button></td></tr>`;
+  });
+  h += `</tbody></table></div></div>`;
+  $('#sec-budget').innerHTML = h;
+}
+
+// ---------- 9. Checklist ----------
+function renderChecklist() {
+  let h = secHead('✅', 'nav_checklist', 'sub_checklist', 'checklist', 'add_task');
+  if (!M.checklist.length) { $('#sec-checklist').innerHTML = h + emptyCard('✅', 'checklist_empty_title', 'checklist_empty_body', 'checklist', 'add_task'); return; }
+  const timelines = [...new Set(M.checklist.map(c => c.timeline))];
+  const indexed = M.checklist.map((c, idx) => ({ c, idx })).filter(o => taskFilter === 'all' || o.c.timeline === taskFilter);
+  const done = indexed.filter(o => /done/i.test(o.c.status)).length;
+  const pct = indexed.length ? Math.round((done / indexed.length) * 100) : 0;
+  h += `<div class="card"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${t('tasks_done')}: ${done} / ${indexed.length}</b><span>${pct}%</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+  h += `<div class="chips"><button class="chip ${taskFilter === 'all' ? 'on' : ''}" data-tfil="all">${t('all')} (${M.checklist.length})</button>` +
+    timelines.map(tl => `<button class="chip ${taskFilter === tl ? 'on' : ''}" data-tfil="${esc(tl)}">${esc(tl)}</button>`).join('') + `</div>`;
+  h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_task')}</th><th>${t('col_owner')}</th><th>${t('col_due')}</th><th>${t('col_prio')}</th><th>${t('col_status')}</th><th>${t('col_actions')}</th></tr></thead><tbody>`;
+  for (const { c, idx } of indexed) {
+    h += `<tr><td><span class="pill p-gold">${esc(c.area)}</span> <b>${esc(c.task)}</b>${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ''}</td>
+      <td>${esc(c.owner || '–')}</td><td>${c.dueDate ? fmtDate(c.dueDate, true) : '–'}</td>
+      <td><span class="pill ${statusCls(c.priority)}">${esc(c.priority)}</span></td>
+      <td><span class="pill tap ${statusCls(c.status)}" data-cycle="checklist:${idx}">${esc(c.status)}</span></td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-edit="checklist:${idx}">✏️</button> <button class="ic-btn del" data-del="checklist:${idx}">🗑️</button></td></tr>`;
+  }
+  h += `</tbody></table></div></div>`;
+  $('#sec-checklist').innerHTML = h;
+}
+
+// ---------- 10. Organiser Notes Board ----------
+function renderNotes() {
+  const savedAuthor = localStorage.getItem('wp_author') || '';
+  const cats = ['General','Urgent Issue','Decision','Travel','Rooms','Vendors','Rituals','Reminder'];
+  let h = secHead('📝', 'nav_notes', 'sub_notes', 'notes', 'add_note');
+
+  h += `<form class="n-composer" id="noteQuickForm">
+    <div class="n-grid">
+      <input name="author" required value="${esc(savedAuthor)}" placeholder="${esc(t('n_author_ph'))}">
+      <select name="category">${cats.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+      <input name="title" required placeholder="${esc(t('n_title_ph'))}">
+    </div>
+    <textarea name="message" required placeholder="${esc(t('n_msg_ph'))}"></textarea>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" name="pinned"> 📌 ${t('n_pin_label')}</label>
+      <button type="submit" class="btn">📝 ${t('add_note')}</button>
+    </div>
+  </form>`;
+
+  const all = (M.notes || []).map((n, idx) => ({ n, idx }));
+  const openCnt = all.filter(o => !/resolved/i.test(o.n.status)).length;
+  const pinCnt = all.filter(o => o.n.pinned).length;
+  const usedCats = [...new Set(all.map(o => o.n.category))];
+
+  h += `<div class="card" style="padding:12px 14px">
+    <div class="search" style="margin-bottom:8px"><input type="search" id="nq" placeholder="${esc(t('search'))}" value="${esc(noteQuery)}"></div>
+    <div class="chips" style="margin-bottom:0">
+      <button class="chip ${noteFilter === 'all' ? 'on' : ''}" data-nfil="all">${t('all')} (${all.length})</button>
+      <button class="chip ${noteFilter === 'pinned' ? 'on' : ''}" data-nfil="pinned">📌 ${t('n_pinned')} (${pinCnt})</button>
+      <button class="chip ${noteFilter === 'open' ? 'on' : ''}" data-nfil="open">🟠 ${t('n_open')} (${openCnt})</button>
+      <button class="chip ${noteFilter === 'resolved' ? 'on' : ''}" data-nfil="resolved">✅ ${t('n_resolved')} (${all.length - openCnt})</button>
+      ${usedCats.map(c => `<button class="chip ${noteFilter === 'cat:' + c ? 'on' : ''}" data-nfil="cat:${esc(c)}">${esc(c)}</button>`).join('')}
+    </div>
+  </div>`;
+
+  const q = noteQuery.trim().toLowerCase();
+  const filtered = all.filter(({ n }) => {
+    if (noteFilter === 'pinned' && !n.pinned) return false;
+    if (noteFilter === 'open' && /resolved/i.test(n.status)) return false;
+    if (noteFilter === 'resolved' && !/resolved/i.test(n.status)) return false;
+    if (noteFilter.startsWith('cat:') && n.category !== noteFilter.slice(4)) return false;
+    if (q && ![n.title, n.message, n.author, n.category].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => (b.n.pinned ? 1 : 0) - (a.n.pinned ? 1 : 0) || b.idx - a.idx);
+
+  if (!filtered.length) {
+    h += `<div class="card empty"><div class="ic">📝</div><h2>${t('n_empty_title')}</h2><p class="muted">${t('n_empty_body')}</p></div>`;
+  } else {
+    h += filtered.map(({ n, idx }) => {
+      const isRes = /resolved/i.test(n.status);
+      const isUrg = /urgent/i.test(n.category);
+      return `<div class="n-card ${n.pinned ? 'pinned' : ''} ${isUrg ? 'urgent' : ''} ${isRes ? 'resolved' : ''}">
+        <div class="n-head">
+          ${n.pinned ? `<span class="pill p-gold">📌 ${t('n_pinned')}</span>` : ''}
+          <span class="pill ${statusCls(n.category)}">${esc(n.category)}</span>
+          <b style="font-size:15.5px">${esc(n.title)}</b>
+          <span class="pill tap ${statusCls(n.status)}" style="margin-left:auto" data-cycle="notes:${idx}" title="Tap to toggle Open / Resolved">${esc(n.status)}</span>
+        </div>
+        <div class="n-body">${esc(n.message)}</div>
+        <div class="n-foot">
+          <span>👤 <b>${esc(n.author)}</b>${n.date ? ' · 🕒 ' + esc(n.date) : ''}</span>
+          <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="ic-btn" data-npin="${idx}" title="Pin / Unpin">${n.pinned ? '📌 Unpin' : '📌 Pin'}</button>
+            <button class="ic-btn" data-nshare="${idx}" title="Share on WhatsApp">💬 WA</button>
+            <button class="ic-btn" data-edit="notes:${idx}">✏️</button>
+            <button class="ic-btn del" data-del="notes:${idx}">🗑️</button>
+          </span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  $('#sec-notes').innerHTML = h;
+  $('#nq').addEventListener('input', e => { noteQuery = e.target.value; renderNotes(); const el = $('#nq'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
+  $('#noteQuickForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const author = String(fd.get('author') || '').trim();
+    localStorage.setItem('wp_author', author);
+    M.notes.push({
+      date: fmtDateTime(Date.now()),
+      author,
+      category: String(fd.get('category') || 'General'),
+      title: String(fd.get('title') || '').trim(),
+      message: String(fd.get('message') || '').trim(),
+      pinned: !!fd.get('pinned'),
+      status: 'Open',
+    });
+    commitEdit(t('saved_toast'), { module: 'notes', items: M.notes });
+  });
+}
+
+// ---------- Guests (Interactive + Aggregates + CRUD) ----------
+function guestRows() {
+  return onward.flatMap(x => x.people.map((p, idx) => {
+    const ageNum = /^\d+$/.test(String(p.age || '').trim()) ? Number(p.age) : null;
+    const missList = [];
+    if (x.mode === 'train' && !p.age) missList.push(t('col_age'));
+    if (x.mode === 'train' && !p.gender) missList.push(t('col_gender'));
+    if (p.companions) missList.push('+1 names');
+    if (!x.date) missList.push(t('col_date'));
+    return {
+      gid: `${x.id}|${p.sl || idx}|${p.name}`,
+      p, x, ageNum,
+      elder: ageNum !== null && ageNum >= 60,
+      multi: Number(p.count || 1) > 1 || p.companions,
+      missing: missList.length > 0,
+      missList,
+    };
+  }));
+}
+
+function filteredGuests() {
+  const all = guestRows();
+  const q = guestQuery.trim().toLowerCase();
+  const rows = all.filter(r => {
+    if (gMode !== 'all' && r.x.mode !== gMode) return false;
+    if (gCity !== 'all' && (r.x.from || '') !== gCity) return false;
+    if (gDate !== 'all' && (r.x.date || 'none') !== gDate) return false;
+    if (gSide !== 'all' && (r.p.side || 'Unset') !== gSide) return false;
+    if (gPrio !== 'all' && (r.p.priority || 'Unset') !== gPrio) return false;
+    if (guestMissing && !r.missing) return false;
+    if (gOnlyElders && !r.elder) return false;
+    if (gOnlyMulti && !r.multi) return false;
+    if (gOnlyChecked && !gChecked.has(r.gid)) return false;
+    if (q) {
+      const hay = [r.p.name, r.x.tab, r.x.from, r.x.to, r.p.side, r.p.relation, r.p.priority, r.p.idType, r.p.idDetails, r.p.berth, r.p.pnr, r.p.vehicle, r.p.notes].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  rows.sort((a, b) => {
+    let va, vb;
+    if (gSortKey === 'name') { va = a.p.name.toLowerCase(); vb = b.p.name.toLowerCase(); }
+    else if (gSortKey === 'count') { va = Number(a.p.count || 1); vb = Number(b.p.count || 1); }
+    else if (gSortKey === 'mode') { va = MODE_ORDER[a.x.mode] ?? 9; vb = MODE_ORDER[b.x.mode] ?? 9; }
+    else if (gSortKey === 'city') { va = (a.x.from || '').toLowerCase(); vb = (b.x.from || '').toLowerCase(); }
+    else if (gSortKey === 'prio') { va = PRIO_ORDER[a.p.priority] ?? 9; vb = PRIO_ORDER[b.p.priority] ?? 9; }
+    else if (gSortKey === 'side') { va = (a.p.side || 'z').toLowerCase(); vb = (b.p.side || 'z').toLowerCase(); }
+    else if (gSortKey === 'age') { va = a.ageNum ?? 999; vb = b.ageNum ?? 999; }
+    else if (gSortKey === 'gender') { va = (a.p.gender || 'z').toLowerCase(); vb = (b.p.gender || 'z').toLowerCase(); }
+    else { va = a.x.date || '9999'; vb = b.x.date || '9999'; }
+    return (va < vb ? -1 : va > vb ? 1 : a.p.name.localeCompare(b.p.name)) * gSortDir;
+  });
+  return { all, rows };
+}
+
+function renderGuests() {
+  const all = guestRows();
+  const modes = [...new Set(all.map(r => r.x.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
+  const cities = [...new Set(all.map(r => r.x.from || '').filter(Boolean))].sort();
+  const dates = [...new Set(all.map(r => r.x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
+  const hasActiveFilter = gMode !== 'all' || gCity !== 'all' || gDate !== 'all' || gSide !== 'all' || gPrio !== 'all' || guestMissing || gOnlyElders || gOnlyMulti || gOnlyChecked || guestQuery.trim();
+
+  let h = secHead('👥', 'nav_guests', 'sub_guests', 'guest', 'add_guest') + `<div id="g-agg"></div>
+  <div class="card">
+    <div class="search" style="margin-bottom:${gFiltersOpen ? '10px' : '0'}">
+      <input type="search" id="gq" placeholder="${esc(t('search'))}" value="${esc(guestQuery)}">
+      ${DEVICE === 'mobile' ? `<button class="btn ghost sm" data-gfopen="1">🎛️ ${gFiltersOpen ? 'Hide' : 'Filters'}${hasActiveFilter ? ' •' : ''}</button>` : ''}
+      ${hasActiveFilter ? `<button class="btn ghost sm" data-greset="1">↺ ${t('g_reset')}</button>` : ''}
+    </div>
+    <div style="${gFiltersOpen ? '' : 'display:none'}">
+    <div class="fgroup"><span class="flabel">${t('g_filter_mode')}</span>
+      <button class="chip ${gMode === 'all' ? 'on' : ''}" data-gmode="all">${t('all')}</button>
+      ${modes.map(m => `<button class="chip ${gMode === m ? 'on' : ''}" data-gmode="${m}">${ICON[m] || ''} ${modeName(m)}</button>`).join('')}
+    </div>
+    <div class="fgroup"><span class="flabel">${t('g_filter_city')}</span>
+      <button class="chip ${gCity === 'all' ? 'on' : ''}" data-gcity="all">${t('all')}</button>
+      ${cities.map(c => `<button class="chip ${gCity === c ? 'on' : ''}" data-gcity="${esc(c)}">${esc(city(c))}</button>`).join('')}
+    </div>
+    <div class="fgroup"><span class="flabel">${t('g_filter_date')}</span>
+      <button class="chip ${gDate === 'all' ? 'on' : ''}" data-gdate="all">${t('all')}</button>
+      ${dates.map(d => `<button class="chip ${gDate === d ? 'on' : ''}" data-gdate="${d}">${d === 'none' ? t('date_unset') : fmtDate(d, true)}</button>`).join('')}
+    </div>
+    <div class="fgroup"><span class="flabel">${t('g_filter_side')}</span>
+      <button class="chip ${gSide === 'all' ? 'on' : ''}" data-gside="all">${t('all')}</button>
+      ${['Bride','Groom','Common','Unset'].map(s => `<button class="chip ${gSide === s ? 'on' : ''}" data-gside="${s}">${s === 'Unset' ? t('g_unset') : s}</button>`).join('')}
+    </div>
+    <div class="fgroup"><span class="flabel">${t('g_filter_prio')}</span>
+      <button class="chip ${gPrio === 'all' ? 'on' : ''}" data-gprio="all">${t('all')}</button>
+      ${['VIP','Close Family','Family','Friend','General','Unset'].map(pr => `<button class="chip ${gPrio === pr ? 'on' : ''}" data-gprio="${pr}">${pr === 'Unset' ? t('g_unset') : pr}</button>`).join('')}
+    </div>
+    <div class="fgroup"><span class="flabel">${t('g_filter_quick')}</span>
+      <button class="chip ${guestMissing ? 'on' : ''}" data-gtog="missing">⚠️ ${t('only_missing')}</button>
+      <button class="chip ${gOnlyElders ? 'on' : ''}" data-gtog="elders">👴 ${t('g_only_elders')}</button>
+      <button class="chip ${gOnlyMulti ? 'on' : ''}" data-gtog="multi">👨‍👩‍👧 ${t('g_only_multi')}</button>
+      <button class="chip ${gOnlyChecked ? 'on' : ''}" data-gtog="checked">✅ ${t('g_only_checked')}</button>
+    </div>
+    <div class="fgroup" style="margin-bottom:0"><span class="flabel">${t('g_group_by')}</span>
+      ${[['none','g_grp_none'],['prio','g_grp_prio'],['side','g_grp_side'],['date','g_grp_date'],['mode','g_grp_mode'],['city','g_grp_city'],['tab','g_grp_tab'],['status','g_grp_status']]
+        .map(([k, lbl]) => `<button class="chip ${gGroupBy === k ? 'on' : ''}" data-ggrp="${k}">${t(lbl)}</button>`).join('')}
+    </div>
+    </div>
+  </div>
+  <div id="g-bulk"></div>
+  <div id="g-content"></div>`;
+
+  $('#sec-guests').innerHTML = h;
+  $('#gq').addEventListener('input', e => { guestQuery = e.target.value; updateGuests(); });
+  updateGuests();
+}
+
+function guestTableHTML(rows) {
+  if (!rows.length) return `<div class="empty muted">${t('g_no_match')}</div>`;
+  const isTrain = r => r.x.mode === 'train';
+  if (DEVICE === 'mobile') {
+    return `<div class="g-cards">` + rows.map(r => {
+      const isChk = gChecked.has(r.gid), isExp = gExpanded.has(r.gid), isSel = gSelected.has(r.gid);
+      return `<div class="g-card ${isChk ? 'checked' : ''}" data-gexp="${esc(r.gid)}">
+        <div class="g-card-top">
+          <input type="checkbox" style="width:20px;height:20px;margin-top:2px" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}>
+          <div style="flex:1">
+            <div><b>${esc(r.p.name)}</b>${r.p.priority ? ` <span class="pill ${prioCls(r.p.priority)}">${esc(r.p.priority)}</span>` : ''}${r.elder ? ' <span class="pill p-green">60+</span>' : ''}</div>
+            ${r.p.side || r.p.relation ? `<div class="muted" style="font-size:12.5px;margin-top:2px">💐 ${[r.p.side, r.p.relation].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+            <div class="g-card-meta">
+              <span>${ICON[r.x.mode] || ''} ${modeName(r.x.mode)}</span>
+              <span>📍 ${esc(city(r.x.from))}</span>
+              <span>📅 ${r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`}</span>
+              ${r.p.age ? `<span>🎂 ${esc(r.p.age)}</span>` : (isTrain(r) ? `<span class="miss">${t('col_age')}: ${t('missing')}</span>` : '')}
+              ${r.p.gender ? `<span>${esc(r.p.gender)}</span>` : ''}
+            </div>
+          </div>
+          <span class="pill p-gold">×${r.p.count}</span>
+        </div>
+        <div class="g-card-acts">
+          <span class="pill ${r.missing ? 'p-red' : 'p-green'}">${r.missing ? t('g_status_missing') : t('g_status_ready')}</span>
+          <button class="chk-btn ${isChk ? 'on' : ''}" style="margin-left:auto" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>
+          <button class="ic-btn" data-gedit="${esc(r.gid)}">✏️</button>
+        </div>
+        ${isExp ? `<div class="g-card-det"><div class="g-detail-grid">
+          <div><span class="muted">${t('sheet_tab')}:</span> <b>${esc(r.x.tab)}</b> ${r.p.sl ? `(#${esc(r.p.sl)})` : ''}</div>
+          <div><span class="muted">${t('col_berth')}:</span> ${esc(r.p.berth || '–')}</div>
+          <div><span class="muted">${t('col_id')}:</span> ${esc([r.p.idType, r.p.idDetails].filter(Boolean).join(': ') || '–')}</div>
+          ${r.p.pnr || r.p.vehicle ? `<div><span class="muted">${t('col_pnr')}:</span> ${esc([r.p.vehicle, r.p.pnr].filter(Boolean).join(' / '))}</div>` : ''}
+          ${r.p.phone ? `<div><a class="btn sm" href="tel:${esc(digits(r.p.phone))}">📞 ${esc(r.p.phone)}</a> <a class="btn ghost sm" href="https://wa.me/${esc(waPhone(r.p.phone))}" target="_blank" rel="noopener">💬 WA</a></div>` : ''}
+          ${r.missing ? `<div><span class="miss">${t('g_missing_fields')}: ${esc(r.missList.join(', '))}</span></div>` : ''}
+          ${r.p.notes ? `<div><span class="muted">Notes:</span> ${esc(r.p.notes)}</div>` : ''}
+        </div></div>` : ''}
+      </div>`;
+    }).join('') + `</div>`;
+  }
+  const arrow = k => gSortKey === k ? (gSortDir === 1 ? ' ▲' : ' ▼') : '';
+  const allVisChecked = rows.every(r => gSelected.has(r.gid));
+  let h = `<div class="tbl"><table><thead><tr>
+    <th style="width:28px"><input type="checkbox" data-gselall="1" ${allVisChecked ? 'checked' : ''}></th>
+    <th class="sort-th" data-gsort="name">${t('col_name')}${arrow('name')}</th>
+    <th class="sort-th" data-gsort="prio">${t('g_col_prio')}${arrow('prio')}</th>
+    <th class="sort-th" data-gsort="side">${t('g_col_rel')}${arrow('side')}</th>
+    <th class="num sort-th" data-gsort="count">${t('col_count')}${arrow('count')}</th>
+    <th class="sort-th" data-gsort="mode">${t('col_mode')}${arrow('mode')}</th>
+    <th class="sort-th" data-gsort="city">${t('g_col_origin')}${arrow('city')}</th>
+    <th class="sort-th" data-gsort="date">${t('col_date')}${arrow('date')}</th>
+    <th class="sort-th" data-gsort="age">${t('col_age')}${arrow('age')}</th>
+    <th class="sort-th" data-gsort="gender">${t('col_gender')}${arrow('gender')}</th>
+    <th>${t('g_col_status')}</th>
+    <th>${t('g_col_roll')}</th>
+    <th></th>
+  </tr></thead><tbody>`;
+  for (const r of rows) {
+    const isChk = gChecked.has(r.gid), isExp = gExpanded.has(r.gid), isSel = gSelected.has(r.gid);
+    h += `<tr class="g-row ${isChk ? 'checked' : ''}" data-gexp="${esc(r.gid)}">
+      <td><input type="checkbox" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}></td>
+      <td><b>${esc(r.p.name)}</b>${r.elder ? ' <span class="pill p-green">60+</span>' : ''}</td>
+      <td>${r.p.priority ? `<span class="pill ${prioCls(r.p.priority)}">${esc(r.p.priority)}</span>` : '<span class="muted">–</span>'}</td>
+      <td>${[r.p.side, r.p.relation].filter(Boolean).map(esc).join(' · ') || '<span class="muted">–</span>'}</td>
+      <td class="num"><b>${r.p.count}</b></td>
+      <td>${ICON[r.x.mode] || ''} ${modeName(r.x.mode)}</td>
+      <td>${esc(city(r.x.from))}</td>
+      <td>${r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`}</td>
+      <td>${isTrain(r) ? cellReq(r.p.age) : cellOpt(r.p.age)}</td>
+      <td>${isTrain(r) ? cellReq(r.p.gender) : cellOpt(r.p.gender)}</td>
+      <td><span class="pill ${r.missing ? 'p-red' : 'p-green'}">${r.missing ? t('g_status_missing') : t('g_status_ready')}</span></td>
+      <td><button class="chk-btn ${isChk ? 'on' : ''}" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button></td>
+      <td style="white-space:nowrap"><button class="ic-btn" data-gedit="${esc(r.gid)}">✏️</button></td>
+    </tr>`;
+    if (isExp) {
+      h += `<tr class="g-detail"><td colspan="13"><div class="g-detail-grid">
+        <div><span class="muted">${t('sheet_tab')}:</span> <b>${esc(r.x.tab)}</b> ${r.p.sl ? `(Sl #${esc(r.p.sl)})` : ''}</div>
+        <div><span class="muted">${t('col_mode')}:</span> ${esc(city(r.x.from))} → ${esc(city(r.x.to))}</div>
+        <div><span class="muted">${t('col_berth')}:</span> ${esc(r.p.berth || '–')}</div>
+        <div><span class="muted">${t('col_id')}:</span> ${esc([r.p.idType, r.p.idDetails].filter(Boolean).join(': ') || '–')}</div>
+        ${r.p.pnr || r.p.vehicle ? `<div><span class="muted">${t('col_pnr')}:</span> ${esc([r.p.vehicle, r.p.pnr].filter(Boolean).join(' / '))}</div>` : ''}
+        ${r.p.phone ? `<div><a class="btn sm" href="tel:${esc(digits(r.p.phone))}">📞 ${esc(r.p.phone)}</a> <a class="btn ghost sm" href="https://wa.me/${esc(waPhone(r.p.phone))}" target="_blank" rel="noopener">💬 WA</a></div>` : ''}
+        <div><span class="muted">${t('g_col_status')}:</span> ${r.missing ? `<span class="miss">${t('g_missing_fields')}: ${esc(r.missList.join(', '))}</span>` : `<span style="color:var(--green)">✓ ${t('g_all_set')}</span>`}</div>
+        ${r.p.notes ? `<div><span class="muted">Notes:</span> ${esc(r.p.notes)}</div>` : ''}
+      </div></td></tr>`;
+    }
+  }
+  h += `</tbody></table></div>`;
+  return h;
+}
+
+function updateGuests() {
+  const { all, rows } = filteredGuests();
+  const totalHeads = all.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const shownHeads = rows.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const readyEntries = rows.filter(r => !r.missing).length;
+  const readyPct = rows.length ? Math.round((readyEntries / rows.length) * 100) : 0;
+  const elderHeads = rows.filter(r => r.elder).reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const vipHeads = rows.filter(r => r.p.priority === 'VIP' || r.p.priority === 'Close Family').reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const checkedHeads = rows.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const ages = rows.map(r => r.ageNum).filter(a => a !== null);
+  const avgAge = ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : null;
+
+  const byMode = new Map(), byCity = new Map();
+  for (const r of rows) {
+    byMode.set(r.x.mode, (byMode.get(r.x.mode) || 0) + Number(r.p.count || 1));
+    const c = r.x.from || 'Unknown';
+    byCity.set(c, (byCity.get(c) || 0) + Number(r.p.count || 1));
+  }
+  const bars = (map, labelFn) => [...map.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+    const pct = shownHeads ? Math.round((v / shownHeads) * 100) : 0;
+    return `<div class="mini-bar"><span class="lbl">${labelFn(k)}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="val">${v} (${pct}%)</span></div>`;
+  }).join('') || `<div class="muted">–</div>`;
+
+  $('#g-agg').innerHTML = `
+    <div class="grid">
+      <div class="card stat"><div class="n">${shownHeads}<span class="muted" style="font-size:15px"> / ${totalHeads}</span></div><div class="l">${t('g_headcount')} · ${t('g_entries', { n: rows.length })}</div></div>
+      <div class="card stat ${readyPct === 100 ? 'green' : 'red'}"><div class="n">${readyPct}%</div><div class="l">${t('g_ready')} (${readyEntries}/${rows.length})</div></div>
+      <div class="card stat"><div class="n">${vipHeads}</div><div class="l">⭐ ${t('g_vip_count')}</div></div>
+      <div class="card stat"><div class="n">${elderHeads}</div><div class="l">👴 ${t('g_elders')}</div></div>
+      <div class="card stat green"><div class="n">${checkedHeads}<span class="muted" style="font-size:15px"> / ${shownHeads}</span></div><div class="l">✅ ${t('g_checked')}</div></div>
+    </div>
+    <div class="agg-row">
+      <div class="card" style="margin:0"><h3>📊 ${t('g_by_mode')}</h3>${bars(byMode, m => `${ICON[m] || ''} ${esc(modeName(m))}`)}</div>
+      <div class="card" style="margin:0"><h3>📍 ${t('g_by_city')}</h3>${bars(byCity, c => esc(city(c)))}
+        <div class="muted" style="margin-top:8px">${avgAge !== null ? `${t('g_avg_age')}: <b>${avgAge}</b> (${ages.length} ${t('g_age_known')})` : `0 ${t('g_age_known')}`}</div>
+      </div>
+    </div>`;
+
+  const visSelected = rows.filter(r => gSelected.has(r.gid));
+  const target = visSelected.length ? visSelected : rows;
+  const targetHeads = target.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  $('#g-bulk').innerHTML = `<div class="bulk-bar">
+    <span style="flex:1"><b>${visSelected.length ? t('g_selected', { e: visSelected.length, p: targetHeads }) : t('g_all_filtered', { e: rows.length, p: shownHeads })}</b></span>
+    <button class="btn sm" data-gact="copy">📋 ${t('copy')}</button>
+    <button class="btn ghost sm" data-gact="share">💬 ${t('whatsapp')}</button>
+    <button class="btn ghost sm" data-gact="csv">⬇️ ${t('g_export_csv')}</button>
+    ${gChecked.size ? `<button class="btn ghost sm" data-gact="clearchk">↺ ${t('g_reset_checks')}</button>` : ''}
+  </div>`;
+
+  if (gGroupBy === 'none') {
+    $('#g-content').innerHTML = `<div class="card">${guestTableHTML(rows)}</div>`;
+    return;
+  }
+
+  const grpKey = r => gGroupBy === 'date' ? (r.x.date || 'none') : gGroupBy === 'mode' ? r.x.mode : gGroupBy === 'city' ? (r.x.from || 'Unknown') : gGroupBy === 'tab' ? r.x.tab : gGroupBy === 'prio' ? (r.p.priority || 'Unset') : gGroupBy === 'side' ? (r.p.side || 'Unset') : (r.missing ? 'missing' : 'ready');
+  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? `${ICON[k] || ''} ${modeName(k)}` : gGroupBy === 'city' ? city(k) : gGroupBy === 'prio' || gGroupBy === 'side' ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? `⚠️ ${t('g_status_missing')}` : `✅ ${t('g_status_ready')}`) : k;
+
+  const groups = new Map();
+  for (const r of rows) { const k = grpKey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const entries = [...groups.entries()].sort((a, b) =>
+    gGroupBy === 'date' ? cmpDate(a[0] === 'none' ? '' : a[0], b[0] === 'none' ? '' : b[0]) :
+    gGroupBy === 'prio' ? (PRIO_ORDER[a[0]] ?? 9) - (PRIO_ORDER[b[0]] ?? 9) :
+    b[1].reduce((s, r) => s + Number(r.p.count || 1), 0) - a[1].reduce((s, r) => s + Number(r.p.count || 1), 0));
+
+  let ch = `<div class="card"><h2>📈 ${t('g_group_by')}: ${t('g_grp_' + gGroupBy)}</h2><div class="tbl"><table>
+    <thead><tr><th>${t('g_grp_' + gGroupBy)}</th><th class="num">${t('g_col_entries')}</th><th class="num">${t('col_count')}</th><th>${t('g_col_share')}</th><th class="num">⚠️ ${t('g_status_missing')}</th><th class="num">✅ ${t('g_col_roll')}</th></tr></thead><tbody>`;
+  for (const [k, list] of entries) {
+    const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+    const pct = shownHeads ? Math.round((hds / shownHeads) * 100) : 0;
+    const miss = list.filter(r => r.missing).length;
+    const chk = list.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.p.count || 1), 0);
+    ch += `<tr><td><b>${esc(grpLabel(k))}</b></td><td class="num">${list.length}</td><td class="num"><b>${hds}</b></td>
+      <td style="min-width:120px"><div class="mini-bar" style="margin:0"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="val">${pct}%</span></div></td>
+      <td class="num">${miss ? `<span class="pill p-red">${miss}</span>` : '0'}</td>
+      <td class="num">${chk}/${hds}</td></tr>`;
+  }
+  ch += `</tbody><tfoot><tr><td>${t('total')}</td><td class="num">${rows.length}</td><td class="num">${shownHeads}</td><td>100%</td><td class="num">${rows.filter(r => r.missing).length}</td><td class="num">${checkedHeads}/${shownHeads}</td></tr></tfoot></table></div></div>`;
+
+  for (const [k, list] of entries) {
+    const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+    ch += `<div class="card"><details open><summary style="font-size:15px;font-weight:700;margin:0">${esc(grpLabel(k))} · <span class="pill p-gold">${peopleLabel(hds)}</span></summary><div style="margin-top:10px">${guestTableHTML(list)}</div></details></div>`;
+  }
+  $('#g-content').innerHTML = ch;
+}
+
+function guestsExportText(list) {
+  const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const lines = [`🪔 ${BASE_DATA.config.title?.[lang] || 'Guests'} — ${peopleLabel(hds)} (${list.length})`, ''];
+  list.forEach((r, i) => {
+    const info = [modeName(r.x.mode), r.x.date ? fmtDate(r.x.date, true) : t('date_unset'), r.p.age && `Age ${r.p.age}`, r.p.gender].filter(Boolean).join(', ');
+    lines.push(`${i + 1}. ${r.p.name}${r.p.count > 1 && !r.p.companions ? ` ×${r.p.count}` : ''} (${info})`);
+  });
+  return lines.join('\n');
+}
+
+function downloadGuestsCSV(list) {
+  const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const header = ['Name', 'Side', 'Relation', 'Priority', 'Count', 'Mode', 'Origin', 'Destination', 'Date', 'Age', 'Gender', 'Berth', 'ID Proof', 'ID Details', 'Sheet Tab', 'Checked In'];
+  const body = list.map(r => [r.p.name, r.p.side || '', r.p.relation || '', r.p.priority || '', r.p.count, r.x.mode, r.x.from, r.x.to, r.x.date || '', r.p.age, r.p.gender, r.p.berth, r.p.idType, r.p.idDetails, r.x.tab, gChecked.has(r.gid) ? 'Yes' : 'No'].map(escCsv).join(','));
+  const blob = new Blob([[header.join(','), ...body].join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wedding-guests.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function renderChecks() {
+  const order = { high:0, med:1, low:2 }, cls = { high:'p-red', med:'p-amber', low:'p-grey' };
+  const issues = computeIssues().sort((a, b) => order[a.sev] - order[b.sev]);
+  if (!issues.length) { $('#sec-checks').innerHTML = `<div class="card empty"><div class="ic">✅</div><h2>${t('checks_all_good')}</h2></div>`; return; }
+  $('#sec-checks').innerHTML = `<div class="card">` + issues.map(i => `<div class="issue"><span class="pill ${cls[i.sev]}">${t('sev_' + i.sev)}</span><div style="flex:1">
+    <div>${esc(i.text)}${i.items.length ? ` <b>(${i.items.length})</b>` : ''}</div>
+    ${i.items.length ? `<details><summary>${t('show_list')}</summary><ul>${i.items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : ''}</div></div>`).join('') + `</div>`;
+}
+
+function renderOther() {
+  const tabs = BASE_DATA.otherTabs || [];
+  $('#sec-other').innerHTML = !tabs.length ? `<div class="card empty muted">${t('other_empty')}</div>` : tabs.map(tb => {
+    const rows = tb.rows.filter(r => r.some(Boolean));
+    const w = Math.max(0, ...rows.map(r => r.length));
+    return `<div class="card"><h2>${esc(tb.title)}</h2><div class="tbl"><table><tbody>${rows.map((r, i) => `<tr>${Array.from({ length: w }, (_, j) => i === 0 ? `<th>${esc(r[j])}</th>` : `<td>${esc(r[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }).join('');
+}
+
+const NAV_ICONS = { overview:'🏠', events:'🪔', travel:'🚆', rooms:'🏨', catering:'🍛', supplies:'🛍️', vendors:'📞', budget:'💰', checklist:'✅', notes:'📝', guests:'👥', checks:'⚠️', other:'📄' };
+function renderNav() {
+  const secs = ['overview', 'events', 'travel', 'rooms', 'catering', 'supplies', 'vendors', 'budget', 'checklist', 'notes', 'guests', 'checks']
+    .concat((BASE_DATA.otherTabs || []).length ? ['other'] : []);
+  if (!secs.includes(current)) current = 'overview';
+  $('#nav').innerHTML = secs.map(s => `<button data-nav="${s}" class="${s === current ? 'on' : ''}">${t('nav_' + s)}</button>`).join('');
+  const primary = ['overview', 'travel', 'guests', 'notes'];
+  const inMore = !primary.includes(current);
+  $('#bnav').innerHTML = primary.map(s => `<button data-nav="${s}" class="${s === current ? 'on' : ''}"><span class="bi">${NAV_ICONS[s]}</span><span>${t('nav_' + s)}</span></button>`).join('') +
+    `<button data-more="1" class="${inMore ? 'on' : ''}"><span class="bi">☰</span><span>${lang === 'ta' ? 'மேலும்' : 'More'}</span></button>`;
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + current));
+}
+function openMoreSheet() {
+  const secs = ['overview', 'events', 'travel', 'rooms', 'catering', 'supplies', 'vendors', 'budget', 'checklist', 'notes', 'guests', 'checks']
+    .concat((BASE_DATA.otherTabs || []).length ? ['other'] : []);
+  $('#modalBox').innerHTML = `<h2>☰ ${lang === 'ta' ? 'அனைத்து பிரிவுகள்' : 'All Sections'}</h2>
+    <div class="more-grid">${secs.map(s => `<button class="more-tile ${s === current ? 'on' : ''}" data-nav="${s}" data-closemodal="1"><span class="mi">${NAV_ICONS[s] || '📄'}</span><span>${t('nav_' + s)}</span></button>`).join('')}</div>`;
+  $('#modalBg').classList.add('open');
+}
+
+function renderAll() {
+  document.documentElement.lang = lang === 'ta' ? 'ta' : 'en';
+  document.title = BASE_DATA.config.title?.[lang] || 'Wedding Planner';
+  $('#title').textContent = '🪔 ' + (BASE_DATA.config.title?.[lang] || 'Wedding Planner');
+  $('#langBtn').textContent = t('lang_other');
+  $('#lockBtn').textContent = t('lock');
+  $('#pubBtn').href = /app\.html$/i.test(location.pathname) ? './public.html' : './index.html';
+  renderSyncBtn(); renderEditBar(); renderNav(); renderOverview(); renderEvents(); renderTravel(); renderRooms(); renderCatering(); renderSupplies(); renderVendors(); renderBudget(); renderChecklist(); renderNotes(); renderGuests(); renderChecks(); renderOther();
+  $('#footer').innerHTML = `${t('data_as_of')}: ${esc(fmtDateTime(BASE_DATA.fetchedAt))} · ${esc(BASE_DATA.sheetTitle)}<br>${t('readonly_note')}`;
+}
+
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast(msg || t('copied'));
+}
+
+$('#modalBg').addEventListener('click', e => { if (e.target === $('#modalBg')) closeModal(); });
+$('#helpBtn').onclick = () => {
+  showGuide = true; localStorage.setItem('wp_guide', '1');
+  current = 'overview'; localStorage.setItem('wp_tab', 'overview');
+  renderAll(); window.scrollTo(0, 0);
+};
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-more]')) { openMoreSheet(); return; }
+  if (e.target.closest('[data-gfopen]')) { gFiltersOpen = !gFiltersOpen; renderGuests(); return; }
+  const nav = e.target.closest('[data-nav],[data-go]');
+  if (nav) {
+    if (nav.dataset.closemodal) closeModal();
+    current = nav.dataset.nav || nav.dataset.go; localStorage.setItem('wp_tab', current); renderNav(); window.scrollTo(0, 0); return;
+  }
+
+  // CRUD actions
+  const add = e.target.closest('[data-add]');
+  if (add) {
+    const val = add.dataset.add;
+    if (val === 'guest' || val.startsWith('guest:')) openGuestModal(null, val.split(':')[1] || 'onward');
+    else openModuleModal(val, null);
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) { const [mod, idx] = ed.dataset.edit.split(':'); openModuleModal(mod, Number(idx)); return; }
+  const dl = e.target.closest('[data-del]');
+  if (dl) {
+    if (!confirm(t('confirm_del'))) return;
+    const [mod, idx] = dl.dataset.del.split(':');
+    M[mod].splice(Number(idx), 1);
+    commitEdit(t('deleted_toast'), { module: mod, items: M[mod] }); return;
+  }
+  const cyc = e.target.closest('[data-cycle]');
+  if (cyc) {
+    const [mod, idx] = cyc.dataset.cycle.split(':');
+    const list = STATUS_CYCLE[mod], item = M[mod][Number(idx)];
+    const i = list.indexOf(item.status);
+    item.status = list[(i + 1) % list.length];
+    commitEdit(`${t('status_updated')}: ${item.status}`, { module: mod, items: M[mod] }); return;
+  }
+  const tsv = e.target.closest('[data-tsv]');
+  if (tsv) { copyTabTSV(tsv.dataset.tsv); return; }
+  const ged = e.target.closest('[data-gedit]');
+  if (ged) { openGuestModal(ged.dataset.gedit); return; }
+
+  // Travel / Rooms / Vendors / Supplies / Checklist filters
+  const td = e.target.closest('[data-tdir]');
+  if (td) { travelDir = td.dataset.tdir; travelFilter = 'all'; renderTravel(); return; }
+  const f = e.target.closest('[data-filter]');
+  if (f) { travelFilter = f.dataset.filter; renderTravel(); return; }
+  const rh = e.target.closest('[data-rhotel]');
+  if (rh) { roomHotel = rh.dataset.rhotel; renderRooms(); return; }
+  if (e.target.closest('[data-relder]')) { roomElderOnly = !roomElderOnly; renderRooms(); return; }
+  const vc = e.target.closest('[data-vcat]');
+  if (vc) { vendorCat = vc.dataset.vcat; renderVendors(); return; }
+  const sc = e.target.closest('[data-scat]');
+  if (sc) { supplyCat = sc.dataset.scat; renderSupplies(); return; }
+  const tf = e.target.closest('[data-tfil]');
+  if (tf) { taskFilter = tf.dataset.tfil; renderChecklist(); return; }
+  const nf = e.target.closest('[data-nfil]');
+  if (nf) { noteFilter = nf.dataset.nfil; renderNotes(); return; }
+  const npin = e.target.closest('[data-npin]');
+  if (npin) {
+    const idx = Number(npin.dataset.npin);
+    M.notes[idx].pinned = !M.notes[idx].pinned;
+    commitEdit(M.notes[idx].pinned ? '📌 Pinned' : 'Unpinned', { module: 'notes', items: M.notes });
+    return;
+  }
+  const nsh = e.target.closest('[data-nshare]');
+  if (nsh) {
+    const n = M.notes[Number(nsh.dataset.nshare)];
+    const text = `📝 [${n.category}] ${n.title}\n\n${n.message}\n\n— ${n.author}${n.date ? ' (' + n.date + ')' : ''}`;
+    if (navigator.share) navigator.share({ text }).catch(() => {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    return;
+  }
+
+  // Interactive Guests handlers
+  const gm = e.target.closest('[data-gmode]');
+  if (gm) { gMode = gm.dataset.gmode; renderGuests(); return; }
+  const gc = e.target.closest('[data-gcity]');
+  if (gc) { gCity = gc.dataset.gcity; renderGuests(); return; }
+  const gd = e.target.closest('[data-gdate]');
+  if (gd) { gDate = gd.dataset.gdate; renderGuests(); return; }
+  const gsi = e.target.closest('[data-gside]');
+  if (gsi) { gSide = gsi.dataset.gside; renderGuests(); return; }
+  const gpr = e.target.closest('[data-gprio]');
+  if (gpr) { gPrio = gpr.dataset.gprio; renderGuests(); return; }
+  const gt = e.target.closest('[data-gtog]');
+  if (gt) {
+    const k = gt.dataset.gtog;
+    if (k === 'missing') guestMissing = !guestMissing;
+    else if (k === 'elders') gOnlyElders = !gOnlyElders;
+    else if (k === 'multi') gOnlyMulti = !gOnlyMulti;
+    else if (k === 'checked') gOnlyChecked = !gOnlyChecked;
+    renderGuests(); return;
+  }
+  const gg = e.target.closest('[data-ggrp]');
+  if (gg) { gGroupBy = gg.dataset.ggrp; renderGuests(); return; }
+  if (e.target.closest('[data-greset]')) {
+    gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; guestQuery = '';
+    guestMissing = false; gOnlyElders = false; gOnlyMulti = false; gOnlyChecked = false;
+    renderGuests(); return;
+  }
+  const gs = e.target.closest('[data-gsort]');
+  if (gs) { const k = gs.dataset.gsort; if (gSortKey === k) gSortDir *= -1; else { gSortKey = k; gSortDir = 1; } updateGuests(); return; }
+  const gchk = e.target.closest('[data-gchk]');
+  if (gchk) { const id = gchk.dataset.gchk; if (gChecked.has(id)) gChecked.delete(id); else gChecked.add(id); saveChecked(); updateGuests(); return; }
+  const gsel = e.target.closest('[data-gsel]');
+  if (gsel) { const id = gsel.dataset.gsel; if (gsel.checked) gSelected.add(id); else gSelected.delete(id); updateGuests(); return; }
+  const gselall = e.target.closest('[data-gselall]');
+  if (gselall) { const { rows } = filteredGuests(); rows.forEach(r => gselall.checked ? gSelected.add(r.gid) : gSelected.delete(r.gid)); updateGuests(); return; }
+  const gact = e.target.closest('[data-gact]');
+  if (gact) {
+    const a = gact.dataset.gact;
+    if (a === 'clearchk') { gChecked.clear(); saveChecked(); updateGuests(); return; }
+    const { rows } = filteredGuests();
+    const sel = rows.filter(r => gSelected.has(r.gid));
+    const list = sel.length ? sel : rows;
+    if (a === 'copy') copyText(guestsExportText(list));
+    else if (a === 'share') {
+      const text = guestsExportText(list);
+      if (navigator.share) navigator.share({ text }).catch(() => {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    } else if (a === 'csv') downloadGuestsCSV(list);
+    return;
+  }
+  const gexp = e.target.closest('[data-gexp]');
+  if (gexp && !e.target.closest('input,button,a')) {
+    const id = gexp.dataset.gexp;
+    if (gExpanded.has(id)) gExpanded.delete(id); else gExpanded.add(id);
+    updateGuests(); return;
+  }
+
+  // Trip card actions
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const card = b.closest('.trip');
+  const x = trips.find(tr => tr.id === card.dataset.id);
+  const text = tripText(x);
+  if (b.dataset.act === 'copy') copyText(text);
+  else if (b.dataset.act === 'share') {
+    if (navigator.share) navigator.share({ text }).catch(() => {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  } else if (b.dataset.act === 'print') {
+    card.classList.add('print-target'); document.body.classList.add('print-one');
+    window.print();
+    setTimeout(() => { card.classList.remove('print-target'); document.body.classList.remove('print-one'); }, 500);
+  }
+});
+
+$('#syncBtn').onclick = pullFromSheet;
+$('#langBtn').onclick = () => { lang = lang === 'en' ? 'ta' : 'en'; localStorage.setItem('wp_lang', lang); renderAll(); };
+$('#lockBtn').onclick = () => { localStorage.removeItem('wp_key'); sessionStorage.removeItem('wp_key'); location.reload(); };
+
+let _resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => {
+    if (detectDevice()) { gFiltersOpen = DEVICE !== 'mobile'; renderAll(); }
+  }, 150);
+});
+
+initState();
+renderAll();
+if (isLiveSync() && !STATE.changeCount) pullFromSheet();
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@
     "Train":  { "mode": "train", "direction": "onward", "from": "Chennai", "to": "Madurai" },
     "Bus":    { "mode": "van",   "direction": "onward", "from": "Chennai", "to": "Madurai", "date": null },
     "Hosur":  { "mode": "road",  "direction": "onward", "from": "Hosur",   "to": "Madurai", "date": "2027-01-30" },
+    "Local":  { "mode": "mixed", "direction": "onward", "from": "Madurai", "to": "Madurai" },
     "Return": { "mode": "mixed", "direction": "return", "from": "Madurai", "to": "Chennai" }
   }
 }

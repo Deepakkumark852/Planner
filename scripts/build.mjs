@@ -58,6 +58,8 @@ const COLS = [
   ['side', /^side$|bride.*groom/i],
   ['relation', /relation|relationship/i],
   ['priority', /priority|vip|tier/i],
+  ['stay', /^stay$|accommodation/i],
+  ['room', /^room$/i],
   ['notes', /note|remark/i],
 ];
 
@@ -80,7 +82,9 @@ function normMode(m, fallback = 'road') {
   if (/bus/.test(s)) return 'bus';
   if (/car|cab/.test(s)) return 'car';
   if (/flight|air/.test(s)) return 'flight';
-  return fallback === 'mixed' ? 'road' : fallback;
+  if (/own|self|alone/.test(s)) return 'own';
+  if (/local|madurai/.test(s)) return 'local';
+  return fallback === 'mixed' ? 'own' : fallback;
 }
 
 function parseTripTab(tab, tcfg) {
@@ -128,6 +132,7 @@ function parseTripTab(tab, tcfg) {
       phone: get('phone'), pickup: get('pickup'),
       vehicle: get('vehicle'), pnr: get('pnr'),
       side: get('side'), relation: get('relation'), priority: get('priority'),
+      stay: get('stay'), room: get('room'),
       notes: get('notes'),
       companions: /\+\s*\d+/.test(name),
     };

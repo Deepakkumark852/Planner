@@ -239,6 +239,33 @@
   .dd:hover,.dd:focus{border-color:var(--gold)}
   .dd.active{background-color:var(--wine-soft);border-color:rgba(91,14,45,.32);color:var(--wine)}
 
+  /* Direct 1-click inline table/card editors */
+  .cell-sel{
+    appearance:none;-webkit-appearance:none;
+    border:1px solid transparent;border-radius:999px;
+    padding:3px 22px 3px 9px;font:inherit;font-size:11.5px;font-weight:700;
+    cursor:pointer;outline:none;max-width:136px;transition:all .14s;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2374665E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .cell-sel:hover,.cell-sel:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,138,56,.18)}
+  .cell-sel.p-red{background-color:var(--red-soft);color:var(--red)}
+  .cell-sel.p-amber{background-color:var(--amber-soft);color:var(--amber)}
+  .cell-sel.p-green{background-color:var(--green-soft);color:var(--green)}
+  .cell-sel.p-gold{background-color:var(--gold-soft);color:#7E5811}
+  .cell-sel.p-wine{background-color:var(--wine-soft);color:var(--wine)}
+  .cell-sel.p-grey{background-color:var(--surface-2);color:var(--muted)}
+  .cell-in{
+    width:52px;padding:4px 6px;border:1px solid transparent;border-radius:7px;
+    background:transparent;font:inherit;font-size:13px;color:var(--ink);outline:none;
+    font-variant-numeric:tabular-nums;transition:all .14s;
+  }
+  .cell-in:hover{border-color:var(--line);background:var(--surface)}
+  .cell-in:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 2px rgba(184,138,56,.18)}
+  .cell-in.miss-in{border-color:#F2C2C0;background:#FFF7F7}
+  .dr-sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  .dr-sec:first-child{margin-top:0}
+
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
   .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink-2);transition:all .14s}
   .chip:hover{border-color:var(--gold);background:var(--surface-hover)}
@@ -565,7 +592,7 @@ const I18N = {
     wedding_date_unset:'Wedding date & hall not added yet', first_departure:'First departure', days_to_go:'Days to Muhurtham', today:'Today',
     muhurtham:'Muhurtham', open_maps:'Google Maps', call_hall:'Call Manager',
     total_people:'Travellers', urgent_items:'Urgent Checks', rooms_booked:'Rooms Booked', budget_paid:'Budget Paid', tasks_done:'Tasks Done',
-    mode_train:'Train', mode_van:'Van / Bus', mode_road:'Road', mode_bus:'Bus', mode_car:'Car', mode_flight:'Flight',
+    mode_train:'Train', mode_van:'Van / Bus', mode_road:'Road', mode_bus:'Bus', mode_car:'Car', mode_flight:'Flight', mode_own:'Own Travel', mode_local:'Local (Madurai)',
     onward_tab:'To Madurai', return_tab:'Return',
     deadlines:'IRCTC Train Booking Windows',
     deadline_note:'Opens {d} days before departure at 8:00 AM IST · Max 6 passengers per PNR.',
@@ -620,7 +647,8 @@ const I18N = {
     g_export_csv:'CSV', g_mark_checked:'Check in', g_uncheck:'Checked', g_reset_checks:'Clear check-ins',
     g_no_match:'No guests match these filters.', g_missing_fields:'Missing', g_all_set:'All required travel details present',
     g_filter_side:'Side', g_filter_prio:'Priority', g_col_rel:'Side & Relation', g_col_prio:'Priority',
-    g_grp_prio:'By Priority', g_grp_side:'By Bride / Groom Side', g_vip_count:'VIP & Close Family', g_unset:'Unset',
+    g_grp_prio:'By Priority', g_grp_side:'By Bride / Groom Side', g_grp_stay:'By Stay / Room', g_vip_count:'VIP & Close Family', g_unset:'Unset',
+    g_filter_stay:'Stay', g_col_stay:'Stay', g_needs_room:'Needs Room',
     view_table:'Table', view_cards:'Cards', view_grouped:'Pivot', filters:'Filters'
   },
   ta: {
@@ -658,7 +686,7 @@ const I18N = {
     wedding_date_unset:'திருமண தேதி சேர்க்கப்படவில்லை', first_departure:'முதல் பயணம்', days_to_go:'முகூர்த்தத்திற்கு நாட்கள்', today:'இன்று',
     muhurtham:'முகூர்த்தம்', open_maps:'Google Maps', call_hall:'மேலாளர்',
     total_people:'பயணிகள்', urgent_items:'அவசர சரிபார்ப்பு', rooms_booked:'அறைகள்', budget_paid:'செலுத்தியது', tasks_done:'முடிந்த பணிகள்',
-    mode_train:'ரயில்', mode_van:'வேன் / பேருந்து', mode_road:'சாலை', mode_bus:'பேருந்து', mode_car:'கார்', mode_flight:'விமானம்',
+    mode_train:'ரயில்', mode_van:'வேன் / பேருந்து', mode_road:'சாலை', mode_bus:'பேருந்து', mode_car:'கார்', mode_flight:'விமானம்', mode_own:'சொந்தப் பயணம்', mode_local:'மதுரை உள்ளூர்',
     onward_tab:'மதுரைக்கு', return_tab:'திரும்புதல்',
     deadlines:'IRCTC ரயில் முன்பதிவு தேதிகள்',
     deadline_note:'பயண தேதிக்கு {d} நாட்களுக்கு முன் காலை 8:00 மணிக்கு தொடங்கும் · ஒரு PNR-க்கு 6 பயணிகள்.',
@@ -712,7 +740,8 @@ const I18N = {
     g_export_csv:'CSV', g_mark_checked:'பதிவு செய்', g_uncheck:'வந்தார்', g_reset_checks:'அழி',
     g_no_match:'பொருந்தும் விருந்தினர்கள் இல்லை.', g_missing_fields:'விடுபட்டவை', g_all_set:'அனைத்து விவரங்களும் உள்ளது',
     g_filter_side:'தரப்பு', g_filter_prio:'முன்னுரிமை', g_col_rel:'தரப்பு & உறவு', g_col_prio:'முன்னுரிமை',
-    g_grp_prio:'முன்னுரிமை வாரியாக', g_grp_side:'தரப்பு வாரியாக', g_vip_count:'VIP & நெருங்கியவர்', g_unset:'குறிப்பிடவில்லை',
+    g_grp_prio:'முன்னுரிமை வாரியாக', g_grp_side:'தரப்பு வாரியாக', g_grp_stay:'தங்குமிடம் வாரியாக', g_vip_count:'VIP & நெருங்கியவர்', g_unset:'குறிப்பிடவில்லை',
+    g_filter_stay:'தங்குமிடம்', g_col_stay:'தங்குமிடம்', g_needs_room:'அறை தேவை',
     view_table:'அட்டவணை', view_cards:'அட்டைகள்', view_grouped:'தொகுப்பு', filters:'வடிகட்டி'
   }
 };
@@ -721,7 +750,13 @@ const I18N = {
 const clone = x => JSON.parse(JSON.stringify(x));
 let STATE, trips, onward, ret, M, totalOnward;
 const cmpDate = (a, b) => (a || '9999') < (b || '9999') ? -1 : (a || '9999') > (b || '9999') ? 1 : 0;
-const MODE_ORDER = { train:0, flight:1, bus:2, van:3, car:4, road:5 };
+const MODE_ORDER = { train:0, flight:1, bus:2, van:3, car:4, road:5, own:6, local:7 };
+const ORGANISED_MODES = new Set(['train', 'van', 'bus', 'car', 'road', 'flight']);
+const STAY_OPTS = ['Needs Room', 'Room Assigned', 'Own Stay', 'Not Staying'];
+const PRIO_OPTS = ['VIP', 'Close Family', 'Family', 'Friend', 'General'];
+const SIDE_OPTS = ['Bride', 'Groom', 'Common'];
+const MODE_OPTS = ['train', 'van', 'bus', 'car', 'road', 'flight', 'own', 'local'];
+const stayCls = s => s === 'Needs Room' ? 'p-red' : s === 'Room Assigned' ? 'p-green' : s === 'Own Stay' ? 'p-gold' : s === 'Not Staying' ? 'p-grey' : 'p-grey';
 const heads = x => x.people.reduce((s, p) => s + Number(p.count || 1), 0);
 
 function initState() {
@@ -842,7 +877,7 @@ let gView = DEVICE === 'mobile' ? 'cards' : 'table'; // 'table' | 'cards' | 'gro
 let travelDir = 'onward', travelFilter = 'all';
 let roomElderOnly = false, roomHotel = 'all';
 let vendorCat = 'all', supplyCat = 'all', taskFilter = 'all', noteFilter = 'all', noteQuery = '';
-let guestQuery = '', gMode = 'all', gCity = 'all', gDate = 'all', gSide = 'all', gPrio = 'all', gQuick = 'all';
+let guestQuery = '', gMode = 'all', gCity = 'all', gDate = 'all', gSide = 'all', gPrio = 'all', gStay = 'all', gQuick = 'all';
 let gGroupBy = 'date', gSortKey = 'date', gSortDir = 1;
 const PRIO_ORDER = { 'VIP':0, 'Close Family':1, 'Family':2, 'Friend':3, 'General':4 };
 const prioCls = p => p === 'VIP' ? 'p-red' : p === 'Close Family' ? 'p-gold' : p === 'Family' ? 'p-green' : p === 'Friend' ? 'p-amber' : 'p-grey';
@@ -928,7 +963,7 @@ function computeIssues() {
   if (noAge.length) out.push({ sev:'high', text:t('chk_age'), items:noAge.map(o => `${o.p.name} — ${where(o.x)}`) });
   const noGender = train.filter(o => !o.p.gender);
   if (noGender.length) out.push({ sev:'high', text:t('chk_gender'), items:noGender.map(o => `${o.p.name} — ${where(o.x)}`) });
-  const undated = trips.filter(x => !x.date);
+  const undated = trips.filter(x => !x.date && x.mode !== 'local');
   if (undated.length) out.push({ sev:'high', text:t('chk_undated'), items:undated.map(x => `${x.tab}: ${city(x.from)} → ${city(x.to)} (${peopleLabel(heads(x))})`) });
   if (!ret.length) out.push({ sev:'high', text:t('chk_return'), items:[] });
   const unbookedRooms = M.rooms.filter(r => /to book/i.test(r.status));
@@ -975,7 +1010,7 @@ function donutSVG(slices, centerNum, centerLbl) {
     <text x="62" y="75" text-anchor="middle" font-size="10" font-weight="600" fill="var(--muted)">${esc(centerLbl)}</text>
   </svg>`;
 }
-const MODE_COLORS = { train:'#5B0E2D', van:'#C59B43', road:'#246A40', bus:'#9A5B25', car:'#3E6E8E', flight:'#6B4C8A' };
+const MODE_COLORS = { train:'#5B0E2D', van:'#C59B43', road:'#246A40', bus:'#9A5B25', car:'#3E6E8E', flight:'#6B4C8A', own:'#4B7B8C', local:'#8C6D46' };
 const PALETTE = ['#5B0E2D','#C59B43','#246A40','#3E6E8E','#9A5B25','#6B4C8A','#B82825','#546E7A'];
 
 const kpiCard = (n, l, ic, extra = '', go = '', ringPct = null) => `<div class="kpi ${extra}" ${go ? `data-go="${go}"` : ''}>
@@ -1089,6 +1124,57 @@ const SCHEMAS = {
   },
 };
 
+function inlineSelect(cls, attrs, opts, cur, emptyLbl = '—') {
+  return `<select class="cell-sel ${cls}" ${attrs}>` +
+    (emptyLbl !== null ? `<option value="" ${!cur ? 'selected' : ''}>${esc(emptyLbl)}</option>` : '') +
+    opts.map(o => {
+      const val = typeof o === 'string' ? o : o.v;
+      const lbl = typeof o === 'string' ? o : o.l;
+      return `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(lbl)}</option>`;
+    }).join('') + `</select>`;
+}
+
+function quickUpdateModule(mod, idx, field, val) {
+  const item = M[mod]?.[idx];
+  if (!item) return;
+  item[field] = val;
+  commitEdit(`${t('saved_toast')}: ${val || '—'}`, { module: mod, items: M[mod] });
+}
+
+function quickUpdateGuest(gid, field, val) {
+  const found = findGuestByGid(gid);
+  if (!found) return;
+  const prevName = found.p.name, prevTab = found.tr.tab, dir = found.tr.direction;
+  if (field === 'mode') {
+    const newMode = val;
+    if (newMode === found.tr.mode) return;
+    const p = { ...found.p };
+    const from = newMode === 'local' ? 'Madurai' : (found.tr.from || 'Chennai');
+    const to = found.tr.to || 'Madurai';
+    const date = newMode === 'local' ? null : found.tr.date;
+    STATE.trips[found.ti].people.splice(found.pi, 1);
+    if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
+    const tabName = dir === 'return' ? 'Return' : (newMode === 'train' ? 'Train' : newMode === 'van' ? 'Bus' : (newMode === 'own' || newMode === 'local') ? 'Local' : from || 'Road');
+    let dest = STATE.trips.find(x => x.direction === dir && x.mode === newMode && (x.date || null) === date && (x.from || '').toLowerCase() === from.toLowerCase());
+    if (!dest) {
+      dest = { id: `${tabName}|${newMode}|${date || 'undated'}|${from}|${to}`, tab: tabName, title: tabName, mode: newMode, direction: dir, from, to, date, fields: [], people: [] };
+      STATE.trips.push(dest);
+    }
+    dest.people.push(p);
+    const syncJob = dir === 'return'
+      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
+      : { module: 'guest_upsert', prevName, guest: { ...p, tab: dest.tab, modeLabel: modeName(newMode), date: date || '', from } };
+    commitEdit(`${t('saved_toast')}: ${modeName(newMode)}`, syncJob);
+    return;
+  }
+  found.p[field] = field === 'count' ? Math.max(1, Number(val || 1)) : String(val ?? '').trim();
+  const syncJob = dir === 'return'
+    ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
+    : { module: 'guest_upsert', prevName, guest: { ...found.p, tab: prevTab, modeLabel: modeName(found.tr.mode), date: found.tr.date || '', from: found.tr.from || '' } };
+  commitEdit(t('saved_toast'), syncJob);
+}
+
+// Unified Directly-Editable Drawer for all Planning Modules (consistent 1-step edit everywhere)
 function openModuleModal(mod, idx = null) {
   const sc = SCHEMAS[mod], item = idx !== null ? M[mod][idx] : {};
   const fhtml = sc.fields.map(f => {
@@ -1101,20 +1187,23 @@ function openModuleModal(mod, idx = null) {
     return `<div class="m-field ${f.full ? 'full' : ''}"><label>${esc(f.l)}${f.req ? ' *' : ''}</label>${inp}</div>`;
   }).join('');
 
-  $('#modalBox').innerHTML = `<form id="mForm">
-    <h2>${idx !== null ? t(sc.editKey) : t(sc.addKey)}</h2>
-    <div class="m-grid">${fhtml}</div>
-    <div class="m-foot">
+  $('#drawerBox').innerHTML = `<form id="mForm" style="display:flex;flex-direction:column;height:100%">
+    <div class="dr-head">
+      <h2 style="margin:0;font-size:21px">${idx !== null ? t(sc.editKey) : t(sc.addKey)}</h2>
+      <button type="button" class="ic-btn" id="drClose">${IC.x}</button>
+    </div>
+    <div class="dr-body"><div class="m-grid" style="margin-top:0">${fhtml}</div></div>
+    <div class="dr-foot">
       ${idx !== null ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">${IC.trash}<span>${t('del')}</span></button>` : ''}
       <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
       <button type="submit" class="btn">${t('save')}</button>
     </div></form>`;
-  $('#modalBg').classList.add('open');
-  $('#mCancel').onclick = closeModal;
+  $('#drawerBg').classList.add('open');
+  $('#drClose').onclick = $('#mCancel').onclick = closeDrawer;
   if ($('#mDel')) $('#mDel').onclick = () => {
     if (!confirm(t('confirm_del'))) return;
     M[mod].splice(idx, 1);
-    closeModal(); commitEdit(t('deleted_toast'), { module: mod, items: M[mod] });
+    closeDrawer(); commitEdit(t('deleted_toast'), { module: mod, items: M[mod] });
   };
   $('#mForm').onsubmit = e => {
     e.preventDefault();
@@ -1127,7 +1216,7 @@ function openModuleModal(mod, idx = null) {
     if (mod === 'vendors') obj.balance = Math.max(0, (obj.quote || 0) - (obj.advance || 0));
     if (mod === 'notes' && !obj.date) obj.date = fmtDateTime(Date.now());
     if (idx !== null) M[mod][idx] = obj; else M[mod].push(obj);
-    closeModal(); commitEdit(t('saved_toast'), { module: mod, items: M[mod] });
+    closeDrawer(); commitEdit(t('saved_toast'), { module: mod, items: M[mod] });
   };
 }
 
@@ -1140,48 +1229,86 @@ function findGuestByGid(gid) {
   return null;
 }
 
-function openGuestModal(gid = null, defaultDir = 'onward') {
-  closeDrawer();
+// ONE directly-editable Slide-Over Guest Drawer (replaces old Read-Only Drawer -> Edit Button -> Modal flow!)
+function openGuestDrawer(gid = null, defaultDir = 'onward') {
   const found = gid ? findGuestByGid(gid) : null;
-  const p = found ? found.p : { name:'', count:1, age:'', gender:'', berth:'', idType:'', idDetails:'', phone:'', vehicle:'', pnr:'', side:'', relation:'', priority:'', notes:'' };
+  const p = found ? found.p : { name:'', count:1, age:'', gender:'', berth:'', idType:'', idDetails:'', phone:'', vehicle:'', pnr:'', side:'', relation:'', priority:'', stay:'', room:'', notes:'' };
   const tr = found ? found.tr : { direction: defaultDir, mode:'train', from: defaultDir === 'return' ? 'Madurai' : 'Chennai', to: defaultDir === 'return' ? 'Chennai' : 'Madurai', date: defaultDir === 'return' ? '2027-02-01' : '' };
+  const isChk = gid ? gChecked.has(gid) : false;
+  const roomChoices = (M.rooms || []).map(r => [r.hotel, r.roomNo].filter(Boolean).join(' #')).filter(Boolean);
 
-  $('#modalBox').innerHTML = `<form id="mForm">
-    <h2>${found ? t('edit_guest') : t('add_guest')}</h2>
-    <div class="m-grid">
-      <div class="m-field"><label>Name *</label><input name="name" required value="${esc(p.name)}" placeholder="e.g. K.M. Mohanan"></div>
-      <div class="m-field"><label>Count (Pax)</label><input type="number" min="1" name="count" value="${esc(p.count || 1)}"></div>
-      <div class="m-field"><label>Side (Bride / Groom)</label><select name="side">${['','Bride','Groom','Common'].map(s => `<option value="${s}" ${(p.side || '') === s ? 'selected' : ''}>${s || '—'}</option>`).join('')}</select></div>
-      <div class="m-field"><label>Relation</label><input name="relation" value="${esc(p.relation || '')}" placeholder="Parents, Uncle, Cousin, Friend"></div>
-      <div class="m-field"><label>Priority</label><select name="priority">${['','VIP','Close Family','Family','Friend','General'].map(pr => `<option value="${pr}" ${(p.priority || '') === pr ? 'selected' : ''}>${pr || '—'}</option>`).join('')}</select></div>
-      <div class="m-field"><label>Direction</label><select name="direction">
-        <option value="onward" ${tr.direction !== 'return' ? 'selected' : ''}>To Madurai (Onward)</option>
-        <option value="return" ${tr.direction === 'return' ? 'selected' : ''}>Return to Chennai / Hosur</option>
-      </select></div>
-      <div class="m-field"><label>Travel Mode</label><select name="mode">${['train','van','bus','car','road','flight'].map(m => `<option value="${m}" ${tr.mode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}</select></div>
-      <div class="m-field"><label>From City</label><input name="from" value="${esc(tr.from || '')}" placeholder="Chennai / Hosur / Madurai"></div>
-      <div class="m-field"><label>To City</label><input name="to" value="${esc(tr.to || '')}" placeholder="Madurai / Chennai"></div>
-      <div class="m-field"><label>Travel Date</label><input type="date" name="date" value="${esc(tr.date || '')}"></div>
-      <div class="m-field"><label>Age</label><input name="age" value="${esc(p.age || '')}" placeholder="e.g. 58"></div>
-      <div class="m-field"><label>Gender</label><select name="gender">
-        <option value="" ${!p.gender ? 'selected' : ''}>—</option>
-        <option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option>
-        <option value="Female" ${p.gender === 'Female' ? 'selected' : ''}>Female</option>
-      </select></div>
-      <div class="m-field"><label>Berth Preference</label><select name="berth">${['','Lower','Middle','Upper','Side Lower','Side Upper','No Preference'].map(b => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b || '—'}</option>`).join('')}</select></div>
-      <div class="m-field"><label>ID Proof Type</label><input name="idType" value="${esc(p.idType || '')}" placeholder="Aadhaar / Voter ID"></div>
-      <div class="m-field"><label>ID Proof Details</label><input name="idDetails" value="${esc(p.idDetails || '')}" placeholder="ID number"></div>
-      <div class="m-field"><label>Phone</label><input name="phone" value="${esc(p.phone || '')}" placeholder="98400 12345"></div>
-      <div class="m-field"><label>Train / Vehicle & PNR</label><input name="pnr" value="${esc(p.pnr || '')}" placeholder="Pandian Exp / PNR / Seat"></div>
-      <div class="m-field full"><label>Notes</label><textarea name="notes">${esc(p.notes || '')}</textarea></div>
+  $('#drawerBox').innerHTML = `<form id="mForm" style="display:flex;flex-direction:column;height:100%">
+    <div class="dr-head">
+      <div class="name-cell">
+        <span class="avatar" style="width:38px;height:38px;font-size:13px">${esc(initials(p.name || 'New'))}</span>
+        <div>
+          <div style="font-weight:700;font-size:16px">${found ? esc(p.name) : t('add_guest')}</div>
+          <div class="muted">${found ? `${esc(tr.tab)} ${p.sl ? '#' + esc(p.sl) : ''}` : 'Master Guest Directory'}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        ${found && p.phone ? `<a class="ic-btn" href="tel:${esc(digits(p.phone))}" title="Call">${IC.vendors}</a>` : ''}
+        ${found ? `<button type="button" class="chk-btn ${isChk ? 'on' : ''}" id="drCheck">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>` : ''}
+        <button type="button" class="ic-btn" id="drClose">${IC.x}</button>
+      </div>
     </div>
-    <div class="m-foot">
+    <div class="dr-body">
+      <div class="dr-sec">Identity &amp; Relationship</div>
+      <div class="m-grid" style="margin-top:0">
+        <div class="m-field"><label>Name *</label><input name="name" required value="${esc(p.name)}" placeholder="e.g. K.M. Mohanan"></div>
+        <div class="m-field"><label>Headcount (Pax)</label><input type="number" min="1" name="count" value="${esc(p.count || 1)}"></div>
+        <div class="m-field"><label>Priority</label><select name="priority"><option value="">—</option>${PRIO_OPTS.map(pr => `<option value="${pr}" ${(p.priority || '') === pr ? 'selected' : ''}>${pr}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Side (Bride / Groom)</label><select name="side"><option value="">—</option>${SIDE_OPTS.map(s => `<option value="${s}" ${(p.side || '') === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Relation</label><input name="relation" value="${esc(p.relation || '')}" placeholder="Parents, Uncle, Cousin, Friend"></div>
+        <div class="m-field"><label>Phone</label><input name="phone" value="${esc(p.phone || '')}" placeholder="98400 12345"></div>
+        <div class="m-field"><label>Age</label><input name="age" value="${esc(p.age || '')}" placeholder="e.g. 58"></div>
+        <div class="m-field"><label>Gender</label><select name="gender">
+          <option value="" ${!p.gender ? 'selected' : ''}>—</option>
+          <option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option>
+          <option value="Female" ${p.gender === 'Female' ? 'selected' : ''}>Female</option>
+        </select></div>
+      </div>
+
+      <div class="dr-sec">Travel Plan</div>
+      <div class="m-grid" style="margin-top:0">
+        <div class="m-field"><label>Travel Mode</label><select name="mode">${MODE_OPTS.map(m => `<option value="${m}" ${tr.mode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Direction</label><select name="direction">
+          <option value="onward" ${tr.direction !== 'return' ? 'selected' : ''}>Onward / Attending</option>
+          <option value="return" ${tr.direction === 'return' ? 'selected' : ''}>Return to Chennai / Hosur</option>
+        </select></div>
+        <div class="m-field"><label>From City</label><input name="from" value="${esc(tr.from || '')}" placeholder="Chennai / Hosur / Madurai"></div>
+        <div class="m-field"><label>To City</label><input name="to" value="${esc(tr.to || '')}" placeholder="Madurai / Chennai"></div>
+        <div class="m-field"><label>Travel Date</label><input type="date" name="date" value="${esc(tr.date || '')}"></div>
+        <div class="m-field"><label>Berth Preference</label><select name="berth">${['','Lower','Middle','Upper','Side Lower','Side Upper','No Preference'].map(b => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b || '—'}</option>`).join('')}</select></div>
+        <div class="m-field full"><label>Train / Vehicle &amp; PNR</label><input name="pnr" value="${esc(p.pnr || '')}" placeholder="Pandian Exp / PNR / Seat"></div>
+      </div>
+
+      <div class="dr-sec">Accommodation &amp; Stay</div>
+      <div class="m-grid" style="margin-top:0">
+        <div class="m-field"><label>Stay Status</label><select name="stay"><option value="">—</option>${STAY_OPTS.map(st => `<option value="${st}" ${(p.stay || '') === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Assigned Room</label><input name="room" list="roomListDL" value="${esc(p.room || '')}" placeholder="Pick or type room no">
+          <datalist id="roomListDL">${roomChoices.map(rc => `<option value="${esc(rc)}">`).join('')}</datalist>
+        </div>
+      </div>
+
+      <div class="dr-sec">ID Proof &amp; Notes</div>
+      <div class="m-grid" style="margin-top:0">
+        <div class="m-field"><label>ID Proof Type</label><input name="idType" value="${esc(p.idType || '')}" placeholder="Aadhaar / Voter ID"></div>
+        <div class="m-field"><label>ID Proof Details</label><input name="idDetails" value="${esc(p.idDetails || '')}" placeholder="ID number"></div>
+        <div class="m-field full"><label>Notes</label><textarea name="notes">${esc(p.notes || '')}</textarea></div>
+      </div>
+    </div>
+    <div class="dr-foot">
       ${found ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">${IC.trash}<span>${t('del')}</span></button>` : ''}
       <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
       <button type="submit" class="btn">${t('save')}</button>
     </div></form>`;
-  $('#modalBg').classList.add('open');
-  $('#mCancel').onclick = closeModal;
+  $('#drawerBg').classList.add('open');
+  $('#drClose').onclick = $('#mCancel').onclick = closeDrawer;
+  if ($('#drCheck')) $('#drCheck').onclick = () => {
+    if (gChecked.has(gid)) gChecked.delete(gid); else gChecked.add(gid);
+    saveChecked(); updateGuests(); openGuestDrawer(gid);
+  };
   if ($('#mDel')) $('#mDel').onclick = () => {
     if (!confirm(t('confirm_del'))) return;
     const delDir = found.tr.direction, delTab = found.tr.tab, delName = found.p.name;
@@ -1190,12 +1317,12 @@ function openGuestModal(gid = null, defaultDir = 'onward') {
     const syncJob = delDir === 'return'
       ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
       : { module: 'guest_delete', tab: delTab, name: delName };
-    closeModal(); commitEdit(t('deleted_toast'), syncJob);
+    closeDrawer(); commitEdit(t('deleted_toast'), syncJob);
   };
   $('#mForm').onsubmit = e => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const dir = fd.get('direction'), mode = fd.get('mode'), from = String(fd.get('from') || '').trim(), to = String(fd.get('to') || '').trim(), date = String(fd.get('date') || '').trim() || null;
+    const dir = fd.get('direction'), mode = fd.get('mode'), from = String(fd.get('from') || '').trim() || (mode === 'local' ? 'Madurai' : 'Chennai'), to = String(fd.get('to') || '').trim() || 'Madurai', date = String(fd.get('date') || '').trim() || null;
     const name = String(fd.get('name') || '').trim();
     const newPerson = {
       sl: found ? found.p.sl : '', name, count: Math.max(1, Number(fd.get('count') || 1)),
@@ -1204,8 +1331,9 @@ function openGuestModal(gid = null, defaultDir = 'onward') {
       idDetails: String(fd.get('idDetails') || '').trim(), phone: String(fd.get('phone') || '').trim(),
       vehicle: found ? (found.p.vehicle || '') : '', pnr: String(fd.get('pnr') || '').trim(),
       side: String(fd.get('side') || '').trim(), relation: String(fd.get('relation') || '').trim(),
-      priority: String(fd.get('priority') || '').trim(), notes: String(fd.get('notes') || '').trim(),
-      companions: /\+\s*\d+/.test(name),
+      priority: String(fd.get('priority') || '').trim(),
+      stay: String(fd.get('stay') || '').trim(), room: String(fd.get('room') || '').trim(),
+      notes: String(fd.get('notes') || '').trim(), companions: /\+\s*\d+/.test(name),
     };
     if (found) {
       STATE.trips[found.ti].people.splice(found.pi, 1);
@@ -1213,7 +1341,7 @@ function openGuestModal(gid = null, defaultDir = 'onward') {
     }
     let dest = STATE.trips.find(x => x.direction === dir && x.mode === mode && (x.date || null) === date && (x.from || '').toLowerCase() === from.toLowerCase());
     if (!dest) {
-      const tabName = dir === 'return' ? 'Return' : (mode === 'train' ? 'Train' : mode === 'van' ? 'Bus' : from || 'Road');
+      const tabName = dir === 'return' ? 'Return' : (mode === 'train' ? 'Train' : mode === 'van' ? 'Bus' : (mode === 'own' || mode === 'local') ? 'Local' : from || 'Road');
       dest = { id: `${tabName}|${mode}|${date || 'undated'}|${from}|${to}`, tab: tabName, title: tabName, mode, direction: dir, from, to, date, fields: [], people: [] };
       STATE.trips.push(dest);
     }
@@ -1221,66 +1349,11 @@ function openGuestModal(gid = null, defaultDir = 'onward') {
     dest.people.push(newPerson);
     const syncJob = dir === 'return'
       ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-      : { module: 'guest_upsert', prevName: found ? found.p.name : newPerson.name, guest: { ...newPerson, tab: dest.tab } };
-    closeModal(); commitEdit(t('saved_toast'), syncJob);
+      : { module: 'guest_upsert', prevName: found ? found.p.name : newPerson.name, guest: { ...newPerson, tab: dest.tab, modeLabel: modeName(mode), date: date || '', from } };
+    closeDrawer(); commitEdit(t('saved_toast'), syncJob);
   };
 }
-
-// Slide-Over Guest Inspector Drawer
-function openGuestDrawer(gid) {
-  const row = guestRows().find(r => r.gid === gid);
-  if (!row) return;
-  const { p, x } = row;
-  const isChk = gChecked.has(gid);
-  $('#drawerBox').innerHTML = `
-    <div class="dr-head">
-      <div class="name-cell">
-        <span class="avatar" style="width:40px;height:40px;font-size:14px">${esc(initials(p.name))}</span>
-        <div>
-          <div style="font-weight:700;font-size:16px">${esc(p.name)}</div>
-          <div class="muted">${peopleLabel(p.count)} · ${esc(x.tab)} ${p.sl ? '#' + esc(p.sl) : ''}</div>
-        </div>
-      </div>
-      <button class="ic-btn" id="drClose">${IC.x}</button>
-    </div>
-    <div class="dr-body">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
-        ${p.priority ? `<span class="pill ${prioCls(p.priority)}">${esc(p.priority)}</span>` : ''}
-        ${p.side ? `<span class="pill p-wine">${esc(p.side)} Side</span>` : ''}
-        ${p.relation ? `<span class="pill p-grey">${esc(p.relation)}</span>` : ''}
-        <span class="pill ${row.missing ? 'p-red' : 'p-green'}">${row.missing ? t('g_status_missing') : t('g_status_ready')}</span>
-      </div>
-      <div class="card" style="padding:14px;background:var(--bg);margin-bottom:14px">
-        <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:var(--wine)">
-          ${modeIc(x.mode)}<span>${esc(modeName(x.mode))}</span>
-          <span style="margin-left:auto;font-size:13px">${x.date ? fmtDate(x.date, true) : `<span class="miss">${t('date_unset')}</span>`}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600">
-          <span>${esc(city(x.from))}</span>
-          <span style="flex:1;height:1px;border-top:1.5px dashed var(--gold)"></span>
-          <span>${esc(city(x.to))}</span>
-        </div>
-      </div>
-      <div class="dr-kv"><span class="k">${t('col_age')} / ${t('col_gender')}</span><span>${[p.age || '–', p.gender || '–'].join(' · ')}</span></div>
-      <div class="dr-kv"><span class="k">${t('col_berth')}</span><span>${esc(p.berth || '–')}</span></div>
-      <div class="dr-kv"><span class="k">${t('col_id')}</span><span>${esc([p.idType, p.idDetails].filter(Boolean).join(': ') || '–')}</span></div>
-      <div class="dr-kv"><span class="k">${t('col_pnr')}</span><span>${esc([p.vehicle, p.pnr].filter(Boolean).join(' / ') || '–')}</span></div>
-      ${p.phone ? `<div class="dr-kv"><span class="k">Phone</span><span style="display:flex;gap:6px"><a class="btn sm" href="tel:${esc(digits(p.phone))}">${IC.vendors}<span>${esc(p.phone)}</span></a><a class="btn ghost sm" href="https://wa.me/${esc(waPhone(p.phone))}" target="_blank" rel="noopener">WA</a></span></div>` : ''}
-      <div class="dr-kv"><span class="k">${t('g_col_status')}</span><span>${row.missing ? `<span class="miss">${t('g_missing_fields')}: ${esc(row.missList.join(', '))}</span>` : `<span style="color:var(--green);font-weight:600">${t('g_all_set')}</span>`}</span></div>
-      ${p.notes ? `<div class="dr-kv" style="border:none"><span class="k">Notes</span><span>${esc(p.notes)}</span></div>` : ''}
-    </div>
-    <div class="dr-foot">
-      <button class="btn ghost" style="flex:1" id="drCheck">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>
-      <button class="btn" style="flex:1" id="drEdit">${IC.edit}<span>${t('edit')}</span></button>
-    </div>`;
-  $('#drawerBg').classList.add('open');
-  $('#drClose').onclick = closeDrawer;
-  $('#drEdit').onclick = () => openGuestModal(gid);
-  $('#drCheck').onclick = () => {
-    if (gChecked.has(gid)) gChecked.delete(gid); else gChecked.add(gid);
-    saveChecked(); updateGuests(); openGuestDrawer(gid);
-  };
-}
+const openGuestModal = openGuestDrawer;
 const closeDrawer = () => $('#drawerBg').classList.remove('open');
 const closeModal = () => $('#modalBg').classList.remove('open');
 
@@ -1458,7 +1531,7 @@ function renderEvents() {
       h += `<div class="tl-item"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${ev.time ? `<span class="pill p-wine">${esc(ev.time)}</span>` : ''}
         <b style="font-size:15px">${esc(title)}</b>${sub && sub !== title ? ` <span class="muted">· ${esc(sub)}</span>` : ''}
-        <span class="pill tap ${statusCls(ev.status)}" data-cycle="events:${idx}">${esc(ev.status)}</span>
+        ${inlineSelect(statusCls(ev.status), `data-modsel="events:${idx}:status"`, STATUS_CYCLE.events, ev.status, null)}
         <span style="margin-left:auto;display:flex;gap:4px">
           <button class="ic-btn" data-edit="events:${idx}">${IC.edit}</button>
           <button class="ic-btn del" data-del="events:${idx}">${IC.trash}</button>
@@ -1537,13 +1610,15 @@ function tripText(x) {
 }
 
 function renderTravel() {
+  const orgOnward = onward.filter(x => ORGANISED_MODES.has(x.mode));
+  const orgOnwardCount = orgOnward.reduce((s, x) => s + heads(x), 0);
   const retCount = ret.reduce((s, x) => s + heads(x), 0);
-  const list = travelDir === 'onward' ? onward : ret;
+  const list = travelDir === 'onward' ? orgOnward : ret;
   const dates = [...new Set(list.map(x => x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
   let h = `<div class="sec-head">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <div class="seg">
-        <button class="${travelDir === 'onward' ? 'on' : ''}" data-tdir="onward">${t('onward_tab')} (${totalOnward})</button>
+        <button class="${travelDir === 'onward' ? 'on' : ''}" data-tdir="onward">${t('onward_tab')} (${orgOnwardCount})</button>
         <button class="${travelDir === 'return' ? 'on' : ''}" data-tdir="return">${t('return_tab')} (${retCount})</button>
       </div>
       ${list.length ? `<select class="dd ${travelFilter !== 'all' ? 'active' : ''}" id="travelDateDD">
@@ -1559,16 +1634,27 @@ function renderTravel() {
   if ($('#travelDateDD')) $('#travelDateDD').onchange = e => { travelFilter = e.target.value; renderTravel(); };
 }
 
-// ---------- 4. Rooms ----------
+// ---------- 4. Rooms (Connected to Master Guest Directory) ----------
 function renderRooms() {
   let h = secHead('sub_rooms', 'rooms', 'add_room');
-  if (!M.rooms.length) { $('#sec-rooms').innerHTML = h + emptyCard(IC.rooms, 'rooms_empty_title', 'rooms_empty_body', 'rooms', 'add_room'); return; }
+  const allG = guestRows();
+  const needRoomHeads = allG.filter(r => r.p.stay === 'Needs Room').reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const assignedGHeads = allG.filter(r => r.p.stay === 'Room Assigned').reduce((s, r) => s + Number(r.p.count || 1), 0);
+  if (!M.rooms.length) {
+    h += `<div class="grid">
+      ${kpiCard(needRoomHeads, t('g_needs_room') + ' (Guests)', IC.guests, needRoomHeads ? 'red' : '', 'guests')}
+      ${kpiCard(assignedGHeads, 'Room Assigned (Guests)', IC.rooms, 'green', 'guests')}
+    </div>`;
+    $('#sec-rooms').innerHTML = h + emptyCard(IC.rooms, 'rooms_empty_title', 'rooms_empty_body', 'rooms', 'add_room');
+    return;
+  }
   const hotels = [...new Set(M.rooms.map(r => r.hotel || 'Other'))];
   const indexed = M.rooms.map((r, idx) => ({ r, idx })).filter(({ r }) => (roomHotel === 'all' || (r.hotel || 'Other') === roomHotel) && (!roomElderOnly || r.elderFriendly));
   h += `<div class="grid">
     ${kpiCard(indexed.length, t('nav_rooms'), IC.rooms)}
     ${kpiCard(indexed.reduce((s, o) => s + Number(o.r.beds || 0), 0), 'Total Beds', IC.rooms)}
-    ${kpiCard(indexed.reduce((s, o) => s + Number(o.r.guestsCount || 0), 0), t('col_expected'), IC.guests)}
+    ${kpiCard(needRoomHeads, t('g_needs_room'), IC.guests, needRoomHeads ? 'red' : 'green', 'guests')}
+    ${kpiCard(indexed.reduce((s, o) => s + Number(o.r.guestsCount || 0), 0), t('col_assigned'), IC.guests)}
   </div>`;
   h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
     <select class="dd ${roomHotel !== 'all' ? 'active' : ''}" id="roomHotelDD">
@@ -1584,7 +1670,7 @@ function renderRooms() {
       <td>${esc(r.floor || '–')}${r.elderFriendly ? `<div><span class="pill p-green">${t('elder_badge')}</span></div>` : ''}</td>
       <td>${esc(r.assignedTo || '–')}${r.guestsCount ? ` <span class="muted">(${r.guestsCount})</span>` : ''}</td>
       <td>${r.checkIn ? fmtDate(r.checkIn, true) : '–'} → ${r.checkOut ? fmtDate(r.checkOut, true) : '–'}</td>
-      <td><span class="pill tap ${statusCls(r.status)}" data-cycle="rooms:${idx}">${esc(r.status)}</span></td>
+      <td>${inlineSelect(statusCls(r.status), `data-modsel="rooms:${idx}:status"`, STATUS_CYCLE.rooms, r.status, null)}</td>
       <td class="num"><button class="ic-btn" data-edit="rooms:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="rooms:${idx}">${IC.trash}</button></td></tr>`;
   }
   h += `</tbody></table></div></div>`;
@@ -1603,7 +1689,7 @@ function renderCatering() {
       <td>${esc(c.time || '–')}</td><td class="num"><b>${c.expected || '–'}</b></td>
       <td class="num">${batches ? `<span class="pill p-gold">${t('batches', { n: batches })}</span><div class="muted">${c.panthiCapacity}/batch</div>` : '–'}</td>
       <td>${esc(c.menu || '–')}${c.dietary ? `<div class="muted">${esc(c.dietary)}</div>` : ''}</td>
-      <td><span class="pill tap ${statusCls(c.status)}" data-cycle="catering:${idx}">${esc(c.status)}</span></td>
+      <td>${inlineSelect(statusCls(c.status), `data-modsel="catering:${idx}:status"`, STATUS_CYCLE.catering, c.status, null)}</td>
       <td class="num"><button class="ic-btn" data-edit="catering:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="catering:${idx}">${IC.trash}</button></td></tr>`;
   });
   h += `</tbody></table></div></div>`;
@@ -1624,7 +1710,7 @@ function renderSupplies() {
   for (const { s, idx } of indexed) {
     h += `<tr><td><span class="pill p-grey">${esc(s.category)}</span></td><td><b>${esc(s.item)}</b>${s.notes ? `<div class="muted">${esc(s.notes)}</div>` : ''}</td>
       <td>${esc(s.quantity || '–')}</td><td>${esc(s.bringFrom)}</td><td>${esc(s.assignedTo || '–')}</td>
-      <td><span class="pill tap ${statusCls(s.status)}" data-cycle="supplies:${idx}">${esc(s.status)}</span></td>
+      <td>${inlineSelect(statusCls(s.status), `data-modsel="supplies:${idx}:status"`, STATUS_CYCLE.supplies, s.status, null)}</td>
       <td class="num"><button class="ic-btn" data-edit="supplies:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="supplies:${idx}">${IC.trash}</button></td></tr>`;
   }
   h += `</tbody></table></div></div>`;
@@ -1647,7 +1733,7 @@ function renderVendors() {
     ${cats.map(c => `<option value="${esc(c)}" ${vendorCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
   </select></div>`;
   h += `<div class="card">` + indexed.map(({ v, idx }) => `<div class="v-card"><div style="flex:1;min-width:200px">
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill p-gold">${esc(v.category)}</span><b>${esc(v.name)}</b><span class="pill tap ${statusCls(v.status)}" data-cycle="vendors:${idx}">${esc(v.status)}</span></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill p-gold">${esc(v.category)}</span><b>${esc(v.name)}</b>${inlineSelect(statusCls(v.status), `data-modsel="vendors:${idx}:status"`, STATUS_CYCLE.vendors, v.status, null)}</div>
     <div class="muted" style="margin-top:4px">${[v.contact, v.phone, v.dueDate && t('due') + ': ' + fmtDate(v.dueDate, true)].filter(Boolean).map(esc).join(' · ')}</div>
     <div style="font-size:13px;margin-top:5px">${t('quote')}: <b>${inr(v.quote)}</b> · ${t('advance')}: ${inr(v.advance)} · ${t('balance')}: <b style="color:${v.balance ? 'var(--red)' : 'var(--green)'}">${inr(v.balance)}</b></div>
     ${v.notes ? `<div class="muted" style="margin-top:3px">${esc(v.notes)}</div>` : ''}</div>
@@ -1731,8 +1817,8 @@ function renderChecklist() {
   for (const { c, idx } of indexed) {
     h += `<tr><td><span class="pill p-gold">${esc(c.area)}</span> <b style="margin-left:4px">${esc(c.task)}</b>${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ''}</td>
       <td>${esc(c.owner || '–')}</td><td>${c.dueDate ? fmtDate(c.dueDate, true) : '–'}</td>
-      <td><span class="pill ${statusCls(c.priority)}">${esc(c.priority)}</span></td>
-      <td><span class="pill tap ${statusCls(c.status)}" data-cycle="checklist:${idx}">${esc(c.status)}</span></td>
+      <td>${inlineSelect(statusCls(c.priority), `data-modsel="checklist:${idx}:priority"`, ['High','Medium','Low'], c.priority, null)}</td>
+      <td>${inlineSelect(statusCls(c.status), `data-modsel="checklist:${idx}:status"`, STATUS_CYCLE.checklist, c.status, null)}</td>
       <td class="num"><button class="ic-btn" data-edit="checklist:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="checklist:${idx}">${IC.trash}</button></td></tr>`;
   }
   h += `</tbody></table></div></div>`;
@@ -1787,7 +1873,7 @@ function renderNotes() {
       ${n.pinned ? `<span class="pill p-gold">${IC.pin}<span>${t('n_pinned')}</span></span>` : ''}
       <span class="pill ${statusCls(n.category)}">${esc(n.category)}</span>
       <b style="font-size:15px">${esc(n.title)}</b>
-      <span class="pill tap ${statusCls(n.status)}" style="margin-left:auto" data-cycle="notes:${idx}">${esc(n.status)}</span>
+      <span style="margin-left:auto">${inlineSelect(statusCls(n.status), `data-modsel="notes:${idx}:status"`, STATUS_CYCLE.notes, n.status, null)}</span>
     </div>
     <div class="n-body">${esc(n.message)}</div>
     <div class="n-foot">
@@ -1825,7 +1911,7 @@ function guestRows() {
     if (x.mode === 'train' && !p.age) missList.push(t('col_age'));
     if (x.mode === 'train' && !p.gender) missList.push(t('col_gender'));
     if (p.companions) missList.push('+1 names');
-    if (!x.date) missList.push(t('col_date'));
+    if (!x.date && x.mode !== 'local' && x.mode !== 'own') missList.push(t('col_date'));
     return {
       gid: `${x.id}|${p.sl || idx}|${p.name}`, p, x, ageNum,
       elder: ageNum !== null && ageNum >= 60,
@@ -1843,12 +1929,13 @@ function filteredGuests() {
     if (gDate !== 'all' && (r.x.date || 'none') !== gDate) return false;
     if (gSide !== 'all' && (r.p.side || 'Unset') !== gSide) return false;
     if (gPrio !== 'all' && (r.p.priority || 'Unset') !== gPrio) return false;
+    if (gStay !== 'all' && (r.p.stay || 'Unset') !== gStay) return false;
     if (gQuick === 'missing' && !r.missing) return false;
     if (gQuick === 'elders' && !r.elder) return false;
     if (gQuick === 'multi' && !r.multi) return false;
     if (gQuick === 'checked' && !gChecked.has(r.gid)) return false;
     if (q) {
-      const hay = [r.p.name, r.x.tab, r.x.from, r.x.to, r.p.side, r.p.relation, r.p.priority, r.p.idType, r.p.idDetails, r.p.berth, r.p.pnr, r.p.vehicle, r.p.notes].join(' ').toLowerCase();
+      const hay = [r.p.name, r.x.tab, r.x.from, r.x.to, r.p.side, r.p.relation, r.p.priority, r.p.stay, r.p.room, r.p.idType, r.p.idDetails, r.p.berth, r.p.pnr, r.p.vehicle, r.p.notes].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1861,6 +1948,7 @@ function filteredGuests() {
     else if (gSortKey === 'city') { va = (a.x.from || '').toLowerCase(); vb = (b.x.from || '').toLowerCase(); }
     else if (gSortKey === 'prio') { va = PRIO_ORDER[a.p.priority] ?? 9; vb = PRIO_ORDER[b.p.priority] ?? 9; }
     else if (gSortKey === 'side') { va = (a.p.side || 'z').toLowerCase(); vb = (b.p.side || 'z').toLowerCase(); }
+    else if (gSortKey === 'stay') { va = (a.p.stay || 'z').toLowerCase(); vb = (b.p.stay || 'z').toLowerCase(); }
     else if (gSortKey === 'age') { va = a.ageNum ?? 999; vb = b.ageNum ?? 999; }
     else if (gSortKey === 'gender') { va = (a.p.gender || 'z').toLowerCase(); vb = (b.p.gender || 'z').toLowerCase(); }
     else { va = a.x.date || '9999'; vb = b.x.date || '9999'; }
@@ -1874,7 +1962,7 @@ function renderGuests() {
   const modes = [...new Set(all.map(r => r.x.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
   const cities = [...new Set(all.map(r => r.x.from || '').filter(Boolean))].sort();
   const dates = [...new Set(all.map(r => r.x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
-  const activeCount = [gMode !== 'all', gCity !== 'all', gDate !== 'all', gSide !== 'all', gPrio !== 'all', gQuick !== 'all', !!guestQuery.trim()].filter(Boolean).length;
+  const activeCount = [gMode !== 'all', gCity !== 'all', gDate !== 'all', gSide !== 'all', gPrio !== 'all', gStay !== 'all', gQuick !== 'all', !!guestQuery.trim()].filter(Boolean).length;
 
   let h = secHead('sub_guests', 'guest', 'add_guest') + `<div id="g-agg"></div>
   <div class="toolbar">
@@ -1908,6 +1996,10 @@ function renderGuests() {
         <option value="all">${t('g_filter_prio')}: ${t('all')}</option>
         ${['VIP','Close Family','Family','Friend','General','Unset'].map(pr => `<option value="${pr}" ${gPrio === pr ? 'selected' : ''}>${pr === 'Unset' ? t('g_unset') : pr}</option>`).join('')}
       </select>
+      <select class="dd ${gStay !== 'all' ? 'active' : ''}" data-gdd="stay">
+        <option value="all">${t('g_filter_stay')}: ${t('all')}</option>
+        ${[...STAY_OPTS, 'Unset'].map(st => `<option value="${st}" ${gStay === st ? 'selected' : ''}>${st === 'Unset' ? t('g_unset') : st}</option>`).join('')}
+      </select>
       <select class="dd ${gQuick !== 'all' ? 'active' : ''}" data-gdd="quick">
         <option value="all">${t('g_filter_quick')}: ${t('all')}</option>
         <option value="missing" ${gQuick === 'missing' ? 'selected' : ''}>${t('only_missing')}</option>
@@ -1916,7 +2008,7 @@ function renderGuests() {
         <option value="checked" ${gQuick === 'checked' ? 'selected' : ''}>${t('g_only_checked')}</option>
       </select>
       ${gView === 'grouped' ? `<select class="dd active" data-gdd="group">
-        ${[['date','g_grp_date'],['mode','g_grp_mode'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['tab','g_grp_tab'],['status','g_grp_status']]
+        ${[['date','g_grp_date'],['mode','g_grp_mode'],['stay','g_grp_stay'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['tab','g_grp_tab'],['status','g_grp_status']]
           .map(([k, lbl]) => `<option value="${k}" ${gGroupBy === k ? 'selected' : ''}>${t(lbl)}</option>`).join('')}
       </select>` : ''}
       ${activeCount ? `<button class="btn ghost sm" data-greset="1" style="margin-left:auto">${t('g_reset')}</button>` : ''}
@@ -1930,7 +2022,7 @@ function renderGuests() {
   document.querySelectorAll('[data-gdd]').forEach(sel => sel.addEventListener('change', e => {
     const k = sel.dataset.gdd, v = e.target.value;
     if (k === 'mode') gMode = v; else if (k === 'city') gCity = v; else if (k === 'date') gDate = v;
-    else if (k === 'side') gSide = v; else if (k === 'prio') gPrio = v; else if (k === 'quick') gQuick = v;
+    else if (k === 'side') gSide = v; else if (k === 'prio') gPrio = v; else if (k === 'stay') gStay = v; else if (k === 'quick') gQuick = v;
     else if (k === 'group') gGroupBy = v;
     renderGuests();
   }));
@@ -1940,6 +2032,7 @@ function renderGuests() {
 function guestListHTML(rows, forceCards = false) {
   if (!rows.length) return `<div class="empty muted">${t('g_no_match')}</div>`;
   const isTrain = r => r.x.mode === 'train';
+  const modeOpts = MODE_OPTS.map(m => ({ v: m, l: modeName(m) }));
   if (forceCards || gView === 'cards') {
     return `<div class="g-cards">` + rows.map(r => {
       const isChk = gChecked.has(r.gid), isSel = gSelected.has(r.gid);
@@ -1948,24 +2041,21 @@ function guestListHTML(rows, forceCards = false) {
           <input type="checkbox" style="width:17px;height:17px;margin-top:4px;accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}>
           <span class="avatar">${esc(initials(r.p.name))}</span>
           <div style="flex:1;min-width:0">
-            <div style="font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-              <span>${esc(r.p.name)}</span>
-              ${r.p.priority ? `<span class="pill ${prioCls(r.p.priority)}">${esc(r.p.priority)}</span>` : ''}
-            </div>
-            ${r.p.side || r.p.relation ? `<div class="muted" style="font-size:12px">${[r.p.side, r.p.relation].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+            <div style="font-weight:700">${esc(r.p.name)}</div>
+            <div class="muted" style="font-size:12px">${[city(r.x.from), r.x.date ? fmtDate(r.x.date, true) : t('date_unset'), r.p.relation].filter(Boolean).map(esc).join(' · ')}</div>
           </div>
           <span class="pill p-gold">×${r.p.count}</span>
         </div>
-        <div class="g-card-meta">
-          <span>${modeIc(r.x.mode)} ${modeName(r.x.mode)}</span>
-          <span>${esc(city(r.x.from))}</span>
-          <span>${r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`}</span>
-          ${r.p.age ? `<span>${esc(r.p.age)}y</span>` : (isTrain(r) ? `<span class="miss">${t('col_age')}?</span>` : '')}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+          ${inlineSelect(prioCls(r.p.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.p.priority || '', 'Priority')}
+          ${inlineSelect(r.p.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.p.side || '', 'Side')}
+          ${inlineSelect('p-grey', `data-gsel-f="mode" data-gid="${esc(r.gid)}"`, modeOpts, r.x.mode, null)}
+          ${inlineSelect(stayCls(r.p.stay), `data-gsel-f="stay" data-gid="${esc(r.gid)}"`, STAY_OPTS, r.p.stay || '', 'Stay')}
         </div>
         <div class="g-card-acts">
-          <span class="pill ${r.missing ? 'p-red' : 'p-green'}">${r.missing ? t('g_status_missing') : t('g_status_ready')}</span>
+          <input class="cell-in ${isTrain(r) && !r.p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="Age" value="${esc(r.p.age || '')}" data-gin="age" data-gid="${esc(r.gid)}" style="width:54px;border:1px solid var(--line);background:var(--bg)">
+          ${inlineSelect(isTrain(r) && !r.p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.p.gender || '', 'Sex')}
           <button class="chk-btn ${isChk ? 'on' : ''}" style="margin-left:auto" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>
-          <button class="ic-btn" data-gedit="${esc(r.gid)}">${IC.edit}</button>
         </div>
       </div>`;
     }).join('') + `</div>`;
@@ -1976,29 +2066,29 @@ function guestListHTML(rows, forceCards = false) {
     <th style="width:28px"><input type="checkbox" style="accent-color:var(--wine)" data-gselall="1" ${allVisChecked ? 'checked' : ''}></th>
     <th class="sort-th" data-gsort="name">${t('col_name')}${arrow('name')}</th>
     <th class="sort-th" data-gsort="prio">${t('g_col_prio')}${arrow('prio')}</th>
-    <th class="sort-th" data-gsort="side">${t('g_col_rel')}${arrow('side')}</th>
+    <th class="sort-th" data-gsort="side">${t('g_filter_side')}${arrow('side')}</th>
     <th class="num sort-th" data-gsort="count">${t('col_count')}${arrow('count')}</th>
     <th class="sort-th" data-gsort="mode">${t('col_mode')}${arrow('mode')}</th>
+    <th class="sort-th" data-gsort="stay">${t('g_col_stay')}${arrow('stay')}</th>
     <th class="sort-th" data-gsort="date">${t('col_date')}${arrow('date')}</th>
     <th class="sort-th" data-gsort="age">${t('col_age')}${arrow('age')}</th>
-    <th>${t('g_col_status')}</th>
+    <th class="sort-th" data-gsort="gender">${t('col_gender')}${arrow('gender')}</th>
     <th>${t('g_col_roll')}</th>
-    <th></th>
   </tr></thead><tbody>`;
   for (const r of rows) {
     const isChk = gChecked.has(r.gid), isSel = gSelected.has(r.gid);
     h += `<tr class="g-row ${isChk ? 'checked' : ''}" data-ginspect="${esc(r.gid)}">
       <td><input type="checkbox" style="accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}></td>
-      <td><div class="name-cell"><span class="avatar">${esc(initials(r.p.name))}</span><div><b>${esc(r.p.name)}</b><div class="muted" style="font-size:11.5px">${esc(city(r.x.from))}</div></div></div></td>
-      <td>${r.p.priority ? `<span class="pill ${prioCls(r.p.priority)}">${esc(r.p.priority)}</span>` : '<span class="muted">–</span>'}</td>
-      <td>${[r.p.side, r.p.relation].filter(Boolean).map(esc).join(' · ') || '<span class="muted">–</span>'}</td>
+      <td><div class="name-cell"><span class="avatar">${esc(initials(r.p.name))}</span><div><b>${esc(r.p.name)}</b><div class="muted" style="font-size:11.5px">${[city(r.x.from), r.p.relation, r.p.room && 'Rm ' + r.p.room].filter(Boolean).map(esc).join(' · ')}</div></div></div></td>
+      <td>${inlineSelect(prioCls(r.p.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.p.priority || '')}</td>
+      <td>${inlineSelect(r.p.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.p.side || '')}</td>
       <td class="num"><b>${r.p.count}</b></td>
-      <td><span style="display:inline-flex;align-items:center;gap:5px">${modeIc(r.x.mode)}${modeName(r.x.mode)}</span></td>
-      <td>${r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`}</td>
-      <td>${isTrain(r) ? cellReq(r.p.age) : cellOpt(r.p.age)}</td>
-      <td><span class="pill ${r.missing ? 'p-red' : 'p-green'}">${r.missing ? t('g_status_missing') : t('g_status_ready')}</span></td>
+      <td>${inlineSelect('p-grey', `data-gsel-f="mode" data-gid="${esc(r.gid)}"`, modeOpts, r.x.mode, null)}</td>
+      <td>${inlineSelect(stayCls(r.p.stay), `data-gsel-f="stay" data-gid="${esc(r.gid)}"`, STAY_OPTS, r.p.stay || '')}</td>
+      <td style="white-space:nowrap">${r.x.mode === 'local' ? '<span class="muted">Local</span>' : (r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`)}</td>
+      <td><input class="cell-in ${isTrain(r) && !r.p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(r.p.age || '')}" data-gin="age" data-gid="${esc(r.gid)}"></td>
+      <td>${inlineSelect(isTrain(r) && !r.p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.p.gender || '')}</td>
       <td><button class="chk-btn ${isChk ? 'on' : ''}" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button></td>
-      <td class="num"><button class="ic-btn" data-gedit="${esc(r.gid)}">${IC.edit}</button></td>
     </tr>`;
   }
   return h + `</tbody></table></div>`;
@@ -2011,6 +2101,7 @@ function updateGuests() {
   const readyEntries = rows.filter(r => !r.missing).length;
   const readyPct = rows.length ? Math.round((readyEntries / rows.length) * 100) : 0;
   const vipHeads = rows.filter(r => r.p.priority === 'VIP' || r.p.priority === 'Close Family').reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const needRoomHeads = rows.filter(r => r.p.stay === 'Needs Room').reduce((s, r) => s + Number(r.p.count || 1), 0);
   const checkedHeads = rows.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.p.count || 1), 0);
   const ages = rows.map(r => r.ageNum).filter(a => a !== null);
   const avgAge = ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : null;
@@ -2037,6 +2128,7 @@ function updateGuests() {
       ${cityBars}
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)">
         <span>${t('g_vip_count')}: <b style="color:var(--ink)">${vipHeads}</b></span>
+        <span>${t('g_needs_room')}: <b style="color:${needRoomHeads ? 'var(--red)' : 'var(--ink)'}">${needRoomHeads}</b></span>
         <span>${t('g_checked')}: <b style="color:var(--green)">${checkedHeads}/${shownHeads}</b></span>
         <span>${avgAge !== null ? `${t('g_avg_age')}: <b style="color:var(--ink)">${avgAge}y</b>` : `0 ${t('g_age_known')}`}</span>
       </div>
@@ -2059,8 +2151,8 @@ function updateGuests() {
     return;
   }
 
-  const grpKey = r => gGroupBy === 'date' ? (r.x.date || 'none') : gGroupBy === 'mode' ? r.x.mode : gGroupBy === 'city' ? (r.x.from || 'Other') : gGroupBy === 'tab' ? r.x.tab : gGroupBy === 'prio' ? (r.p.priority || 'Unset') : gGroupBy === 'side' ? (r.p.side || 'Unset') : (r.missing ? 'missing' : 'ready');
-  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
+  const grpKey = r => gGroupBy === 'date' ? (r.x.date || 'none') : gGroupBy === 'mode' ? r.x.mode : gGroupBy === 'stay' ? (r.p.stay || 'Unset') : gGroupBy === 'city' ? (r.x.from || 'Other') : gGroupBy === 'tab' ? r.x.tab : gGroupBy === 'prio' ? (r.p.priority || 'Unset') : gGroupBy === 'side' ? (r.p.side || 'Unset') : (r.missing ? 'missing' : 'ready');
+  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side' || gGroupBy === 'stay') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
   const groups = new Map();
   for (const r of rows) { const k = grpKey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   const entries = [...groups.entries()].sort((a, b) =>
@@ -2099,8 +2191,8 @@ function guestsExportText(list) {
 }
 function downloadGuestsCSV(list) {
   const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const header = ['Name', 'Side', 'Relation', 'Priority', 'Count', 'Mode', 'Origin', 'Destination', 'Date', 'Age', 'Gender', 'Berth', 'ID Proof', 'ID Details', 'Sheet Tab', 'Checked In'];
-  const body = list.map(r => [r.p.name, r.p.side || '', r.p.relation || '', r.p.priority || '', r.p.count, r.x.mode, r.x.from, r.x.to, r.x.date || '', r.p.age, r.p.gender, r.p.berth, r.p.idType, r.p.idDetails, r.x.tab, gChecked.has(r.gid) ? 'Yes' : 'No'].map(escCsv).join(','));
+  const header = ['Name', 'Side', 'Relation', 'Priority', 'Stay', 'Room', 'Count', 'Mode', 'Origin', 'Destination', 'Date', 'Age', 'Gender', 'Berth', 'ID Proof', 'ID Details', 'Sheet Tab', 'Checked In'];
+  const body = list.map(r => [r.p.name, r.p.side || '', r.p.relation || '', r.p.priority || '', r.p.stay || '', r.p.room || '', r.p.count, r.x.mode, r.x.from, r.x.to, r.x.date || '', r.p.age, r.p.gender, r.p.berth, r.p.idType, r.p.idDetails, r.x.tab, gChecked.has(r.gid) ? 'Yes' : 'No'].map(escCsv).join(','));
   const blob = new Blob([[header.join(','), ...body].join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wedding-guests.csv'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -2247,7 +2339,7 @@ document.addEventListener('click', e => {
   if (gv) { gView = gv.dataset.gview; renderGuests(); return; }
   const glm = e.target.closest('[data-glegmode]');
   if (glm) { gMode = gMode === glm.dataset.glegmode ? 'all' : glm.dataset.glegmode; renderGuests(); return; }
-  if (e.target.closest('[data-greset]')) { gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gQuick = 'all'; guestQuery = ''; renderGuests(); return; }
+  if (e.target.closest('[data-greset]')) { gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; gQuick = 'all'; guestQuery = ''; renderGuests(); return; }
   const gs = e.target.closest('[data-gsort]');
   if (gs) { const k = gs.dataset.gsort; if (gSortKey === k) gSortDir *= -1; else { gSortKey = k; gSortDir = 1; } updateGuests(); return; }
   const gchk = e.target.closest('[data-gchk]');
@@ -2267,7 +2359,7 @@ document.addEventListener('click', e => {
     return;
   }
   const ginsp = e.target.closest('[data-ginspect]');
-  if (ginsp && !e.target.closest('input,button,a')) { openGuestDrawer(ginsp.dataset.ginspect); return; }
+  if (ginsp && !e.target.closest('input,select,button,a')) { openGuestDrawer(ginsp.dataset.ginspect); return; }
 
   // Trip actions
   const b = e.target.closest('[data-act]');
@@ -2276,6 +2368,29 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'copy') copyText(text);
   else if (b.dataset.act === 'share') { if (navigator.share) navigator.share({ text }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); }
   else if (b.dataset.act === 'print') { card.classList.add('print-target'); document.body.classList.add('print-one'); window.print(); setTimeout(() => { card.classList.remove('print-target'); document.body.classList.remove('print-one'); }, 500); }
+});
+
+// Direct 1-click inline editors (select dropdowns & inline text/age inputs — zero modal friction!)
+document.addEventListener('change', e => {
+  const ms = e.target.closest('[data-modsel]');
+  if (ms) {
+    const [mod, idx, field] = ms.dataset.modsel.split(':');
+    quickUpdateModule(mod, Number(idx), field, ms.value);
+    return;
+  }
+  const gs = e.target.closest('[data-gsel-f]');
+  if (gs) {
+    quickUpdateGuest(gs.dataset.gid, gs.dataset.gselF, gs.value);
+    return;
+  }
+  const gi = e.target.closest('[data-gin]');
+  if (gi) {
+    quickUpdateGuest(gi.dataset.gid, gi.dataset.gin, gi.value);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('[data-gin]')) e.target.blur();
+  if (e.key === 'Escape') { closeModal(); closeDrawer(); }
 });
 
 let _resizeTimer;

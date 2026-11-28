@@ -29,6 +29,7 @@ const TRIP_TABS = [
   { title: 'Train',  mode: 'train', direction: 'onward', from: 'Chennai', to: 'Madurai', date: null },
   { title: 'Bus',    mode: 'van',   direction: 'onward', from: 'Chennai', to: 'Madurai', date: null },
   { title: 'Hosur',  mode: 'road',  direction: 'onward', from: 'Hosur',   to: 'Madurai', date: '2027-01-30' },
+  { title: 'Local',  mode: 'mixed', direction: 'onward', from: 'Madurai', to: 'Madurai', date: null },
   { title: 'Return', mode: 'mixed', direction: 'return', from: 'Madurai', to: 'Chennai', date: null },
 ];
 
@@ -109,7 +110,9 @@ function readAllTrips(ss) {
     if (/bus/.test(s)) return 'bus';
     if (/car|cab/.test(s)) return 'car';
     if (/flight|air/.test(s)) return 'flight';
-    return fb === 'mixed' ? 'road' : fb;
+    if (/own|self|alone/.test(s)) return 'own';
+    if (/local|madurai/.test(s)) return 'local';
+    return fb === 'mixed' ? 'own' : fb;
   };
   const COLS = [
     ['idDetails', /id\s*proof\s*details|id\s*(no|number|details)/i],
@@ -120,7 +123,8 @@ function readAllTrips(ss) {
     ['pickup', /pick\s*up|boarding/i], ['mode', /^mode$/i], ['date', /^date$/i],
     ['from', /^from$/i], ['to', /^to$/i], ['vehicle', /train|vehicle/i], ['pnr', /pnr|seat/i],
     ['side', /^side$|bride.*groom/i], ['relation', /relation|relationship/i],
-    ['priority', /priority|vip|tier/i], ['notes', /note|remark/i],
+    ['priority', /priority|vip|tier/i], ['stay', /^stay$|accommodation/i], ['room', /^room$/i],
+    ['notes', /note|remark/i],
   ];
 
   const trips = [];
@@ -170,6 +174,7 @@ function readAllTrips(ss) {
         phone: get('phone'), pickup: get('pickup'),
         vehicle: get('vehicle'), pnr: get('pnr'),
         side: get('side'), relation: get('relation'), priority: get('priority'),
+        stay: get('stay'), room: get('room'),
         notes: get('notes'), companions: /\+\s*\d+/.test(name),
       });
     });
@@ -251,7 +256,9 @@ function doPost(e) {
       const colOf = re => headers.findIndex(h => re.test(h));
       const cName = colOf(/name/), cAge = colOf(/^age/), cGen = colOf(/gender/), cBerth = colOf(/berth/),
             cId = colOf(/id\s*proof$/), cIdDet = colOf(/id.*detail/), cCnt = colOf(/count/),
-            cSide = colOf(/^side$/), cRel = colOf(/relation/), cPrio = colOf(/priority/), cNotes = colOf(/note|remark/);
+            cMode = colOf(/^mode$/), cDate = colOf(/^date$/), cFrom = colOf(/^from$/), cPhone = colOf(/phone|mobile/),
+            cSide = colOf(/^side$/), cRel = colOf(/relation/), cPrio = colOf(/priority/),
+            cStay = colOf(/^stay$|accommodation/), cRoom = colOf(/^room$/), cNotes = colOf(/note|remark/);
 
       const matchName = String(body.prevName || g.name || '').trim().toLowerCase();
       let rowNum = -1;
@@ -266,7 +273,9 @@ function doPost(e) {
       const set = (c, v) => { if (c >= 0 && v !== undefined) sh.getRange(rowNum, c + 1).setValue(v); };
       set(cName, g.name); set(cAge, g.age); set(cGen, g.gender); set(cBerth, g.berth);
       set(cId, g.idType); set(cIdDet, g.idDetails); set(cCnt, g.count);
-      set(cSide, g.side); set(cRel, g.relation); set(cPrio, g.priority); set(cNotes, g.notes);
+      set(cMode, g.modeLabel); set(cDate, g.date); set(cFrom, g.from); set(cPhone, g.phone);
+      set(cSide, g.side); set(cRel, g.relation); set(cPrio, g.priority);
+      set(cStay, g.stay); set(cRoom, g.room); set(cNotes, g.notes);
       logAudit(ss, 'UPSERT_GUEST', `${tabName}: ${g.name}`);
       return jsonOut({ ok: true, tab: tabName, row: rowNum, syncedAt: new Date().toISOString() });
     }

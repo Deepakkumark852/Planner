@@ -336,8 +336,8 @@ const publicBase = {
   },
   events: modules.events.map(e => ({ date: e.date, time: e.time, nameEn: e.nameEn, nameTa: e.nameTa, location: e.location, notes: e.notes })),
 };
-const makePublicHtml = organiserUrl => {
-  const pubJson = JSON.stringify({ ...publicBase, organiserUrl }).replace(/</g, '\\u003c');
+const makePublicHtml = () => {
+  const pubJson = JSON.stringify(publicBase).replace(/</g, '\\u003c');
   return publicTpl.replace('/*__PUBLIC_DATA__*/null', () => pubJson);
 };
 
@@ -346,7 +346,7 @@ console.log(`Parsed ${trips.length} trips (${peopleTotal} people), ${modules.eve
 
 if (preview) {
   mkdirSync(join(root, 'preview'), { recursive: true });
-  writeFileSync(join(root, 'preview', 'public.html'), makePublicHtml('./app.html'));
+  writeFileSync(join(root, 'preview', 'public.html'), makePublicHtml());
   writeFileSync(join(root, 'preview', 'app.html'), appHtml);
   console.log('Wrote preview/public.html and preview/app.html (UNENCRYPTED - do not publish)');
   process.exit(0);
@@ -376,7 +376,7 @@ const lockHtml = lockTpl
   .replace('__CT__', ct.toString('base64'));
 
 mkdirSync(join(root, 'docs'), { recursive: true });
-writeFileSync(join(root, 'docs', 'index.html'), makePublicHtml('./organiser.html'));
+writeFileSync(join(root, 'docs', 'index.html'), makePublicHtml());
 writeFileSync(join(root, 'docs', 'organiser.html'), lockHtml);
 writeFileSync(join(root, 'docs', 'robots.txt'), 'User-agent: *\nDisallow: /organiser.html\n');
 writeFileSync(join(root, 'docs', '.nojekyll'), '');

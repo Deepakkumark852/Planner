@@ -2,12 +2,13 @@
  * Two-way Google Sheets Sync Web App for the Wedding Organiser Portal.
  * Security: Uses POST-only requests signed with SHA-256(SYNC_SECRET + ":" + timestamp)
  * valid for 5 minutes — the raw secret token is NEVER sent in URLs or request bodies.
+ * Syncs BOTH planning tabs (Events, Rooms, Catering, Supplies, Vendors, Budget, Checklist, Notes)
+ * AND live travel/guest tabs (Train, Bus, Hosur, Return)!
  *
  * SETUP / UPDATE:
  * 1. Open your Google Sheet -> Extensions -> Apps Script.
  * 2. Paste this entire file and set SYNC_SECRET below to match wedding/.sync.json ("token").
- * 3. First time: Deploy -> New deployment -> Web app -> Execute as: Me, Who has access: Anyone.
- *    Updating an existing deployment (keeps the SAME URL):
+ * 3. Updating an existing deployment (keeps the SAME URL):
  *      Deploy -> Manage deployments -> pencil icon (Edit) -> Version: New version -> Deploy.
  */
 
@@ -23,6 +24,13 @@ const MODULE_TABS = {
   checklist: { tab: 'Checklist', cols: ['timeline','area','task','owner','dueDate','priority','status','notes'] },
   notes:     { tab: 'Notes',     cols: ['date','author','category','title','message','pinned','status'] },
 };
+
+const TRIP_TABS = [
+  { title: 'Train',  mode: 'train', direction: 'onward', from: 'Chennai', to: 'Madurai', date: null },
+  { title: 'Bus',    mode: 'van',   direction: 'onward', from: 'Chennai', to: 'Madurai', date: null },
+  { title: 'Hosur',  mode: 'road',  direction: 'onward', from: 'Hosur',   to: 'Madurai', date: '2027-01-30' },
+  { title: 'Return', mode: 'mixed', direction: 'return', from: 'Madurai', to: 'Chennai', date: null },
+];
 
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -80,6 +88,103 @@ function readAllModules(ss) {
   return out;
 }
 
+function readAllTrips(ss) {
+  const clean = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const isNum = v => /^\d+$/.test(clean(v));
+  const DATE_RE = /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{2,4})/;
+  const ISO_RE = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
+  const parseDate = text => {
+    const s = clean(text);
+    const iso = ISO_RE.exec(s);
+    if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
+    const m = DATE_RE.exec(s);
+    if (!m) return null;
+    let y = m[3]; if (y.length === 2) y = '20' + y;
+    return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  };
+  const normMode = (m, fb) => {
+    const s = clean(m).toLowerCase();
+    if (/train/.test(s)) return 'train';
+    if (/van|tempo/.test(s)) return 'van';
+    if (/bus/.test(s)) return 'bus';
+    if (/car|cab/.test(s)) return 'car';
+    if (/flight|air/.test(s)) return 'flight';
+    return fb === 'mixed' ? 'road' : fb;
+  };
+  const COLS = [
+    ['idDetails', /id\s*proof\s*details|id\s*(no|number|details)/i],
+    ['idType', /id\s*proof|^id$/i],
+    ['sl', /^s\.?\s*l\.?\s*(no)?\.?$|^s\.?\s*no\.?$|serial/i],
+    ['name', /name/i], ['age', /^age/i], ['count', /count|pax|members|persons/i],
+    ['gender', /gender|sex/i], ['berth', /berth/i], ['phone', /phone|mobile|contact/i],
+    ['pickup', /pick\s*up|boarding/i], ['mode', /^mode$/i], ['date', /^date$/i],
+    ['from', /^from$/i], ['to', /^to$/i], ['vehicle', /train|vehicle/i], ['pnr', /pnr|seat/i],
+    ['side', /^side$|bride.*groom/i], ['relation', /relation|relationship/i],
+    ['priority', /priority|vip|tier/i], ['notes', /note|remark/i],
+  ];
+
+  const trips = [];
+  for (const tcfg of TRIP_TABS) {
+    const sh = ss.getSheetByName(tcfg.title);
+    if (!sh || sh.getLastRow() < 1) continue;
+    const rows = sh.getDataRange().getDisplayValues().map(r => r.map(clean));
+    const headerIdx = rows.findIndex(r => r.some(c => /name/i.test(c)) && r.filter(Boolean).length >= 2);
+    const map = {};
+    if (headerIdx >= 0) {
+      rows[headerIdx].forEach((cell, i) => {
+        if (!cell) return;
+        for (const [k, re] of COLS) { if (re.test(cell) && map[k] === undefined) { map[k] = i; break; } }
+      });
+    } else {
+      map.sl = 0; map.name = 1; map.age = 2;
+    }
+    let currentDate = tcfg.date || null;
+    const groups = {};
+    const groupOrder = [];
+    rows.forEach((r, i) => {
+      if (i === headerIdx) return;
+      const filled = r.filter(Boolean);
+      if (!filled.length) return;
+      const name = map.name !== undefined ? r[map.name] : '';
+      const sl = map.sl !== undefined ? r[map.sl] : '';
+      const isPerson = name && (isNum(sl) || map.sl === undefined || tcfg.mode === 'mixed') && !(filled.length === 1 && !isNum(r[0]));
+      if (!isPerson) {
+        const d = parseDate(filled.join(' '));
+        if (d && !tcfg.date) currentDate = d;
+        return;
+      }
+      let count = 1;
+      if (map.count !== undefined && isNum(r[map.count])) count = Number(r[map.count]);
+      else { const cm = /\+\s*(\d+)/.exec(name); if (cm) count = 1 + Number(cm[1]); }
+      const get = k => (map[k] !== undefined ? r[map[k]] || '' : '');
+      const rowDate = get('date') ? (parseDate(get('date')) || currentDate) : currentDate;
+      const rowMode = get('mode') ? normMode(get('mode'), tcfg.mode) : normMode(tcfg.mode, 'road');
+      const rowFrom = get('from') || tcfg.from || '';
+      const rowTo = get('to') || tcfg.to || '';
+      const key = `${rowMode}|${rowDate || 'undated'}|${rowFrom}|${rowTo}`;
+      if (!groups[key]) { groups[key] = { mode: rowMode, date: rowDate, from: rowFrom, to: rowTo, people: [] }; groupOrder.push(key); }
+      groups[key].people.push({
+        sl, name, count,
+        age: get('age'), gender: get('gender'), berth: get('berth'),
+        idType: get('idType'), idDetails: get('idDetails'),
+        phone: get('phone'), pickup: get('pickup'),
+        vehicle: get('vehicle'), pnr: get('pnr'),
+        side: get('side'), relation: get('relation'), priority: get('priority'),
+        notes: get('notes'), companions: /\+\s*\d+/.test(name),
+      });
+    });
+    for (const key of groupOrder) {
+      const g = groups[key];
+      trips.push({
+        id: `${tcfg.title}|${key}`, tab: tcfg.title, title: tcfg.title,
+        mode: g.mode, direction: tcfg.direction, from: g.from, to: g.to, date: g.date,
+        fields: Object.keys(map), people: g.people,
+      });
+    }
+  }
+  return trips;
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -91,9 +196,14 @@ function doPost(e) {
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
 
-    // Pull latest planning tabs via signed POST (never puts secrets in URL)
+    // Pull ALL tabs (planning modules + live Train/Bus/Hosur/Return trips)
     if (body.action === 'pull') {
-      return jsonOut({ ok: true, syncedAt: new Date().toISOString(), modules: readAllModules(ss) });
+      return jsonOut({
+        ok: true,
+        syncedAt: new Date().toISOString(),
+        modules: readAllModules(ss),
+        trips: readAllTrips(ss),
+      });
     }
 
     const mod = body.module;
@@ -128,7 +238,7 @@ function doPost(e) {
       return jsonOut({ ok: true, tab: 'Return', count: rows.length, syncedAt: new Date().toISOString() });
     }
 
-    // Upsert a single guest edit into Train or Bus tab by matching name (safe: never wipes merged date rows)
+    // Upsert a single guest edit into Train or Bus tab by matching name
     if (mod === 'guest_upsert' && body.guest) {
       const g = body.guest;
       const tabName = g.tab || 'Train';
@@ -141,7 +251,7 @@ function doPost(e) {
       const colOf = re => headers.findIndex(h => re.test(h));
       const cName = colOf(/name/), cAge = colOf(/^age/), cGen = colOf(/gender/), cBerth = colOf(/berth/),
             cId = colOf(/id\s*proof$/), cIdDet = colOf(/id.*detail/), cCnt = colOf(/count/),
-            cSide = colOf(/^side$/), cRel = colOf(/relation/), cPrio = colOf(/priority/);
+            cSide = colOf(/^side$/), cRel = colOf(/relation/), cPrio = colOf(/priority/), cNotes = colOf(/note|remark/);
 
       const matchName = String(body.prevName || g.name || '').trim().toLowerCase();
       let rowNum = -1;
@@ -156,7 +266,7 @@ function doPost(e) {
       const set = (c, v) => { if (c >= 0 && v !== undefined) sh.getRange(rowNum, c + 1).setValue(v); };
       set(cName, g.name); set(cAge, g.age); set(cGen, g.gender); set(cBerth, g.berth);
       set(cId, g.idType); set(cIdDet, g.idDetails); set(cCnt, g.count);
-      set(cSide, g.side); set(cRel, g.relation); set(cPrio, g.priority);
+      set(cSide, g.side); set(cRel, g.relation); set(cPrio, g.priority); set(cNotes, g.notes);
       logAudit(ss, 'UPSERT_GUEST', `${tabName}: ${g.name}`);
       return jsonOut({ ok: true, tab: tabName, row: rowNum, syncedAt: new Date().toISOString() });
     }

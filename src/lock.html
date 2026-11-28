@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+<style id="lockStyle">
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%;min-height:100dvh}
   body{
@@ -68,6 +68,7 @@
   <a class="back" href="./index.html">← Back to Wedding Invitation · அழைப்பிதழுக்குத் திரும்பு</a>
 </form>
 <script>
+(() => {
 const P = { salt:'__SALT__', iv:'__IV__', iter:__ITER__, ct:'__CT__' };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -81,13 +82,36 @@ async function decrypt(raw) {
   const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(P.iv) }, key, b64(P.ct));
   return new TextDecoder().decode(pt);
 }
-function show(html) { document.open(); document.write(html); document.close(); }
+
+// Clean DOM swap (never uses document.write, which breaks CSS/viewport on browser refresh!)
+function show(html) {
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  const lockStyle = document.getElementById('lockStyle');
+  if (lockStyle) lockStyle.remove();
+  document.title = parsed.title || 'Wedding Planner';
+  parsed.querySelectorAll('head style').forEach(st => {
+    const el = document.createElement('style');
+    el.textContent = st.textContent;
+    document.head.appendChild(el);
+  });
+  const scripts = [...parsed.querySelectorAll('body script')];
+  scripts.forEach(s => s.remove());
+  document.body.innerHTML = parsed.body.innerHTML;
+  for (const s of scripts) {
+    const el = document.createElement('script');
+    el.textContent = s.textContent;
+    document.body.appendChild(el);
+  }
+}
 
 async function tryStored() {
   for (const store of [localStorage, sessionStorage]) {
     try {
       const s = JSON.parse(store.getItem('wp_key') || 'null');
-      if (s && s.salt === P.salt) return show(await decrypt(b64(s.key)));
+      if (s && s.salt === P.salt) {
+        const html = await decrypt(b64(s.key));
+        return show(html);
+      }
     } catch { store.removeItem('wp_key'); }
   }
 }
@@ -108,8 +132,14 @@ document.getElementById('f').addEventListener('submit', async e => {
   }
 });
 
-if (!window.crypto || !crypto.subtle) document.getElementById('err').textContent = 'Please open this page over https.';
-else tryStored();
+if (!window.crypto || !crypto.subtle) {
+  document.getElementById('err').textContent = 'Please open this page over https.';
+} else if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', tryStored);
+} else {
+  tryStored();
+}
+})();
 </script>
 </body>
 </html>

@@ -501,9 +501,16 @@ const heads = x => x.people.reduce((s, p) => s + Number(p.count || 1), 0);
 function initState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && saved.trips && saved.modules) { STATE = saved; syncDerived(); return; }
+    // Only reuse cached localStorage state if it matches this build OR has genuine unsynced local edits.
+    // Otherwise always load fresh BASE_DATA so stale cache never overrides newly published Sheet data.
+    const hasUnsynced = saved && Number(saved.changeCount || 0) > 0;
+    const sameBuild = saved && saved.baseFetchedAt === BASE_DATA.fetchedAt;
+    if (saved && saved.trips && saved.modules && (hasUnsynced || sameBuild)) {
+      STATE = saved; syncDerived(); return;
+    }
   } catch {}
-  STATE = { baseFetchedAt: BASE_DATA.fetchedAt, changeCount: 0, trips: clone(BASE_DATA.trips || []), modules: clone(BASE_DATA.modules || { events:[], rooms:[], vendors:[], budget:[], checklist:[], catering:[], supplies:[] }) };
+  localStorage.removeItem(STORAGE_KEY);
+  STATE = { baseFetchedAt: BASE_DATA.fetchedAt, changeCount: 0, trips: clone(BASE_DATA.trips || []), modules: clone(BASE_DATA.modules || { events:[], rooms:[], vendors:[], budget:[], checklist:[], catering:[], supplies:[], notes:[] }) };
   syncDerived();
 }
 function syncDerived() {
@@ -577,7 +584,10 @@ async function pullFromSheet() {
   try {
     const j = await signedPost({ action: 'pull' });
     if (j.modules) STATE.modules = { ...STATE.modules, ...j.modules };
+    if (Array.isArray(j.trips) && j.trips.length) STATE.trips = j.trips;
     STATE.changeCount = 0;
+    STATE.lastSyncedAt = j.syncedAt || new Date().toISOString();
+    STATE.baseFetchedAt = BASE_DATA.fetchedAt;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
     syncDerived(); syncState = 'synced'; renderAll();
     toast('☁️ Pulled latest from Google Sheet');
@@ -1051,8 +1061,10 @@ function renderEditBar() {
   $('#editBar').classList.toggle('show', n > 0);
   if (!n) return;
   $('#editBarIn').innerHTML = `<span style="flex:1"><b>${t('edits_banner', { n })}</b></span>
-    <button class="btn sm" id="btnExportJson">${t('export_json')}</button>
+    ${isLiveSync() ? `<button class="btn sm" id="btnPullFresh">🔄 Pull Latest from Sheet</button>` : ''}
+    <button class="btn ghost sm" id="btnExportJson">${t('export_json')}</button>
     <button class="btn ghost sm" id="btnRevert">${t('revert_edits')}</button>`;
+  if ($('#btnPullFresh')) $('#btnPullFresh').onclick = pullFromSheet;
   $('#btnExportJson').onclick = exportStateJSON;
   $('#btnRevert').onclick = () => {
     if (!confirm(t('confirm_revert'))) return;
@@ -1819,7 +1831,7 @@ function renderAll() {
   $('#lockBtn').textContent = t('lock');
   $('#pubBtn').href = /app\.html$/i.test(location.pathname) ? './public.html' : './index.html';
   renderSyncBtn(); renderEditBar(); renderNav(); renderOverview(); renderEvents(); renderTravel(); renderRooms(); renderCatering(); renderSupplies(); renderVendors(); renderBudget(); renderChecklist(); renderNotes(); renderGuests(); renderChecks(); renderOther();
-  $('#footer').innerHTML = `${t('data_as_of')}: ${esc(fmtDateTime(BASE_DATA.fetchedAt))} · ${esc(BASE_DATA.sheetTitle)}<br>${t('readonly_note')}`;
+  $('#footer').innerHTML = `${t('data_as_of')}: ${esc(fmtDateTime(STATE.lastSyncedAt || BASE_DATA.fetchedAt))} · ${esc(BASE_DATA.sheetTitle)}<br>${t('readonly_note')}`;
 }
 
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }

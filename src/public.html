@@ -243,7 +243,7 @@ function render() {
     ${cd}
   </div>`;
 
-  const evs = PUB.events || [];
+  const evs = (PUB.events || []).slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
   const byDate = new Map();
   evs.forEach(ev => { const k = ev.date || ''; if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(ev); });
   let ph = `<h2>🪔 ${t('programme')}</h2>`;

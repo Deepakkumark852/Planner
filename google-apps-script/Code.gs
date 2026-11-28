@@ -121,7 +121,7 @@ function readAllTrips(ss) {
     ['name', /name/i], ['age', /^age/i], ['count', /count|pax|members|persons/i],
     ['gender', /gender|sex/i], ['berth', /berth/i], ['phone', /phone|mobile|contact/i],
     ['pickup', /pick\s*up|boarding/i], ['mode', /^mode$/i], ['date', /^date$/i],
-    ['from', /^from$/i], ['to', /^to$/i], ['vehicle', /train|vehicle/i], ['pnr', /pnr|seat/i],
+    ['from', /^from$/i], ['to', /^to$/i], ['pnr', /pnr|seat/i], ['vehicle', /train|vehicle/i],
     ['side', /^side$|bride.*groom/i], ['relation', /relation|relationship/i],
     ['priority', /priority|vip|tier/i], ['stay', /^stay$|accommodation/i], ['room', /^room$/i],
     ['notes', /note|remark/i],
@@ -243,24 +243,42 @@ function doPost(e) {
       return jsonOut({ ok: true, tab: 'Return', count: rows.length, syncedAt: new Date().toISOString() });
     }
 
-    // Upsert a single guest edit into Train or Bus tab by matching name
-    if (mod === 'guest_upsert' && body.guest) {
-      const g = body.guest;
-      const tabName = g.tab || 'Train';
+    // Helper to delete a guest row from a travel tab by name
+    function deleteGuestRow(tabName, name) {
       const sh = ss.getSheetByName(tabName);
-      if (!sh) return jsonOut({ ok: false, error: 'Missing tab: ' + tabName });
+      if (!sh) return false;
       const data = sh.getDataRange().getDisplayValues();
       const headerRowIdx = data.findIndex(r => r.some(c => /name/i.test(c)) && r.filter(Boolean).length >= 2);
-      if (headerRowIdx < 0) return jsonOut({ ok: false, error: 'Header not found in ' + tabName });
+      const startIdx = headerRowIdx >= 0 ? headerRowIdx + 1 : 1;
+      const cName = headerRowIdx >= 0 ? data[headerRowIdx].findIndex(h => /name/i.test(h)) : 1;
+      const target = String(name || '').trim().toLowerCase();
+      for (let i = startIdx; i < data.length; i++) {
+        if (cName >= 0 && String(data[i][cName] || '').trim().toLowerCase() === target) {
+          sh.deleteRow(i + 1);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Helper to upsert one guest row into Train / Bus / Hosur / Local
+    function upsertOneGuest(g, prevName) {
+      const tabName = g.tab || 'Train';
+      const sh = ss.getSheetByName(tabName);
+      if (!sh) throw new Error('Missing tab: ' + tabName);
+      const data = sh.getDataRange().getDisplayValues();
+      const headerRowIdx = data.findIndex(r => r.some(c => /name/i.test(c)) && r.filter(Boolean).length >= 2);
+      if (headerRowIdx < 0) throw new Error('Header not found in ' + tabName);
       const headers = data[headerRowIdx].map(h => h.toLowerCase());
       const colOf = re => headers.findIndex(h => re.test(h));
       const cName = colOf(/name/), cAge = colOf(/^age/), cGen = colOf(/gender/), cBerth = colOf(/berth/),
             cId = colOf(/id\s*proof$/), cIdDet = colOf(/id.*detail/), cCnt = colOf(/count/),
             cMode = colOf(/^mode$/), cDate = colOf(/^date$/), cFrom = colOf(/^from$/), cPhone = colOf(/phone|mobile/),
+            cPnr = colOf(/pnr|seat/), cVeh = headers.findIndex((h, idx) => idx !== cPnr && /train|vehicle/.test(h)),
             cSide = colOf(/^side$/), cRel = colOf(/relation/), cPrio = colOf(/priority/),
             cStay = colOf(/^stay$|accommodation/), cRoom = colOf(/^room$/), cNotes = colOf(/note|remark/);
 
-      const matchName = String(body.prevName || g.name || '').trim().toLowerCase();
+      const matchName = String(prevName || g.name || '').trim().toLowerCase();
       let rowNum = -1;
       for (let i = headerRowIdx + 1; i < data.length; i++) {
         if (cName >= 0 && String(data[i][cName] || '').trim().toLowerCase() === matchName) { rowNum = i + 1; break; }
@@ -274,28 +292,58 @@ function doPost(e) {
       set(cName, g.name); set(cAge, g.age); set(cGen, g.gender); set(cBerth, g.berth);
       set(cId, g.idType); set(cIdDet, g.idDetails); set(cCnt, g.count);
       set(cMode, g.modeLabel); set(cDate, g.date); set(cFrom, g.from); set(cPhone, g.phone);
+      if (cVeh >= 0) { set(cVeh, g.vehicle); set(cPnr, g.pnr); }
+      else if (cPnr >= 0) {
+        const merged = g.vehicle && g.pnr && !String(g.pnr).includes(g.vehicle) ? (g.vehicle + ' / ' + g.pnr) : (g.pnr !== undefined ? g.pnr : g.vehicle);
+        set(cPnr, merged);
+      }
       set(cSide, g.side); set(cRel, g.relation); set(cPrio, g.priority);
       set(cStay, g.stay); set(cRoom, g.room); set(cNotes, g.notes);
-      logAudit(ss, 'UPSERT_GUEST', `${tabName}: ${g.name}`);
-      return jsonOut({ ok: true, tab: tabName, row: rowNum, syncedAt: new Date().toISOString() });
+      return { tab: tabName, row: rowNum };
     }
 
-    // Delete a single guest row from Train, Bus, or Hosur tab by matching name
+    function writeRoomsTab(roomItems) {
+      const cfg = MODULE_TABS.rooms;
+      const sh = ss.getSheetByName(cfg.tab);
+      if (!sh) return;
+      const rows = (roomItems || []).map(item =>
+        cfg.cols.map(c => typeof item[c] === 'boolean' ? (item[c] ? 'Yes' : 'No') : (item[c] == null ? '' : item[c]))
+      );
+      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, cfg.cols.length).clearContent();
+      if (rows.length) sh.getRange(2, 1, rows.length, cfg.cols.length).setValues(rows);
+    }
+
+    // Upsert a single guest edit (moves across tabs cleanly if prevTab changed, and syncs Rooms atomically!)
+    if (mod === 'guest_upsert' && body.guest) {
+      const destTab = body.guest.tab || 'Train';
+      if (body.prevTab && body.prevTab !== destTab) {
+        deleteGuestRow(body.prevTab, body.prevName || body.guest.name);
+      }
+      const res = upsertOneGuest(body.guest, body.prevName);
+      if (Array.isArray(body.rooms)) writeRoomsTab(body.rooms);
+      logAudit(ss, 'UPSERT_GUEST', `${res.tab}: ${body.guest.name}`);
+      return jsonOut({ ok: true, ...res, syncedAt: new Date().toISOString() });
+    }
+
+    // Batch upsert multiple guests (for Group PNR stamping & bulk room allocation)
+    if (mod === 'guest_batch_upsert' && Array.isArray(body.guests)) {
+      let count = 0;
+      for (const entry of body.guests) {
+        if (entry && entry.guest) { upsertOneGuest(entry.guest, entry.prevName); count++; }
+      }
+      if (Array.isArray(body.rooms)) writeRoomsTab(body.rooms);
+      logAudit(ss, 'BATCH_UPSERT_GUESTS', `${count} guest(s) updated`);
+      return jsonOut({ ok: true, count, syncedAt: new Date().toISOString() });
+    }
+
+    // Delete a single guest row from Train, Bus, Hosur, or Local tab by matching name
     if (mod === 'guest_delete' && body.name) {
       const tabName = body.tab || 'Train';
-      const sh = ss.getSheetByName(tabName);
-      if (!sh) return jsonOut({ ok: false, error: 'Missing tab: ' + tabName });
-      const data = sh.getDataRange().getDisplayValues();
-      const headerRowIdx = data.findIndex(r => r.some(c => /name/i.test(c)) && r.filter(Boolean).length >= 2);
-      const startIdx = headerRowIdx >= 0 ? headerRowIdx + 1 : 1;
-      const cName = headerRowIdx >= 0 ? data[headerRowIdx].findIndex(h => /name/i.test(h)) : 1;
-      const target = String(body.name || '').trim().toLowerCase();
-      for (let i = startIdx; i < data.length; i++) {
-        if (cName >= 0 && String(data[i][cName] || '').trim().toLowerCase() === target) {
-          sh.deleteRow(i + 1);
-          logAudit(ss, 'DELETE_GUEST', `${tabName}: ${body.name}`);
-          return jsonOut({ ok: true, tab: tabName, deleted: body.name, syncedAt: new Date().toISOString() });
-        }
+      const deleted = deleteGuestRow(tabName, body.name);
+      if (Array.isArray(body.rooms)) writeRoomsTab(body.rooms);
+      if (deleted) {
+        logAudit(ss, 'DELETE_GUEST', `${tabName}: ${body.name}`);
+        return jsonOut({ ok: true, tab: tabName, deleted: body.name, syncedAt: new Date().toISOString() });
       }
       return jsonOut({ ok: true, tab: tabName, note: 'Row already absent', syncedAt: new Date().toISOString() });
     }

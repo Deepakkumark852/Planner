@@ -1,15 +1,14 @@
 /**
  * Two-way Google Sheets Sync Web App for the Wedding Organiser Portal.
+ * Security: Uses POST-only requests signed with SHA-256(SYNC_SECRET + ":" + timestamp)
+ * valid for 5 minutes — the raw secret token is NEVER sent in URLs or request bodies.
  *
- * SETUP (2 minutes, one-time):
+ * SETUP / UPDATE:
  * 1. Open your Google Sheet -> Extensions -> Apps Script.
- * 2. Delete any placeholder code and paste this entire file.
- * 3. Change SYNC_SECRET below to a random secret string (e.g. "madurai-2027-secret-xyz").
- * 4. Click Deploy -> New deployment -> Type: Web app
- *      - Execute as: Me
- *      - Who has access: Anyone (requests are still blocked unless they send SYNC_SECRET)
- * 5. Copy the Web App URL (https://script.google.com/macros/s/.../exec) and put both
- *    the URL and SYNC_SECRET into wedding/config.json under "sync", then run `npm run build`.
+ * 2. Paste this entire file and set SYNC_SECRET below to match wedding/.sync.json ("token").
+ * 3. First time: Deploy -> New deployment -> Web app -> Execute as: Me, Who has access: Anyone.
+ *    Updating an existing deployment (keeps the SAME URL):
+ *      Deploy -> Manage deployments -> pencil icon (Edit) -> Version: New version -> Deploy.
  */
 
 const SYNC_SECRET = 'CHANGE_ME_TO_A_RANDOM_SECRET';
@@ -29,9 +28,16 @@ function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function checkAuth(token) {
+function sha256Hex(str) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, str, Utilities.Charset.UTF_8);
+  return bytes.map(b => ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2)).join('');
+}
+
+function verifySigned(ts, sig) {
   if (!SYNC_SECRET || SYNC_SECRET === 'CHANGE_ME_TO_A_RANDOM_SECRET') return false;
-  return token === SYNC_SECRET;
+  const numTs = Number(ts);
+  if (!numTs || Math.abs(Date.now() - numTs) > 5 * 60 * 1000) return false;
+  return String(sig || '').toLowerCase() === sha256Hex(SYNC_SECRET + ':' + numTs);
 }
 
 function logAudit(ss, action, detail) {
@@ -45,48 +51,54 @@ function logAudit(ss, action, detail) {
   sh.appendRow([ts, action, detail]);
 }
 
-function doGet(e) {
-  try {
-    if (!checkAuth(e && e.parameter && e.parameter.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const out = {};
-    for (const [key, cfg] of Object.entries(MODULE_TABS)) {
-      const sh = ss.getSheetByName(cfg.tab);
-      if (!sh || sh.getLastRow() < 2) { out[key] = []; continue; }
-      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, cfg.cols.length).getDisplayValues();
-      out[key] = vals
-        .filter(r => r.some(c => String(c || '').trim() !== ''))
-        .map(r => {
-          const o = {};
-          cfg.cols.forEach((c, i) => {
-            let v = String(r[i] || '').trim();
-            if (['beds','guestsCount','expected','panthiCapacity','quote','advance','balance','estimated','actual','paid'].includes(c)) {
-              v = Number(v.replace(/[₹,\s]/g, '')) || 0;
-            } else if (c === 'elderFriendly' || c === 'pinned') {
-              v = /^yes|true|1$/i.test(v);
-            }
-            o[c] = v;
-          });
-          return o;
+function doGet() {
+  return jsonOut({ ok: false, error: 'Use signed POST requests only' });
+}
+
+function readAllModules(ss) {
+  const out = {};
+  for (const [key, cfg] of Object.entries(MODULE_TABS)) {
+    const sh = ss.getSheetByName(cfg.tab);
+    if (!sh || sh.getLastRow() < 2) { out[key] = []; continue; }
+    const vals = sh.getRange(2, 1, sh.getLastRow() - 1, cfg.cols.length).getDisplayValues();
+    out[key] = vals
+      .filter(r => r.some(c => String(c || '').trim() !== ''))
+      .map(r => {
+        const o = {};
+        cfg.cols.forEach((c, i) => {
+          let v = String(r[i] || '').trim();
+          if (['beds','guestsCount','expected','panthiCapacity','quote','advance','balance','estimated','actual','paid'].includes(c)) {
+            v = Number(v.replace(/[₹,\s]/g, '')) || 0;
+          } else if (c === 'elderFriendly' || c === 'pinned') {
+            v = /^yes|true|1$/i.test(v);
+          }
+          o[c] = v;
         });
-    }
-    return jsonOut({ ok: true, syncedAt: new Date().toISOString(), modules: out });
-  } catch (err) {
-    return jsonOut({ ok: false, error: String(err) });
+        return o;
+      });
   }
+  return out;
 }
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const body = JSON.parse(e.postData.contents || '{}');
-    if (!checkAuth(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (!verifySigned(body.ts, body.sig)) {
+      return jsonOut({ ok: false, error: 'Unauthorized (signature mismatch or clock skew)' });
+    }
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // Pull latest planning tabs via signed POST (never puts secrets in URL)
+    if (body.action === 'pull') {
+      return jsonOut({ ok: true, syncedAt: new Date().toISOString(), modules: readAllModules(ss) });
+    }
+
     const mod = body.module;
 
-    // Sync any of the 7 structured planning tabs
+    // Sync any of the 8 structured planning tabs
     if (MODULE_TABS[mod]) {
       const cfg = MODULE_TABS[mod];
       const sh = ss.getSheetByName(cfg.tab);
@@ -104,7 +116,7 @@ function doPost(e) {
       return jsonOut({ ok: true, tab: cfg.tab, count: rows.length, syncedAt: new Date().toISOString() });
     }
 
-    // Sync Guests / Return tab updates (writes Return tab cleanly + logs guest edits)
+    // Sync Return tab
     if (mod === 'return') {
       const sh = ss.getSheetByName('Return');
       if (!sh) return jsonOut({ ok: false, error: 'Missing tab: Return' });
@@ -156,4 +168,3 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
-

@@ -517,27 +517,43 @@ function syncDerived() {
 }
 const SYNC = BASE_DATA.config?.sync || {};
 const isLiveSync = () => !!(SYNC.webAppUrl && SYNC.token);
-let syncState = isLiveSync() ? 'ready' : 'local';
+let syncState = isLiveSync() ? 'ready' : 'local', lastSyncErr = '';
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function signedPost(payload) {
+  const ts = Date.now();
+  const sig = await sha256Hex(`${SYNC.token}:${ts}`);
+  const res = await fetch(SYNC.webAppUrl, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ ts, sig, ...payload }),
+  });
+  const txt = await res.text();
+  let j;
+  try { j = JSON.parse(txt); }
+  catch { throw new Error('Apps Script returned HTML instead of JSON — check deployment "Who has access" is set to "Anyone" and you deployed a New version.'); }
+  if (!j.ok) throw new Error(j.error || 'Sync failed');
+  return j;
+}
 
 async function pushToSheet(payload) {
   if (!isLiveSync()) return;
-  syncState = 'syncing'; renderSyncBtn();
+  syncState = 'syncing'; lastSyncErr = ''; renderSyncBtn();
   try {
-    const res = await fetch(SYNC.webAppUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token: SYNC.token, ...payload }),
-    });
-    const j = await res.json();
-    if (!j.ok) throw new Error(j.error || 'Sync failed');
+    await signedPost(payload);
     syncState = 'synced';
     STATE.changeCount = 0;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
     renderEditBar(); renderSyncBtn();
     toast('☁️ Synced to Google Sheet');
   } catch (err) {
-    syncState = 'error'; renderSyncBtn();
-    toast('⚠️ Saved locally (Sheet sync failed)');
+    syncState = 'error'; lastSyncErr = String(err.message || err); renderSyncBtn();
+    toast('⚠️ Saved locally: ' + lastSyncErr);
   }
 }
 
@@ -548,28 +564,26 @@ async function pullFromSheet() {
       <p style="font-size:13.5px">To enable <b>automatic real-time sync</b> with Google Sheets (2-minute one-time setup):</p>
       <ol style="font-size:13.5px;padding-left:20px;line-height:1.6">
         <li>Open your Google Sheet → <b>Extensions → Apps Script</b>.</li>
-        <li>Paste the code from <code>wedding/google-apps-script/Code.gs</code> and set a secret token.</li>
+        <li>Paste the code from <code>wedding/google-apps-script/Code.gs</code> and set <code>SYNC_SECRET</code>.</li>
         <li>Click <b>Deploy → New deployment → Web app</b> (Execute as: Me, Access: Anyone).</li>
-        <li>Add the Web App URL and secret token to <code>wedding/config.json</code> under <code>"sync"</code> and run <code>npm run build</code>.</li>
+        <li>Save the Web App URL and secret token in <code>wedding/.sync.json</code> and run <code>npm run build</code>.</li>
       </ol>
       <div class="m-foot"><button class="btn" id="mOk">Got it</button></div>`;
     $('#modalBg').classList.add('open');
     $('#mOk').onclick = closeModal;
     return;
   }
-  syncState = 'syncing'; renderSyncBtn();
+  syncState = 'syncing'; lastSyncErr = ''; renderSyncBtn();
   try {
-    const res = await fetch(`${SYNC.webAppUrl}?token=${encodeURIComponent(SYNC.token)}`);
-    const j = await res.json();
-    if (!j.ok) throw new Error(j.error || 'Pull failed');
+    const j = await signedPost({ action: 'pull' });
     if (j.modules) STATE.modules = { ...STATE.modules, ...j.modules };
     STATE.changeCount = 0;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
     syncDerived(); syncState = 'synced'; renderAll();
     toast('☁️ Pulled latest from Google Sheet');
-  } catch {
-    syncState = 'error'; renderSyncBtn();
-    toast('⚠️ Could not reach Google Sheet');
+  } catch (err) {
+    syncState = 'error'; lastSyncErr = String(err.message || err); renderSyncBtn();
+    toast('⚠️ Sync error: ' + lastSyncErr);
   }
 }
 

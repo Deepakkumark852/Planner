@@ -271,6 +271,26 @@ function doPost(e) {
       return jsonOut({ ok: true, tab: tabName, row: rowNum, syncedAt: new Date().toISOString() });
     }
 
+    // Delete a single guest row from Train, Bus, or Hosur tab by matching name
+    if (mod === 'guest_delete' && body.name) {
+      const tabName = body.tab || 'Train';
+      const sh = ss.getSheetByName(tabName);
+      if (!sh) return jsonOut({ ok: false, error: 'Missing tab: ' + tabName });
+      const data = sh.getDataRange().getDisplayValues();
+      const headerRowIdx = data.findIndex(r => r.some(c => /name/i.test(c)) && r.filter(Boolean).length >= 2);
+      const startIdx = headerRowIdx >= 0 ? headerRowIdx + 1 : 1;
+      const cName = headerRowIdx >= 0 ? data[headerRowIdx].findIndex(h => /name/i.test(h)) : 1;
+      const target = String(body.name || '').trim().toLowerCase();
+      for (let i = startIdx; i < data.length; i++) {
+        if (cName >= 0 && String(data[i][cName] || '').trim().toLowerCase() === target) {
+          sh.deleteRow(i + 1);
+          logAudit(ss, 'DELETE_GUEST', `${tabName}: ${body.name}`);
+          return jsonOut({ ok: true, tab: tabName, deleted: body.name, syncedAt: new Date().toISOString() });
+        }
+      }
+      return jsonOut({ ok: true, tab: tabName, note: 'Row already absent', syncedAt: new Date().toISOString() });
+    }
+
     return jsonOut({ ok: false, error: 'Unknown module: ' + mod });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });

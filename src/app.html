@@ -993,9 +993,13 @@ function openGuestModal(gid = null, defaultDir = 'onward') {
   $('#mCancel').onclick = closeModal;
   if ($('#mDel')) $('#mDel').onclick = () => {
     if (!confirm(t('confirm_del'))) return;
+    const delDir = found.tr.direction, delTab = found.tr.tab, delName = found.p.name;
     STATE.trips[found.ti].people.splice(found.pi, 1);
     if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
-    closeModal(); commitEdit(t('deleted_toast'));
+    const syncJob = delDir === 'return'
+      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
+      : { module: 'guest_delete', tab: delTab, name: delName };
+    closeModal(); commitEdit(t('deleted_toast'), syncJob);
   };
   $('#mForm').onsubmit = e => {
     e.preventDefault();

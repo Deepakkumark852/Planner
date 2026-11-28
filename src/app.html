@@ -539,7 +539,6 @@
       <section id="sec-notes"></section>
       <section id="sec-guests"></section>
       <section id="sec-checks"></section>
-      <section id="sec-other"></section>
     </main>
     <footer id="footer"></footer>
   </div>
@@ -554,7 +553,7 @@
 
 <script>
 const BASE_DATA = /*__DATA__*/null;
-const STORAGE_KEY = 'wp_crud_v1';
+const STORAGE_KEY = 'wp_crud_v2';
 
 // Crisp Lucide-style SVG Icon set (replaces raw emojis across all UI chrome)
 const svg = (d, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -648,7 +647,7 @@ const I18N = {
     col_pnr:'Train / PNR', col_hotel:'Hotel / Lodge', col_room:'Room', col_type:'Type', col_floor:'Floor / Lift', col_assigned:'Assigned To', col_stay:'Check-in / Out', col_status:'Status',
     col_meal:'Meal', col_time:'Time', col_expected:'Guests', col_panthi:'Panthi Batches', col_menu:'Menu & Notes',
     col_cat:'Category', col_item:'Item', col_qty:'Qty', col_from:'Source', col_owner:'Owner', col_task:'Task', col_due:'Due', col_prio:'Priority',
-    col_est:'Estimated', col_act:'Actual', col_paid:'Paid', col_bal:'Balance', col_by:'Paid By / Mode', col_actions:'Actions',
+    col_est:'Estimated', col_act:'Committed', col_paid:'Paid', col_bal:'Balance', col_vendor:'Vendor', col_by:'Paid By / Mode', col_actions:'Actions',
     missing:'missing', sheet_tab:'Sheet',
     copy:'Copy', copied:'Copied', share:'WhatsApp', print:'Print', call:'Call', whatsapp:'WhatsApp',
     elder_only:'Elder-friendly only', elder_badge:'Elder friendly',
@@ -681,7 +680,7 @@ const I18N = {
     g_entries:'{n} entries', g_headcount:'Filtered Headcount', g_ready:'Data Readiness', g_elders:'Elders (60+)', g_checked:'Checked In',
     g_by_mode:'Travel Mode Split', g_by_city:'Origin & Readiness', g_avg_age:'Avg age', g_age_known:'ages recorded',
     g_filter_mode:'Mode', g_filter_city:'Origin', g_filter_date:'Date', g_filter_quick:'Quick', g_group_by:'Group',
-    g_grp_none:'No Grouping', g_grp_date:'By Arrival Date', g_grp_mode:'By Travel Mode', g_grp_city:'By Origin City', g_grp_tab:'By Sheet Tab', g_grp_status:'By Readiness',
+    g_grp_none:'No Grouping', g_grp_date:'By Arrival Date', g_grp_mode:'By Travel Mode', g_grp_city:'By Origin City', g_grp_return:'By Return Plan', g_grp_status:'By Readiness',
     g_only_elders:'Elders (60+)', g_only_multi:'Multi-person (+1)', g_only_checked:'Checked in', g_reset:'Reset',
     g_col_origin:'Origin', g_col_status:'Status', g_col_roll:'Check-in', g_col_entries:'Entries', g_col_share:'Share',
     g_status_ready:'Ready', g_status_missing:'Needs info', g_selected:'{e} selected ({p} pax)', g_all_filtered:'{e} entries · {p} pax',
@@ -742,7 +741,7 @@ const I18N = {
     col_pnr:'ரயில் / PNR', col_hotel:'ஹோட்டல்', col_room:'அறை', col_type:'வகை', col_floor:'தளம்', col_assigned:'ஒதுக்கீடு', col_stay:'நாட்கள்', col_status:'நிலை',
     col_meal:'உணவு', col_time:'நேரம்', col_expected:'விருந்தினர்', col_panthi:'பந்திகள்', col_menu:'உணவுப் பட்டியல்',
     col_cat:'பிரிவு', col_item:'பொருள்', col_qty:'அளவு', col_from:'எங்கிருந்து', col_owner:'பொறுப்பாளர்', col_task:'பணி', col_due:'கடைசி தேதி', col_prio:'முன்னுரிமை',
-    col_est:'மதிப்பீடு', col_act:'உண்மை', col_paid:'செலுத்தியது', col_bal:'மீதம்', col_by:'செலுத்தியவர்', col_actions:'செயல்',
+    col_est:'மதிப்பீடு', col_act:'மொத்த திட்டம்', col_paid:'செலுத்தியது', col_bal:'மீதம்', col_vendor:'சேவையாளர்', col_by:'செலுத்தியவர்', col_actions:'செயல்',
     missing:'இல்லை', sheet_tab:'தாள்',
     copy:'நகலெடு', copied:'நகலெடுக்கப்பட்டது', share:'WhatsApp', print:'அச்சிடு', call:'அழை', whatsapp:'WhatsApp',
     elder_only:'பெரியவர்களுக்கு ஏற்றவை', elder_badge:'பெரியவர்களுக்கு ஏற்றது',
@@ -774,7 +773,7 @@ const I18N = {
     g_entries:'{n} பதிவுகள்', g_headcount:'வடிகட்டிய மொத்தம்', g_ready:'தயார் நிலை', g_elders:'பெரியவர்கள் (60+)', g_checked:'வருகை பதிவு',
     g_by_mode:'பயண முறை பகிர்வு', g_by_city:'ஊர் & தயார் நிலை', g_avg_age:'சராசரி வயது', g_age_known:'வயது பதிவு',
     g_filter_mode:'முறை', g_filter_city:'ஊர்', g_filter_date:'தேதி', g_filter_quick:'விரைவு', g_group_by:'குழு',
-    g_grp_none:'குழுவாக்கம் இல்லை', g_grp_date:'தேதி வாரியாக', g_grp_mode:'முறை வாரியாக', g_grp_city:'ஊர் வாரியாக', g_grp_tab:'தாள் வாரியாக', g_grp_status:'நிலை வாரியாக',
+    g_grp_none:'குழுவாக்கம் இல்லை', g_grp_date:'தேதி வாரியாக', g_grp_mode:'முறை வாரியாக', g_grp_city:'ஊர் வாரியாக', g_grp_return:'திரும்பும் பயணம் வாரியாக', g_grp_status:'நிலை வாரியாக',
     g_only_elders:'பெரியவர்கள் (60+)', g_only_multi:'குடும்பம் (+1)', g_only_checked:'வருகை பதிவானோர்', g_reset:'மீட்டமை',
     g_col_origin:'ஊர்', g_col_status:'நிலை', g_col_roll:'வருகை', g_col_entries:'பதிவுகள்', g_col_share:'பங்கு',
     g_status_ready:'தயார்', g_status_missing:'விவரம் தேவை', g_selected:'{e} தேர்வு ({p} நபர்)', g_all_filtered:'{e} பதிவு · {p} நபர்',
@@ -787,38 +786,155 @@ const I18N = {
   }
 };
 
-// ---------- Working State & Live Two-Way Google Sheets Sync ----------
+// ---------- Working State & Live Two-Way Google Sheets Sync (Normalized 7-Tab Schema) ----------
 const clone = x => JSON.parse(JSON.stringify(x));
-let STATE, trips, onward, ret, M, totalOnward;
+let STATE, D, trips, onward, ret, totalOnward;
 const cmpDate = (a, b) => (a || '9999') < (b || '9999') ? -1 : (a || '9999') > (b || '9999') ? 1 : 0;
 const MODE_ORDER = { train:0, flight:1, bus:2, van:3, car:4, road:5, own:6, local:7 };
 const ORGANISED_MODES = new Set(['train', 'van', 'bus', 'car', 'road', 'flight']);
 const STAY_OPTS = ['Needs Room', 'Room Assigned', 'Own Stay', 'Not Staying'];
 const PRIO_OPTS = ['VIP', 'Close Family', 'Family', 'Friend', 'General'];
 const SIDE_OPTS = ['Bride', 'Groom', 'Common'];
-const MODE_OPTS = ['train', 'van', 'bus', 'car', 'road', 'flight', 'own', 'local'];
-const stayCls = s => s === 'Needs Room' ? 'p-red' : s === 'Room Assigned' ? 'p-green' : s === 'Own Stay' ? 'p-gold' : s === 'Not Staying' ? 'p-grey' : 'p-grey';
-const heads = x => x.people.reduce((s, p) => s + Number(p.count || 1), 0);
+const MODE_OPTS = ['train', 'bus', 'van', 'road', 'car', 'flight', 'own', 'local'];
+const MODE_SHEET_VAL = { train:'Train', bus:'Bus', van:'Van', road:'Road', car:'Car', flight:'Flight', own:'Own', local:'Local' };
+const stayCls = s => s === 'Needs Room' ? 'p-red' : s === 'Room Assigned' ? 'p-green' : s === 'Own Stay' ? 'p-gold' : 'p-grey';
+const heads = x => (x.people || []).reduce((s, p) => s + Number(p.count || 1), 0);
+
+const TABLE_COLS = {
+  guests:   ['id','name','count','age','gender','phone','idType','idDetails','side','relation','priority','onwardMode','onwardDate','from','berth','onwardPnr','returnMode','returnDate','returnTo','returnPnr','stay','room','notes'],
+  rooms:    ['hotel','roomNo','roomType','floor','beds','checkIn','checkOut','elderFriendly','status','notes'],
+  events:   ['type','date','time','nameEn','nameTa','location','detail','expected','panthiCapacity','coordinator','status','notes'],
+  vendors:  ['category','name','contact','phone','quote','dueDate','status','notes'],
+  expenses: ['date','category','vendor','item','estimated','paid','paidBy','mode','notes'],
+  tasks:    ['kind','timeline','category','item','quantity','source','owner','dueDate','priority','status','notes'],
+  notes:    ['date','author','category','title','message','pinned','status'],
+};
+
+function modeKey(m) {
+  const s = String(m || '').trim().toLowerCase();
+  if (!s) return 'own';
+  if (/train/.test(s)) return 'train';
+  if (/van|tempo/.test(s)) return 'van';
+  if (/bus/.test(s)) return 'bus';
+  if (/car|cab/.test(s)) return 'car';
+  if (/flight|air/.test(s)) return 'flight';
+  if (/road/.test(s)) return 'road';
+  if (/local|madurai/.test(s)) return 'local';
+  if (/own|self/.test(s)) return 'own';
+  return 'road';
+}
+function normISO(s) {
+  const v = String(s || '').trim();
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);
+  if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
+  const dmy = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/.exec(v);
+  if (!dmy) return v;
+  let [, d, mo, y] = dmy;
+  if (y.length === 2) y = '20' + y;
+  return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
+}
+function normalizeData(raw) {
+  const r = raw || {};
+  const num = v => Number(String(v ?? '').replace(/[₹,\s]/g, '')) || 0;
+  const bool = v => typeof v === 'boolean' ? v : /^yes|true|1|y$/i.test(String(v || '').trim());
+  const str = v => v == null ? '' : String(v).trim();
+  const guests = (r.guests || []).filter(g => g && str(g.name)).map((g, idx) => ({
+    id: str(g.id) || ('G' + String(idx + 1).padStart(3, '0')),
+    name: str(g.name), count: Math.max(1, num(g.count) || 1),
+    age: str(g.age), gender: str(g.gender), phone: str(g.phone),
+    idType: str(g.idType), idDetails: str(g.idDetails),
+    side: str(g.side), relation: str(g.relation), priority: str(g.priority),
+    onwardMode: str(g.onwardMode) || 'Own', onwardDate: normISO(g.onwardDate),
+    from: str(g.from), berth: str(g.berth), onwardPnr: str(g.onwardPnr),
+    returnMode: str(g.returnMode), returnDate: normISO(g.returnDate),
+    returnTo: str(g.returnTo), returnPnr: str(g.returnPnr),
+    stay: str(g.stay), room: str(g.room), notes: str(g.notes),
+  }));
+  const rooms = (r.rooms || []).filter(x => x && str(x.hotel)).map(x => ({
+    hotel: str(x.hotel), roomNo: str(x.roomNo), roomType: str(x.roomType), floor: str(x.floor),
+    beds: num(x.beds), checkIn: normISO(x.checkIn), checkOut: normISO(x.checkOut),
+    elderFriendly: bool(x.elderFriendly), status: str(x.status) || 'To Book', notes: str(x.notes),
+  }));
+  const events = (r.events || []).filter(x => x && (str(x.nameEn) || str(x.nameTa))).map(x => ({
+    type: /meal/i.test(str(x.type)) ? 'Meal' : 'Ceremony',
+    date: normISO(x.date), time: str(x.time), nameEn: str(x.nameEn), nameTa: str(x.nameTa),
+    location: str(x.location), detail: str(x.detail), expected: num(x.expected),
+    panthiCapacity: num(x.panthiCapacity), coordinator: str(x.coordinator),
+    status: str(x.status) || 'Planned', notes: str(x.notes),
+  }));
+  const vendors = (r.vendors || []).filter(x => x && str(x.name)).map(x => ({
+    category: str(x.category) || 'Other', name: str(x.name), contact: str(x.contact),
+    phone: str(x.phone), quote: num(x.quote), dueDate: normISO(x.dueDate),
+    status: str(x.status) || 'Shortlisted', notes: str(x.notes),
+  }));
+  const expenses = (r.expenses || []).filter(x => x && (str(x.item) || num(x.paid) || num(x.estimated))).map(x => ({
+    date: normISO(x.date), category: str(x.category) || 'Misc', vendor: str(x.vendor),
+    item: str(x.item), estimated: num(x.estimated), paid: num(x.paid),
+    paidBy: str(x.paidBy), mode: str(x.mode), notes: str(x.notes),
+  }));
+  const tasks = (r.tasks || []).filter(x => x && str(x.item)).map(x => {
+    const isSup = /purchase|supply/i.test(str(x.kind));
+    return {
+      kind: isSup ? 'Purchase' : 'Task', timeline: str(x.timeline),
+      category: str(x.category) || 'General', item: str(x.item),
+      quantity: str(x.quantity), source: str(x.source), owner: str(x.owner),
+      dueDate: normISO(x.dueDate), priority: str(x.priority) || 'Medium',
+      status: str(x.status) || (isSup ? 'To Buy' : 'Pending'), notes: str(x.notes),
+    };
+  });
+  const notes = (r.notes || []).filter(x => x && (str(x.title) || str(x.message))).map(x => ({
+    date: str(x.date), author: str(x.author), category: str(x.category) || 'General',
+    title: str(x.title), message: str(x.message), pinned: bool(x.pinned),
+    status: str(x.status) || 'Open',
+  }));
+  return { guests, rooms, events, vendors, expenses, tasks, notes };
+}
+
+function deriveTrips(guests) {
+  const groups = new Map();
+  const add = (dir, modeRaw, date, from, to, g) => {
+    const mode = modeKey(modeRaw);
+    const d = date || '';
+    const f = from || (dir === 'return' ? 'Madurai' : (mode === 'local' ? 'Madurai' : 'Chennai'));
+    const dest = to || (dir === 'return' ? (g.from || 'Chennai') : 'Madurai');
+    const id = `${dir}|${mode}|${d || 'undated'}|${f}|${dest}`;
+    if (!groups.has(id)) groups.set(id, { id, direction: dir, mode, date: d || null, from: f, to: dest, people: [] });
+    groups.get(id).people.push(g);
+  };
+  for (const g of guests || []) {
+    add('onward', g.onwardMode || 'Own', g.onwardDate, g.from, 'Madurai', g);
+    if (g.returnMode && String(g.returnMode).trim()) {
+      add('return', g.returnMode, g.returnDate, 'Madurai', g.returnTo || g.from || 'Chennai', g);
+    }
+  }
+  return [...groups.values()].sort((a, b) =>
+    (a.direction === b.direction ? 0 : a.direction === 'return' ? 1 : -1) ||
+    cmpDate(a.date, b.date) ||
+    (MODE_ORDER[a.mode] ?? 9) - (MODE_ORDER[b.mode] ?? 9) ||
+    (a.from || '').localeCompare(b.from || '')
+  );
+}
 
 function initState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     const hasUnsynced = saved && Number(saved.changeCount || 0) > 0;
     const sameBuild = saved && saved.baseFetchedAt === BASE_DATA.fetchedAt;
-    if (saved && saved.trips && saved.modules && (hasUnsynced || sameBuild)) { STATE = saved; syncDerived(); return; }
+    if (saved && saved.data && Array.isArray(saved.data.guests) && (hasUnsynced || sameBuild)) {
+      saved.data = normalizeData(saved.data);
+      STATE = saved; syncDerived(); return;
+    }
   } catch {}
   localStorage.removeItem(STORAGE_KEY);
-  STATE = { baseFetchedAt: BASE_DATA.fetchedAt, changeCount: 0, trips: clone(BASE_DATA.trips || []), modules: clone(BASE_DATA.modules || { events:[], rooms:[], vendors:[], budget:[], checklist:[], catering:[], supplies:[], notes:[] }) };
+  STATE = { baseFetchedAt: BASE_DATA.fetchedAt, changeCount: 0, data: normalizeData(clone(BASE_DATA.data || {})) };
   syncDerived();
 }
 function syncDerived() {
-  M = STATE.modules;
-  if (!Array.isArray(M.notes)) M.notes = [];
-  trips = (STATE.trips || []).slice().sort((a, b) =>
-    (a.direction === b.direction ? 0 : a.direction === 'return' ? 1 : -1) || cmpDate(a.date, b.date) || (MODE_ORDER[a.mode] ?? 9) - (MODE_ORDER[b.mode] ?? 9));
+  D = STATE.data;
+  trips = deriveTrips(D.guests);
   onward = trips.filter(x => x.direction !== 'return');
   ret = trips.filter(x => x.direction === 'return');
-  totalOnward = onward.reduce((s, x) => s + heads(x), 0);
+  totalOnward = (D.guests || []).reduce((s, g) => s + Number(g.count || 1), 0);
 }
 
 const SYNC = BASE_DATA.config?.sync || {};
@@ -870,8 +986,10 @@ async function pullFromSheet() {
   syncState = 'syncing'; lastSyncErr = ''; renderSyncBtn();
   try {
     const j = await signedPost({ action: 'pull' });
-    if (j.modules) STATE.modules = { ...STATE.modules, ...j.modules };
-    if (Array.isArray(j.trips) && j.trips.length) STATE.trips = j.trips;
+    if (!j.data || !Array.isArray(j.data.guests)) {
+      throw new Error('Apps Script needs update — paste the new Code.gs and deploy as New version.');
+    }
+    STATE.data = normalizeData(j.data);
     STATE.changeCount = 0;
     STATE.lastSyncedAt = j.syncedAt || new Date().toISOString();
     STATE.baseFetchedAt = BASE_DATA.fetchedAt;
@@ -937,7 +1055,7 @@ const peopleLabel = n => n === 1 ? t('people_1') : t('people', { n });
 const pnrLabel = n => n === 1 ? t('pnr_needed_1') : t('pnr_needed', { n });
 const CITY_TA = { chennai:'சென்னை', madurai:'மதுரை', hosur:'ஓசூர்', coimbatore:'கோயம்புத்தூர்', trichy:'திருச்சி', bangalore:'பெங்களூரு', salem:'சேலம்' };
 const city = c => lang === 'ta' ? (CITY_TA[String(c || '').toLowerCase()] || c) : c;
-const modeName = m => t('mode_' + m);
+const modeName = m => t('mode_' + modeKey(m));
 const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
 const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 const digits = p => String(p || '').replace(/[^\d+]/g, '');
@@ -966,13 +1084,13 @@ const statusCls = s => {
   return 'p-grey';
 };
 const STATUS_CYCLE = {
-  events: ['Planned', 'Confirmed', 'Done'],
-  rooms: ['To Book', 'Booked', 'Checked In'],
-  catering: ['Planned', 'Confirmed', 'Done'],
+  events:   ['Planned', 'Confirmed', 'Done'],
+  meals:    ['Planned', 'Confirmed', 'Done'],
+  rooms:    ['To Book', 'Booked', 'Checked In'],
+  vendors:  ['Shortlisted', 'Booked', 'Advance Paid', 'Fully Paid'],
+  tasks:    ['Pending', 'In Progress', 'Done'],
   supplies: ['To Buy', 'Ordered', 'Bought', 'Packed'],
-  vendors: ['Shortlisted', 'Booked', 'Advance Paid', 'Fully Paid'],
-  checklist: ['Pending', 'In Progress', 'Done'],
-  notes: ['Open', 'Resolved'],
+  notes:    ['Open', 'Resolved'],
 };
 
 function irctc(x) {
@@ -990,66 +1108,74 @@ function irctc(x) {
     status = n === 0 ? t('st_today') : n === 1 ? t('st_tomorrow') : t('st_in', { n });
     cls = n <= 3 ? 'p-red' : n <= 10 ? 'p-amber' : 'p-green';
   }
-  return { openDate, status, cls, pnrs: Math.ceil(x.people.length / 6) };
+  return { openDate, status, cls, pnrs: Math.ceil(heads(x) / 6) };
 }
 
 const vehicle = n => n <= 7 ? t('vh_car') : n <= 12 ? t('vh_tt12') : n <= 17 ? t('vh_tt17') : n <= 26 ? t('vh_mini') : n <= 50 ? t('vh_bus') : t('vh_multi');
 const vehicleCap = n => n <= 7 ? 7 : n <= 12 ? 12 : n <= 17 ? 17 : n <= 26 ? 26 : 40;
-const where = x => `${x.tab}${x.date ? ' · ' + fmtDate(x.date, true) : ''}`;
+const where = x => `${x.direction === 'return' ? 'Return · ' : ''}${modeName(x.mode)}${x.date ? ' · ' + fmtDate(x.date, true) : ''}`;
 
-// ---------- Relational Engine (Guests <-> Rooms <-> Travel <-> Vendors <-> Budget <-> Catering) ----------
+// ---------- Relational Helpers (Single Source of Truth across all 7 normalized tabs) ----------
+const ceremoniesList = () => (D.events || []).map((ev, idx) => ({ ev, idx })).filter(o => !/meal/i.test(o.ev.type));
+const mealsList = () => (D.events || []).map((ev, idx) => ({ ev, idx })).filter(o => /meal/i.test(o.ev.type));
+const tasksList = () => (D.tasks || []).map((tk, idx) => ({ tk, idx })).filter(o => !/purchase|supply/i.test(o.tk.kind));
+const suppliesList = () => (D.tasks || []).map((tk, idx) => ({ tk, idx })).filter(o => /purchase|supply/i.test(o.tk.kind));
+
 const roomKey = r => [r.hotel, r.roomNo && '#' + r.roomNo].filter(Boolean).join(' ').trim();
 
 function roomOccupants(r) {
   const rk = roomKey(r).toLowerCase();
-  const list = rk ? guestRows().filter(g => (g.p.room || '').trim().toLowerCase() === rk) : [];
-  const pax = list.reduce((s, g) => s + Number(g.p.count || 1), 0);
+  const list = rk ? guestRows().filter(gr => (gr.g.room || '').trim().toLowerCase() === rk) : [];
+  const pax = list.reduce((s, gr) => s + Number(gr.g.count || 1), 0);
   const beds = Number(r.beds || 0);
-  return { list, pax, overCap: beds > 0 && pax > beds, elderWarn: !r.elderFriendly && list.some(g => g.elder) };
+  return { list, pax, overCap: beds > 0 && pax > beds, elderWarn: !r.elderFriendly && list.some(gr => gr.elder) };
 }
 
-function recalcRoomsFromGuests() {
-  syncDerived();
-  for (const r of M.rooms || []) {
-    const occ = roomOccupants(r);
-    if (occ.list.length) {
-      r.assignedTo = occ.list.map(g => g.p.name).join(', ');
-      r.guestsCount = occ.pax;
-      if (/to book/i.test(r.status)) r.status = 'Booked';
-    } else if (r._autoCleared) {
-      r.assignedTo = ''; r.guestsCount = 0; delete r._autoCleared;
-    }
-  }
+function vendorPaid(v) {
+  const vn = String(v?.name || '').trim().toLowerCase();
+  if (!vn) return 0;
+  return (D.expenses || [])
+    .filter(e => String(e.vendor || '').trim().toLowerCase() === vn)
+    .reduce((s, e) => s + Number(e.paid || 0), 0);
 }
+function vendorBalance(v) {
+  return Math.max(0, Number(v?.quote || 0) - vendorPaid(v));
+}
+
+function nextGuestId() {
+  let max = 0;
+  for (const g of D.guests || []) {
+    const m = /^G(\d+)$/i.exec(String(g.id || '').trim());
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return 'G' + String(max + 1).padStart(3, '0');
+}
+const findGuest = id => (D.guests || []).find(g => g.id === id) || null;
 
 function assignGuestRoomOrStay(gid, rawVal) {
-  const found = findGuestByGid(gid);
-  if (!found) return;
-  const prevRoom = (found.p.room || '').trim();
-  const prevName = found.p.name, prevTab = found.tr.tab, dir = found.tr.direction;
+  const g = findGuest(gid);
+  if (!g) return;
+  let roomsChanged = false;
   if (rawVal && rawVal.startsWith('room:')) {
     const rk = rawVal.slice(5);
-    found.p.stay = 'Room Assigned';
-    found.p.room = rk;
+    g.stay = 'Room Assigned';
+    g.room = rk;
+    const rm = (D.rooms || []).find(r => roomKey(r).toLowerCase() === rk.toLowerCase());
+    if (rm && /to book/i.test(rm.status)) { rm.status = 'Booked'; roomsChanged = true; }
   } else {
-    found.p.stay = rawVal || '';
-    found.p.room = '';
+    g.stay = rawVal || '';
+    g.room = '';
   }
-  if (prevRoom && prevRoom !== found.p.room) {
-    const oldR = (M.rooms || []).find(r => roomKey(r).toLowerCase() === prevRoom.toLowerCase());
-    if (oldR) oldR._autoCleared = true;
-  }
-  recalcRoomsFromGuests();
-  const syncJob = dir === 'return'
-    ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-    : { module: 'guest_upsert', prevName, guest: { ...found.p, tab: prevTab, modeLabel: modeName(found.tr.mode), date: found.tr.date || '', from: found.tr.from || '' }, rooms: M.rooms };
-  commitEdit(found.p.room ? `Assigned to ${found.p.room}` : (found.p.stay || t('saved_toast')), syncJob);
+  commitEdit(
+    g.room ? `Assigned to ${g.room}` : (g.stay || t('saved_toast')),
+    { module: 'guest_upsert', guest: g, ...(roomsChanged ? { rooms: D.rooms } : {}) }
+  );
 }
 
 function stayRoomSelectHTML(r, extraAttrs = '') {
-  const curVal = r.p.room ? 'room:' + r.p.room : (r.p.stay || '');
-  const cls = r.p.room ? 'p-green' : stayCls(r.p.stay);
-  const roomOpts = (M.rooms || []).map(rm => {
+  const curVal = r.g.room ? 'room:' + r.g.room : (r.g.stay || '');
+  const cls = r.g.room ? 'p-green' : stayCls(r.g.stay);
+  const roomOpts = (D.rooms || []).map(rm => {
     const rk = roomKey(rm), occ = roomOccupants(rm), beds = Number(rm.beds || 0);
     const full = beds > 0 && occ.pax >= beds ? ' · FULL' : '';
     const eld = rm.elderFriendly ? ' · Elder OK' : '';
@@ -1062,20 +1188,21 @@ function stayRoomSelectHTML(r, extraAttrs = '') {
     <option value="Own Stay" ${curVal === 'Own Stay' ? 'selected' : ''}>Own Stay</option>
     <option value="Not Staying" ${curVal === 'Not Staying' ? 'selected' : ''}>Not Staying</option>
     ${roomOpts ? `<optgroup label="Assign Existing Room">${roomOpts}</optgroup>` : ''}
-    ${r.p.room && !(M.rooms || []).some(rm => roomKey(rm) === r.p.room) ? `<option value="room:${esc(r.p.room)}" selected>${esc(r.p.room)}</option>` : ''}
+    ${r.g.room && !(D.rooms || []).some(rm => roomKey(rm) === r.g.room) ? `<option value="room:${esc(r.g.room)}" selected>${esc(r.g.room)}</option>` : ''}
   </select>`;
 }
 
 function arrivedByDate(iso) {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return totalOnward;
-  return onward.filter(x => x.mode !== 'local' && (!x.date || x.date <= iso)).reduce((s, x) => s + heads(x), 0);
+  return (D.guests || []).filter(g => modeKey(g.onwardMode) !== 'local' && (!g.onwardDate || g.onwardDate <= iso))
+    .reduce((s, g) => s + Number(g.count || 1), 0);
 }
 
 function pickupBreakdown(trip) {
   const map = new Map();
-  for (const p of trip.people) {
-    const text = `${p.name} ${p.notes || ''} ${p.pickup || ''}`;
-    let stop = 'Chennai / Main';
+  for (const g of trip.people) {
+    const text = `${g.name} ${g.notes || ''}`;
+    let stop = `${trip.from || 'Chennai'} / Main`;
     const pm = /pickup:\s*([^,;|]+)/i.exec(text);
     if (pm) stop = pm[1].trim();
     else if (/minnal/i.test(text)) stop = 'Minnal';
@@ -1083,92 +1210,100 @@ function pickupBreakdown(trip) {
     else if (/pathiram/i.test(text)) stop = 'Pathiram';
     else if (/villupuram/i.test(text)) stop = 'Villupuram';
     else if (/hosur/i.test(text)) stop = 'Hosur';
-    map.set(stop, (map.get(stop) || 0) + Number(p.count || 1));
+    map.set(stop, (map.get(stop) || 0) + Number(g.count || 1));
   }
   return [...map.entries()].sort((a, b) => b[1] - a[1]);
 }
 
 function organiserNames() {
   const s = new Set(['Deepak', 'Murugavel', 'SaiKumar', 'Sivagami', 'Kumar']);
-  (M.events || []).forEach(e => e.coordinator && s.add(e.coordinator));
-  (M.checklist || []).forEach(c => c.owner && s.add(c.owner));
-  (M.supplies || []).forEach(x => x.assignedTo && s.add(x.assignedTo));
-  (M.budget || []).forEach(b => b.paidBy && s.add(b.paidBy));
-  (M.notes || []).forEach(n => n.author && s.add(n.author));
+  (D.events || []).forEach(e => e.coordinator && s.add(e.coordinator));
+  (D.tasks || []).forEach(c => c.owner && s.add(c.owner));
+  (D.expenses || []).forEach(b => b.paidBy && s.add(b.paidBy));
+  (D.notes || []).forEach(n => n.author && s.add(n.author));
   return [...s].filter(Boolean).sort();
 }
 
 const STARTERS = {
-  catering: [
-    { date:'2027-01-31', meal:'Welcome Filter Coffee & Tiffin', time:'8:00 AM', expected:120, panthiCapacity:80, menu:'Idli, Pongal, Vada, Filter Coffee', dietary:'Low-sugar coffee option', coordinator:'', status:'Planned' },
-    { date:'2027-01-31', meal:'Nichayathartham Lunch', time:'12:30 PM', expected:160, panthiCapacity:80, menu:'Traditional Banana Leaf Lunch, Payasam', dietary:'Soft food for elders', coordinator:'', status:'Planned' },
-    { date:'2027-01-31', meal:'Reception Dinner', time:'7:00 PM – 10:00 PM', expected:350, panthiCapacity:100, menu:'Buffet / Panthi Dinner, Sweets, Ice Cream', dietary:'Diabetic dessert option', coordinator:'', status:'Planned' },
-    { date:'2027-02-01', meal:'Muhurtham Breakfast', time:'7:30 AM – 9:15 AM', expected:250, panthiCapacity:90, menu:'Idli, Pongal, Poori, Kesari, Coffee', dietary:'Elders early seating', coordinator:'', status:'Planned' },
-    { date:'2027-02-01', meal:'Kalyana Virundhu (Lunch)', time:'11:00 AM – 2:30 PM', expected:450, panthiCapacity:100, menu:'Full Tamil Kalyana Sappadu (Sweet, Sambar, Rasam, Kootu, Avial, Payasam)', dietary:'No-onion/garlic counter if needed', coordinator:'', status:'Planned' },
-    { date:'2027-02-01', meal:'Return Journey Food Packets', time:'6:00 PM', expected:85, panthiCapacity:85, menu:'Tamarind Rice, Curd Rice, Water Bottles', dietary:'Packed per train/bus group', coordinator:'', status:'Planned' },
-  ],
-  supplies: [
-    { category:'Pooja / Vadhyar', item:'Vadhyar Pooja Samagri Kit (Manjal, Kumkum, Betel, Coconuts)', quantity:'1 full kit', bringFrom:'Buy in Madurai', assignedTo:'', status:'To Buy', notes:'Confirm final checklist with Vadhyar' },
-    { category:'Pooja / Vadhyar', item:'Kashi Yatra Kit (Umbrella, Hand Fan, Slippers, Walking Stick)', quantity:'1 set', bringFrom:'Chennai', assignedTo:'', status:'To Buy', notes:'' },
-    { category:'Garlands & Flowers', item:'Muhurtham & Exchange Maalai (Garlands) + Oonjal Flowers', quantity:'4 pairs', bringFrom:'Buy in Madurai', assignedTo:'', status:'To Buy', notes:'Order fresh morning delivery to Kalyaani Mahal' },
-    { category:'Seer Varisai', item:'Seer Plates, Fruits, Sweets & Savouries', quantity:'11 / 21 plates', bringFrom:'Buy in Madurai', assignedTo:'', status:'To Buy', notes:'' },
-    { category:'Thamboolam / Gifts', item:'Thamboolam Bags (Coconut, Manjal, Kumkum, Sweet Box, Return Gift)', quantity:'300 bags', bringFrom:'Chennai', assignedTo:'', status:'To Buy', notes:'' },
-    { category:'Apparel', item:'Muhurtham Pattu Saree, Koorai Saree & Silk Veshti Set', quantity:'1 set', bringFrom:'Chennai', assignedTo:'', status:'Bought', notes:'' },
-    { category:'General', item:'Wedding-Day Dakshina & Tips Cash Envelopes (Vadhyar, Nadaswaram, Drivers, Staff)', quantity:'15 envelopes', bringFrom:'Chennai', assignedTo:'', status:'To Buy', notes:'Pre-count ₹500 & ₹100 notes' },
-  ],
-  checklist: [
-    { timeline:'60 Days Before', area:'Transport', task:'Book 28 Jan Train tickets (21 pax · 4 PNRs) at 8:00 AM IST', owner:'', dueDate:'2026-11-29', priority:'High', status:'Pending', notes:'Save passengers in IRCTC Master List beforehand' },
-    { timeline:'60 Days Before', area:'Transport', task:'Book 30 Jan Train tickets (30 pax · 5 PNRs) at 8:00 AM IST', owner:'', dueDate:'2026-12-01', priority:'High', status:'Pending', notes:'' },
-    { timeline:'60 Days Before', area:'Transport', task:'Book Return Train tickets (Madurai → Chennai, 1–2 Feb)', owner:'', dueDate:'2026-12-03', priority:'High', status:'Pending', notes:'' },
-    { timeline:'30 Days Before', area:'Rooms', task:'Book Madurai Hotel / Mandapam rooms near Kalyaani Mahal (ground floor for elders)', owner:'', dueDate:'2026-12-20', priority:'High', status:'Pending', notes:'' },
-    { timeline:'30 Days Before', area:'Transport', task:'Confirm 35–40 seater Bus (Chennai → Minnal → G.R.Pet → Madurai)', owner:'', dueDate:'2026-12-25', priority:'High', status:'Pending', notes:'' },
-    { timeline:'14 Days Before', area:'Rituals & Seer', task:'Confirm Vadhyar timing & final Pooja samagri list', owner:'', dueDate:'2027-01-15', priority:'Medium', status:'Pending', notes:'' },
-    { timeline:'7 Days Before', area:'Catering', task:'Lock final meal headcounts & Panthi schedule with Caterer', owner:'', dueDate:'2027-01-24', priority:'High', status:'Pending', notes:'' },
-    { timeline:'1 Day Before', area:'Hall & Stage', task:'Kalyaani Mahal walkthrough (AC, power backup, stage decor, room keys)', owner:'', dueDate:'2027-01-30', priority:'High', status:'Pending', notes:'' },
-  ],
+  meals: {
+    table: 'events',
+    items: [
+      { type:'Meal', date:'2027-01-31', time:'8:00 AM', nameEn:'Welcome Filter Coffee & Tiffin', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Idli, Pongal, Vada, Filter Coffee', expected:120, panthiCapacity:80, coordinator:'', status:'Planned', notes:'Low-sugar coffee option' },
+      { type:'Meal', date:'2027-01-31', time:'12:30 PM', nameEn:'Nichayathartham Lunch', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Traditional Banana Leaf Lunch, Payasam', expected:160, panthiCapacity:80, coordinator:'', status:'Planned', notes:'Soft food for elders' },
+      { type:'Meal', date:'2027-01-31', time:'7:00 PM – 10:00 PM', nameEn:'Reception Dinner', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Buffet / Panthi Dinner, Sweets, Ice Cream', expected:350, panthiCapacity:100, coordinator:'', status:'Planned', notes:'Diabetic dessert option' },
+      { type:'Meal', date:'2027-02-01', time:'7:30 AM – 9:15 AM', nameEn:'Muhurtham Breakfast', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Idli, Pongal, Poori, Kesari, Coffee', expected:250, panthiCapacity:90, coordinator:'', status:'Planned', notes:'Elders early seating' },
+      { type:'Meal', date:'2027-02-01', time:'11:00 AM – 2:30 PM', nameEn:'Kalyana Virundhu (Lunch)', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Full Tamil Kalyana Sappadu (Sweet, Sambar, Rasam, Kootu, Avial, Payasam)', expected:450, panthiCapacity:100, coordinator:'', status:'Planned', notes:'No-onion/garlic counter if needed' },
+      { type:'Meal', date:'2027-02-01', time:'6:00 PM', nameEn:'Return Journey Food Packets', nameTa:'', location:'Kalyaani Mahal, Paravai', detail:'Tamarind Rice, Curd Rice, Water Bottles', expected:90, panthiCapacity:90, coordinator:'', status:'Planned', notes:'Packed per train/bus group' },
+    ],
+  },
+  supplies: {
+    table: 'tasks',
+    items: [
+      { kind:'Purchase', timeline:'14 Days Before', category:'Pooja / Vadhyar', item:'Vadhyar Pooja Samagri Kit (Manjal, Kumkum, Betel, Coconuts)', quantity:'1 full kit', source:'Buy in Madurai', owner:'', dueDate:'', priority:'High', status:'To Buy', notes:'Confirm final checklist with Vadhyar' },
+      { kind:'Purchase', timeline:'14 Days Before', category:'Pooja / Vadhyar', item:'Kashi Yatra Kit (Umbrella, Hand Fan, Slippers, Walking Stick)', quantity:'1 set', source:'Chennai', owner:'', dueDate:'', priority:'Medium', status:'To Buy', notes:'' },
+      { kind:'Purchase', timeline:'7 Days Before', category:'Garlands & Flowers', item:'Muhurtham & Exchange Maalai (Garlands) + Oonjal Flowers', quantity:'4 pairs', source:'Buy in Madurai', owner:'', dueDate:'', priority:'High', status:'To Buy', notes:'Order fresh morning delivery to Kalyaani Mahal' },
+      { kind:'Purchase', timeline:'7 Days Before', category:'Seer Varisai', item:'Seer Plates, Fruits, Sweets & Savouries', quantity:'11 / 21 plates', source:'Buy in Madurai', owner:'', dueDate:'', priority:'Medium', status:'To Buy', notes:'' },
+      { kind:'Purchase', timeline:'14 Days Before', category:'Thamboolam / Gifts', item:'Thamboolam Bags (Coconut, Manjal, Kumkum, Sweet Box, Return Gift)', quantity:'300 bags', source:'Chennai', owner:'', dueDate:'', priority:'High', status:'To Buy', notes:'' },
+      { kind:'Purchase', timeline:'30 Days Before', category:'Apparel', item:'Muhurtham Pattu Saree, Koorai Saree & Silk Veshti Set', quantity:'1 set', source:'Chennai', owner:'', dueDate:'', priority:'High', status:'Bought', notes:'' },
+      { kind:'Purchase', timeline:'7 Days Before', category:'General', item:'Wedding-Day Dakshina & Tips Cash Envelopes (Vadhyar, Nadaswaram, Drivers, Staff)', quantity:'15 envelopes', source:'Chennai', owner:'', dueDate:'', priority:'Medium', status:'To Buy', notes:'Pre-count ₹500 & ₹100 notes' },
+    ],
+  },
+  tasks: {
+    table: 'tasks',
+    items: [
+      { kind:'Task', timeline:'60 Days Before', category:'Transport', item:'Book 28 Jan Train tickets (21 pax · 4 PNRs) at 8:00 AM IST', quantity:'', source:'', owner:'', dueDate:'2026-11-29', priority:'High', status:'Pending', notes:'Save passengers in IRCTC Master List beforehand' },
+      { kind:'Task', timeline:'60 Days Before', category:'Transport', item:'Book 30 Jan Train tickets (38 pax · 7 PNRs) at 8:00 AM IST', quantity:'', source:'', owner:'', dueDate:'2026-12-01', priority:'High', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'60 Days Before', category:'Transport', item:'Book Return Train tickets (Madurai → Chennai, 1–2 Feb)', quantity:'', source:'', owner:'', dueDate:'2026-12-03', priority:'High', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'30 Days Before', category:'Rooms', item:'Book Madurai Hotel / Mandapam rooms near Kalyaani Mahal (ground floor for elders)', quantity:'', source:'', owner:'', dueDate:'2026-12-20', priority:'High', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'30 Days Before', category:'Transport', item:'Confirm 35–40 seater Bus (Chennai → Minnal → G.R.Pet → Madurai)', quantity:'', source:'', owner:'', dueDate:'2026-12-25', priority:'High', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'14 Days Before', category:'Rituals & Seer', item:'Confirm Vadhyar timing & final Pooja samagri list', quantity:'', source:'', owner:'', dueDate:'2027-01-15', priority:'Medium', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'7 Days Before', category:'Catering', item:'Lock final meal headcounts & Panthi schedule with Caterer', quantity:'', source:'', owner:'', dueDate:'2027-01-24', priority:'High', status:'Pending', notes:'' },
+      { kind:'Task', timeline:'1 Day Before', category:'Hall & Stage', item:'Kalyaani Mahal walkthrough (AC, power backup, stage decor, room keys)', quantity:'', source:'', owner:'', dueDate:'2027-01-30', priority:'High', status:'Pending', notes:'' },
+    ],
+  },
 };
 
 function computeIssues() {
   const out = [];
-  const train = trips.filter(x => x.mode === 'train').flatMap(x => x.people.map(p => ({ p, x })));
-  const noAge = train.filter(o => !o.p.age);
-  if (noAge.length) out.push({ sev:'high', text:t('chk_age'), items:noAge.map(o => `${o.p.name} — ${where(o.x)}`), fix:'fix_train_missing', fixLbl:'Fill Train Details →' });
-  const noGender = train.filter(o => !o.p.gender);
-  if (noGender.length) out.push({ sev:'high', text:t('chk_gender'), items:noGender.map(o => `${o.p.name} — ${where(o.x)}`), fix:'fix_train_missing', fixLbl:'Fill Gender →' });
-  const undated = trips.filter(x => !x.date && x.mode !== 'local');
-  if (undated.length) out.push({ sev:'high', text:t('chk_undated'), items:undated.map(x => `${x.tab}: ${city(x.from)} → ${city(x.to)} (${peopleLabel(heads(x))})`), fix:'go_travel', fixLbl:'Open Travel →' });
+  const allG = guestRows();
+  const trainG = allG.filter(r => r.mode === 'train' || r.retMode === 'train');
+  const noAge = trainG.filter(r => !r.g.age);
+  if (noAge.length) out.push({ sev:'high', text:t('chk_age'), items:noAge.map(r => `${r.g.name} (${r.mode === 'train' ? fmtDate(r.g.onwardDate, true) : 'Return Train'})`), fix:'fix_train_missing', fixLbl:'Fill Train Details →' });
+  const noGender = trainG.filter(r => !r.g.gender);
+  if (noGender.length) out.push({ sev:'high', text:t('chk_gender'), items:noGender.map(r => `${r.g.name} (${r.mode === 'train' ? fmtDate(r.g.onwardDate, true) : 'Return Train'})`), fix:'fix_train_missing', fixLbl:'Fill Gender →' });
+  const undated = trips.filter(x => !x.date && x.mode !== 'local' && x.mode !== 'own');
+  if (undated.length) out.push({ sev:'high', text:t('chk_undated'), items:undated.map(x => `${where(x)}: ${city(x.from)} → ${city(x.to)} (${peopleLabel(heads(x))})`), fix:'go_travel', fixLbl:'Open Travel →' });
 
-  // Smart cross-tab Return gap check
-  const retPax = ret.reduce((s, x) => s + heads(x), 0);
-  const outstationPax = onward.filter(x => x.mode !== 'local').reduce((s, x) => s + heads(x), 0);
-  if (retPax < outstationPax) out.push({ sev:'high', text:`Return travel planned for ${retPax} of ${outstationPax} outstation guests`, items:[], fix:'fix_copy_return', fixLbl:'Copy Onward → Return' });
+  // Return coverage gap check
+  const retPax = (D.guests || []).filter(g => g.returnMode && String(g.returnMode).trim()).reduce((s, g) => s + Number(g.count || 1), 0);
+  const outstationPax = (D.guests || []).filter(g => modeKey(g.onwardMode) !== 'local').reduce((s, g) => s + Number(g.count || 1), 0);
+  if (retPax < outstationPax) out.push({ sev:'high', text:`Return travel planned for ${retPax} of ${outstationPax} outstation guests`, items:[], fix:'fix_copy_return', fixLbl:'Plan Return Travel' });
 
-  // Smart cross-tab Room safety & allocation checks
-  const needRoom = guestRows().filter(g => g.p.stay === 'Needs Room');
-  if (needRoom.length) out.push({ sev:'high', text:`${needRoom.reduce((s, g) => s + Number(g.p.count || 1), 0)} guest(s) need a room assigned in Madurai`, items:needRoom.map(g => `${g.p.name} (×${g.p.count})`), fix:'go_rooms', fixLbl:'Assign Rooms →' });
-  const overRooms = (M.rooms || []).filter(r => roomOccupants(r).overCap);
+  // Room safety & allocation checks
+  const needRoom = allG.filter(r => r.g.stay === 'Needs Room');
+  if (needRoom.length) out.push({ sev:'high', text:`${needRoom.reduce((s, r) => s + Number(r.g.count || 1), 0)} guest(s) need a room assigned in Madurai`, items:needRoom.map(r => `${r.g.name} (×${r.g.count})`), fix:'go_rooms', fixLbl:'Assign Rooms →' });
+  const overRooms = (D.rooms || []).filter(r => roomOccupants(r).overCap);
   if (overRooms.length) out.push({ sev:'high', text:'Room over bed capacity', items:overRooms.map(r => `${roomKey(r)}: ${roomOccupants(r).pax}/${r.beds} beds`), fix:'go_rooms', fixLbl:'Fix Rooms →' });
-  const elderRooms = (M.rooms || []).filter(r => roomOccupants(r).elderWarn);
+  const elderRooms = (D.rooms || []).filter(r => roomOccupants(r).elderWarn);
   if (elderRooms.length) out.push({ sev:'high', text:'Elder (60+) assigned to non-elder-friendly upper-floor room', items:elderRooms.map(r => `${roomKey(r)} (${r.floor || 'Upper'})`), fix:'go_rooms', fixLbl:'Reassign Room →' });
-  const unbookedRooms = M.rooms.filter(r => /to book/i.test(r.status));
-  if (unbookedRooms.length) out.push({ sev:'high', text:t('chk_rooms_unbooked'), items:unbookedRooms.map(r => `${roomKey(r)} (${r.assignedTo || '-'})`), fix:'go_rooms', fixLbl:'Review Rooms →' });
+  const unbookedRooms = (D.rooms || []).filter(r => /to book/i.test(r.status));
+  if (unbookedRooms.length) out.push({ sev:'high', text:t('chk_rooms_unbooked'), items:unbookedRooms.map(r => `${roomKey(r)} (${roomOccupants(r).pax} pax)`), fix:'go_rooms', fixLbl:'Review Rooms →' });
 
-  const comp = trips.flatMap(x => x.people.filter(p => p.companions).map(p => ({ p, x })));
-  if (comp.length) out.push({ sev:'med', text:t('chk_companions'), items:comp.map(o => `${o.p.name} — ${where(o.x)}`), fix:'fix_multi', fixLbl:'View +1 Guests →' });
+  const comp = allG.filter(r => r.companions);
+  if (comp.length) out.push({ sev:'med', text:t('chk_companions'), items:comp.map(r => `${r.g.name} (${modeName(r.mode)} · ${city(r.g.from)})`), fix:'fix_multi', fixLbl:'View +1 Guests →' });
   const norm = s => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/\+\s*\d+/g, '').replace(/[^a-z\u0B80-\u0BFF]/g, '');
   const seen = new Map();
-  for (const x of onward) for (const p of x.people) {
-    const k = norm(p.name); if (!k) continue;
+  for (const r of allG) {
+    const k = norm(r.g.name); if (!k) continue;
     if (!seen.has(k)) seen.set(k, []);
-    seen.get(k).push(`${p.name} (${where(x)})`);
+    seen.get(k).push(`${r.g.name} (${r.g.id} · ${modeName(r.mode)}${r.g.from ? ' · ' + city(r.g.from) : ''}${r.g.relation ? ' · ' + r.g.relation : ''})`);
   }
   const dupes = [...seen.values()].filter(v => v.length > 1);
   if (dupes.length) out.push({ sev:'med', text:t('chk_dupes'), items:dupes.map(v => v.join('  ↔  ')), fix:'go_guests', fixLbl:'Inspect Guests →' });
-  const unpaidVendors = M.vendors.filter(v => v.balance > 0);
-  if (unpaidVendors.length) out.push({ sev:'med', text:t('chk_vendor_bal'), items:unpaidVendors.map(v => `${v.name} (${v.category}): ${inr(v.balance)}${v.dueDate ? ' · ' + fmtDate(v.dueDate, true) : ''}`), fix:'go_vendors', fixLbl:'Record Payment →' });
-  const noId = trips.flatMap(x => x.people.filter(p => !p.idType && !p.idDetails).map(p => ({ p, x })));
-  if (noId.length) out.push({ sev:'med', text:t('chk_id'), items:noId.map(o => `${o.p.name} — ${where(o.x)}`), fix:'go_guests', fixLbl:'Update IDs →' });
-  for (const w of BASE_DATA.warnings || []) if (w.type === 'slGap') out.push({ sev:'low', text:t('chk_slgap', w), items:[] });
+  const unpaidVendors = (D.vendors || []).filter(v => vendorBalance(v) > 0);
+  if (unpaidVendors.length) out.push({ sev:'med', text:t('chk_vendor_bal'), items:unpaidVendors.map(v => `${v.name} (${v.category}): ${inr(vendorBalance(v))}${v.dueDate ? ' · ' + fmtDate(v.dueDate, true) : ''}`), fix:'go_vendors', fixLbl:'Record Payment →' });
+  const noId = allG.filter(r => !r.g.idType && !r.g.idDetails);
+  if (noId.length) out.push({ sev:'med', text:t('chk_id'), items:noId.map(r => `${r.g.name} (${modeName(r.mode)})`), fix:'go_guests', fixLbl:'Update IDs →' });
   return out;
 }
 
@@ -1211,95 +1346,90 @@ const secHead = (subKey, mod, addKey) => `<div class="sec-head">
 const emptyCard = (ic, tk, bk, mod, addKey, extra, starterMod = '') => `<div class="card empty"><div class="empty-ic">${ic}</div><h3>${t(tk)}</h3><p class="muted">${esc(t(bk, extra))}</p>
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     ${mod ? `<button class="btn" data-add="${mod}">${IC.plus}<span>${t(addKey)}</span></button>` : ''}
-    ${starterMod && STARTERS[starterMod] ? `<button class="btn gold" data-starter="${starterMod}">Load Tamil Wedding Starter List (${STARTERS[starterMod].length})</button>` : ''}
+    ${starterMod && STARTERS[starterMod] ? `<button class="btn gold" data-starter="${starterMod}">Load Tamil Wedding Starter List (${STARTERS[starterMod].items.length})</button>` : ''}
   </div></div>`;
 
-// ---------- CRUD Schemas ----------
+// ---------- CRUD Schemas (Mapped directly to the 7 normalized Google Sheet tabs) ----------
 const SCHEMAS = {
   events: {
-    addKey:'add_event', editKey:'edit_event',
-    tsvCols:['date','time','nameEn','nameTa','location','dressCode','coordinator','status','notes'],
+    table:'events', fixed:{ type:'Ceremony' }, addKey:'add_event', editKey:'edit_event',
     fields:[
       { k:'date', l:'Date', type:'date' }, { k:'time', l:'Time', ph:'e.g. 9:40 AM – 10:10 AM' },
       { k:'nameEn', l:'Event Name (English)', req:true, ph:'e.g. Muhurtham' }, { k:'nameTa', l:'Event Name (Tamil)', ph:'எ.கா. முகூர்த்தம்' },
-      { k:'location', l:'Location', ph:'Kalyaani Mahal, Paravai' }, { k:'dressCode', l:'Dress Code', ph:'Traditional Silk / Veshti' },
+      { k:'location', l:'Location', ph:'Kalyaani Mahal, Paravai' }, { k:'detail', l:'Dress Code', ph:'Traditional Silk / Veshti' },
       { k:'coordinator', l:'Coordinator', ph:'Lead family member' }, { k:'status', l:'Status', opts:STATUS_CYCLE.events },
       { k:'notes', l:'Notes', type:'textarea', full:true, ph:'Auspicious time, lagnam, ritual notes…' },
     ],
   },
-  rooms: {
-    addKey:'add_room', editKey:'edit_room',
-    tsvCols:['hotel','roomNo','roomType','floor','beds','assignedTo','guestsCount','checkIn','checkOut','elderFriendly','status','notes'],
+  meals: {
+    table:'events', fixed:{ type:'Meal' }, addKey:'add_meal', editKey:'edit_meal',
     fields:[
-      { k:'hotel', l:'Hotel / Lodge / Mandapam', req:true, ph:'e.g. Kalyaani Mahal Rooms' }, { k:'roomNo', l:'Room No', ph:'e.g. 102' },
+      { k:'date', l:'Date', type:'date' }, { k:'nameEn', l:'Meal Name', req:true, ph:'e.g. Kalyana Virundhu (Lunch)' },
+      { k:'time', l:'Time', ph:'e.g. 11:30 AM – 2:30 PM' }, { k:'location', l:'Location', def:'Kalyaani Mahal, Paravai', ph:'Kalyaani Mahal, Paravai' },
+      { k:'expected', l:'Expected Guests', type:'number', def:250 }, { k:'panthiCapacity', l:'Panthi Capacity (per batch)', type:'number', def:80 },
+      { k:'coordinator', l:'Coordinator' }, { k:'status', l:'Status', opts:STATUS_CYCLE.meals },
+      { k:'detail', l:'Menu Highlights', type:'textarea', full:true, ph:'Payasam, Sambar, Rasam, Kootu…' },
+      { k:'notes', l:'Dietary / Elder Notes', full:true, ph:'Diabetic friendly, soft food, water bottles…' },
+    ],
+  },
+  rooms: {
+    table:'rooms', addKey:'add_room', editKey:'edit_room',
+    fields:[
+      { k:'hotel', l:'Hotel / Lodge / Mandapam', req:true, ph:'e.g. Kalyaani Mahal' }, { k:'roomNo', l:'Room No', ph:'e.g. 102' },
       { k:'roomType', l:'Room Type', opts:['AC Double','AC Triple','AC Family','Non-AC Double','Mandapam Room','Suite'] },
       { k:'floor', l:'Floor / Lift', opts:['Ground Floor','Lift Available','1st Floor','2nd Floor+'] },
-      { k:'beds', l:'Beds', type:'number', def:2 }, { k:'assignedTo', l:'Assigned To', ph:'e.g. Mohanan & Parvanthi' },
-      { k:'guestsCount', l:'Guests Count', type:'number', def:2 }, { k:'checkIn', l:'Check-in Date', type:'date' },
-      { k:'checkOut', l:'Check-out Date', type:'date' }, { k:'status', l:'Status', opts:STATUS_CYCLE.rooms },
+      { k:'beds', l:'Beds', type:'number', def:2 }, { k:'status', l:'Status', opts:STATUS_CYCLE.rooms },
+      { k:'checkIn', l:'Check-in Date', type:'date' }, { k:'checkOut', l:'Check-out Date', type:'date' },
       { k:'elderFriendly', l:'Elder Friendly (Ground floor / Lift)', type:'checkbox', full:true },
       { k:'notes', l:'Contact / Notes', type:'textarea', full:true, ph:'Reception phone, distance to hall…' },
     ],
   },
-  catering: {
-    addKey:'add_meal', editKey:'edit_meal',
-    tsvCols:['date','meal','time','expected','panthiCapacity','menu','dietary','coordinator','status'],
-    fields:[
-      { k:'date', l:'Date', type:'date' }, { k:'meal', l:'Meal', req:true, ph:'e.g. Kalyana Virundhu (Lunch)' },
-      { k:'time', l:'Time', ph:'e.g. 11:30 AM – 2:30 PM' }, { k:'expected', l:'Expected Guests', type:'number', def:250 },
-      { k:'panthiCapacity', l:'Panthi Capacity (per batch)', type:'number', def:80 }, { k:'coordinator', l:'Coordinator' },
-      { k:'status', l:'Status', opts:STATUS_CYCLE.catering },
-      { k:'menu', l:'Menu Highlights', type:'textarea', full:true, ph:'Payasam, Sambar, Rasam, Kootu…' },
-      { k:'dietary', l:'Dietary / Elder Notes', full:true, ph:'Diabetic friendly, soft food, water bottles…' },
-    ],
-  },
-  supplies: {
-    addKey:'add_supply', editKey:'edit_supply',
-    tsvCols:['category','item','quantity','bringFrom','assignedTo','status','notes'],
-    fields:[
-      { k:'category', l:'Category', opts:['Pooja / Vadhyar','Seer Varisai','Thamboolam / Gifts','Garlands & Flowers','Apparel','Invitations','General'] },
-      { k:'item', l:'Item Name', req:true, ph:'e.g. Thamboolam Bags' }, { k:'quantity', l:'Quantity', ph:'e.g. 200 bags' },
-      { k:'bringFrom', l:'Source', opts:['Chennai','Buy in Madurai','Vendor Provided'] },
-      { k:'assignedTo', l:'Assigned To' }, { k:'status', l:'Status', opts:STATUS_CYCLE.supplies },
-      { k:'notes', l:'Notes', type:'textarea', full:true },
-    ],
-  },
   vendors: {
-    addKey:'add_vendor', editKey:'edit_vendor',
-    tsvCols:['category','name','contact','phone','quote','advance','balance','dueDate','status','notes'],
+    table:'vendors', addKey:'add_vendor', editKey:'edit_vendor',
     fields:[
       { k:'category', l:'Category', opts:['Mandapam','Catering','Decor & Flowers','Photo & Video','Nadaswaram / Music','Vadhyar','Makeup / Draping','Travels / Cabs','Hotels','Other'] },
       { k:'name', l:'Vendor / Business Name', req:true }, { k:'contact', l:'Contact Person' }, { k:'phone', l:'Phone / WhatsApp' },
-      { k:'quote', l:'Total Quote (INR)', type:'number', def:0 }, { k:'advance', l:'Advance Paid (INR)', type:'number', def:0 },
-      { k:'dueDate', l:'Balance Due Date', type:'date' }, { k:'status', l:'Status', opts:STATUS_CYCLE.vendors },
+      { k:'quote', l:'Total Quote (INR)', type:'number', def:0 }, { k:'dueDate', l:'Balance Due Date', type:'date' },
+      { k:'status', l:'Status', opts:STATUS_CYCLE.vendors },
       { k:'notes', l:'Notes / Deliverables', type:'textarea', full:true },
     ],
   },
-  budget: {
-    addKey:'add_budget', editKey:'edit_budget',
-    tsvCols:['category','item','estimated','actual','paid','paidBy','mode','date','notes'],
+  expenses: {
+    table:'expenses', addKey:'add_budget', editKey:'edit_budget',
     fields:[
+      { k:'date', l:'Payment Date', type:'date', def:() => istTodayISO() },
       { k:'category', l:'Category', opts:['Mandapam','Catering','Travel','Accommodation','Decor & Flowers','Photo & Video','Music / Vadhyar','Apparel & Gold','Thamboolam & Gifts','Cash Envelopes / Tips','Misc'] },
-      { k:'item', l:'Item / Description', req:true }, { k:'estimated', l:'Estimated (INR)', type:'number', def:0 },
-      { k:'actual', l:'Actual (INR)', type:'number', def:0 }, { k:'paid', l:'Paid So Far (INR)', type:'number', def:0 },
-      { k:'paidBy', l:'Paid By' }, { k:'mode', l:'Payment Mode', opts:['UPI','Bank Transfer','Cash','Card'] },
-      { k:'date', l:'Payment Date', type:'date' }, { k:'notes', l:'Notes / Receipt Ref', type:'textarea', full:true },
+      { k:'vendor', l:'Linked Vendor (Optional)', vendorOpts:true },
+      { k:'item', l:'Item / Description', req:true, ph:'e.g. Hall advance or Thamboolam bags' },
+      { k:'estimated', l:'Estimated (INR)', type:'number', def:0 },
+      { k:'paid', l:'Paid Amount (INR)', type:'number', def:0 },
+      { k:'paidBy', l:'Paid By', ph:'e.g. Deepak / Murugavel' },
+      { k:'mode', l:'Payment Mode', opts:['UPI','Bank Transfer','Cash','Card'] },
+      { k:'notes', l:'Notes / Receipt Ref', type:'textarea', full:true },
     ],
   },
-  checklist: {
-    addKey:'add_task', editKey:'edit_task',
-    tsvCols:['timeline','area','task','owner','dueDate','priority','status','notes'],
+  tasks: {
+    table:'tasks', fixed:{ kind:'Task' }, addKey:'add_task', editKey:'edit_task',
     fields:[
       { k:'timeline', l:'Timeline', opts:['60 Days Before','30 Days Before','14 Days Before','7 Days Before','1 Day Before','Wedding Day','Post Wedding'] },
-      { k:'area', l:'Area', opts:['Transport','Rooms','Hall & Stage','Catering','Rituals & Seer','Vendors','Guests & Invites','General'] },
-      { k:'task', l:'Task', req:true, full:true }, { k:'owner', l:'Owner' }, { k:'dueDate', l:'Due Date', type:'date' },
-      { k:'priority', l:'Priority', opts:['High','Medium','Low'] }, { k:'status', l:'Status', opts:STATUS_CYCLE.checklist },
+      { k:'category', l:'Area / Category', opts:['Transport','Rooms','Hall & Stage','Catering','Rituals & Seer','Vendors','Guests & Invites','General'] },
+      { k:'item', l:'Task', req:true, full:true }, { k:'owner', l:'Owner' }, { k:'dueDate', l:'Due Date', type:'date' },
+      { k:'priority', l:'Priority', opts:['High','Medium','Low'] }, { k:'status', l:'Status', opts:STATUS_CYCLE.tasks },
+      { k:'notes', l:'Notes', type:'textarea', full:true },
+    ],
+  },
+  supplies: {
+    table:'tasks', fixed:{ kind:'Purchase' }, addKey:'add_supply', editKey:'edit_supply',
+    fields:[
+      { k:'category', l:'Category', opts:['Pooja / Vadhyar','Seer Varisai','Thamboolam / Gifts','Garlands & Flowers','Apparel','Invitations','General'] },
+      { k:'item', l:'Item Name', req:true, ph:'e.g. Thamboolam Bags' }, { k:'quantity', l:'Quantity', ph:'e.g. 200 bags' },
+      { k:'source', l:'Bring From', opts:['Chennai','Buy in Madurai','Vendor Provided'] },
+      { k:'owner', l:'Assigned To' }, { k:'status', l:'Status', opts:STATUS_CYCLE.supplies },
       { k:'notes', l:'Notes', type:'textarea', full:true },
     ],
   },
   notes: {
-    addKey:'add_note', editKey:'edit_note',
-    tsvCols:['date','author','category','title','message','pinned','status'],
+    table:'notes', addKey:'add_note', editKey:'edit_note',
     fields:[
       { k:'author', l:'Posted By', req:true },
       { k:'category', l:'Category', opts:['General','Urgent Issue','Decision','Travel','Rooms','Vendors','Rituals','Reminder'] },
@@ -1320,87 +1450,106 @@ function inlineSelect(cls, attrs, opts, cur, emptyLbl = '—') {
     }).join('') + `</select>`;
 }
 
-function quickUpdateModule(mod, idx, field, val) {
-  const item = M[mod]?.[idx];
+function quickUpdateModule(table, idx, field, val) {
+  const item = D[table]?.[idx];
   if (!item) return;
   item[field] = val;
-  commitEdit(`${t('saved_toast')}: ${val || '—'}`, { module: mod, items: M[mod] });
+  commitEdit(`${t('saved_toast')}: ${val || '—'}`, { module: table, items: D[table] });
 }
 
 function quickUpdateGuest(gid, field, val) {
-  const found = findGuestByGid(gid);
-  if (!found) return;
-  const prevName = found.p.name, prevTab = found.tr.tab, dir = found.tr.direction;
-  if (field === 'mode') {
-    const newMode = val;
-    if (newMode === found.tr.mode) return;
-    const p = { ...found.p };
-    const from = newMode === 'local' ? 'Madurai' : (found.tr.from || 'Chennai');
-    const to = found.tr.to || 'Madurai';
-    const date = newMode === 'local' ? null : found.tr.date;
-    STATE.trips[found.ti].people.splice(found.pi, 1);
-    if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
-    const tabName = dir === 'return' ? 'Return' : (newMode === 'train' ? 'Train' : newMode === 'van' ? 'Bus' : (newMode === 'own' || newMode === 'local') ? 'Local' : from || 'Road');
-    let dest = STATE.trips.find(x => x.direction === dir && x.mode === newMode && (x.date || null) === date && (x.from || '').toLowerCase() === from.toLowerCase());
-    if (!dest) {
-      dest = { id: `${tabName}|${newMode}|${date || 'undated'}|${from}|${to}`, tab: tabName, title: tabName, mode: newMode, direction: dir, from, to, date, fields: [], people: [] };
-      STATE.trips.push(dest);
-    }
-    dest.people.push(p);
-    const syncJob = dir === 'return'
-      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-      : { module: 'guest_upsert', prevName, prevTab, guest: { ...p, tab: dest.tab, modeLabel: modeName(newMode), date: date || '', from } };
-    commitEdit(`${t('saved_toast')}: ${modeName(newMode)}`, syncJob);
+  const g = findGuest(gid);
+  if (!g) return;
+  if (field === 'onwardMode') {
+    const mk = modeKey(val);
+    g.onwardMode = MODE_SHEET_VAL[mk] || val;
+    if (mk === 'local') { g.from = 'Madurai'; g.onwardDate = ''; }
+    else if (!g.from || g.from === 'Madurai') g.from = 'Chennai';
+    commitEdit(`${t('saved_toast')}: ${modeName(mk)}`, { module: 'guest_upsert', guest: g });
     return;
   }
-  found.p[field] = field === 'count' ? Math.max(1, Number(val || 1)) : String(val ?? '').trim();
-  if (field === 'pnr' && dir !== 'return') found.p.vehicle = '';
-  let roomsPayload;
-  if (field === 'count' && found.p.room) { recalcRoomsFromGuests(); roomsPayload = M.rooms; }
-  const syncJob = dir === 'return'
-    ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-    : { module: 'guest_upsert', prevName, prevTab, guest: { ...found.p, tab: prevTab, modeLabel: modeName(found.tr.mode), date: found.tr.date || '', from: found.tr.from || '' }, ...(roomsPayload ? { rooms: roomsPayload } : {}) };
-  commitEdit(t('saved_toast'), syncJob);
+  if (field === 'returnMode') {
+    g.returnMode = val ? (MODE_SHEET_VAL[modeKey(val)] || val) : '';
+    commitEdit(t('saved_toast'), { module: 'guest_upsert', guest: g });
+    return;
+  }
+  g[field] = field === 'count' ? Math.max(1, Number(val || 1)) : String(val ?? '').trim();
+  commitEdit(t('saved_toast'), { module: 'guest_upsert', guest: g });
 }
 
 // Delete a Room cleanly — reverting any assigned guests back to "Needs Room" and syncing atomically
 function deleteRoomWithGuests(idx) {
-  const rm = M.rooms[idx];
+  const rm = D.rooms[idx];
   if (!rm) return;
   const rk = roomKey(rm).toLowerCase();
   const affected = [];
   if (rk) {
-    for (const tr of STATE.trips) {
-      if (tr.direction === 'return') continue;
-      for (const p of tr.people) {
-        if ((p.room || '').trim().toLowerCase() === rk) {
-          p.room = ''; p.stay = 'Needs Room';
-          affected.push({ prevName: p.name, guest: { ...p, tab: tr.tab, modeLabel: modeName(tr.mode), date: tr.date || '', from: tr.from || '' } });
-        }
+    for (const g of D.guests || []) {
+      if ((g.room || '').trim().toLowerCase() === rk) {
+        g.room = ''; g.stay = 'Needs Room';
+        affected.push(g);
       }
     }
   }
-  M.rooms.splice(idx, 1);
+  D.rooms.splice(idx, 1);
   const syncJob = affected.length
-    ? { module: 'guest_batch_upsert', guests: affected, rooms: M.rooms }
-    : { module: 'rooms', items: M.rooms };
+    ? { module: 'guest_batch_upsert', guests: affected, rooms: D.rooms }
+    : { module: 'rooms', items: D.rooms };
   commitEdit(t('deleted_toast'), syncJob);
+}
+
+function syncVendorStatusFor(vendorName) {
+  const vn = String(vendorName || '').trim().toLowerCase();
+  if (!vn) return false;
+  const v = (D.vendors || []).find(x => String(x.name || '').trim().toLowerCase() === vn);
+  if (!v) return false;
+  const paid = vendorPaid(v), bal = vendorBalance(v), prev = v.status;
+  if (v.quote > 0 && bal === 0 && paid > 0) v.status = 'Fully Paid';
+  else if (paid > 0 && /shortlisted|booked|fully paid/i.test(v.status)) v.status = 'Advance Paid';
+  else if (paid === 0 && /advance paid|fully paid/i.test(v.status)) v.status = 'Booked';
+  return v.status !== prev;
+}
+
+function deleteExpenseRow(idx) {
+  const ex = D.expenses[idx];
+  if (!ex) return;
+  D.expenses.splice(idx, 1);
+  const vChanged = ex.vendor ? syncVendorStatusFor(ex.vendor) : false;
+  commitEdit(t('deleted_toast'), vChanged
+    ? { module: 'multi', tables: { vendors: D.vendors, expenses: D.expenses } }
+    : { module: 'expenses', items: D.expenses });
 }
 
 const ORG_AUTOCOMPLETE_FIELDS = new Set(['owner', 'coordinator', 'paidBy', 'author']);
 
-// Unified Directly-Editable Drawer for all Planning Modules (consistent 1-step edit everywhere)
+// Unified Directly-Editable Drawer for all Planning Modules
 function openModuleModal(mod, idx = null) {
-  const sc = SCHEMAS[mod], item = idx !== null ? M[mod][idx] : {};
-  const prevRoomKey = mod === 'rooms' && idx !== null ? roomKey(item) : '';
+  const sc = SCHEMAS[mod];
+  if (!sc) return;
+  const tbl = sc.table;
+  const item = idx !== null ? D[tbl][idx] : {};
+  const prevRoomKey = tbl === 'rooms' && idx !== null ? roomKey(item) : '';
+  const prevVendorName = tbl === 'vendors' && idx !== null ? (item.name || '') : '';
   const fhtml = sc.fields.map(f => {
-    const val = item[f.k] ?? f.def ?? '';
-    const useOrgDL = ORG_AUTOCOMPLETE_FIELDS.has(f.k) || (mod === 'supplies' && f.k === 'assignedTo');
+    const defVal = typeof f.def === 'function' ? f.def() : f.def;
+    const val = item[f.k] ?? defVal ?? '';
+    const useOrgDL = ORG_AUTOCOMPLETE_FIELDS.has(f.k);
     let inp = '';
-    if (f.opts) inp = `<select name="${f.k}">${f.opts.map(o => `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
-    else if (f.type === 'textarea') inp = `<textarea name="${f.k}" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
-    else if (f.type === 'checkbox') return `<div class="m-field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="${f.k}" ${val ? 'checked' : ''}> ${esc(f.l)}</label></div>`;
-    else inp = `<input type="${f.type || 'text'}" name="${f.k}" value="${esc(val)}" ${f.req ? 'required' : ''} ${useOrgDL ? 'list="orgNamesDL"' : ''} placeholder="${esc(f.ph || '')}">`;
+    if (f.vendorOpts) {
+      const names = (D.vendors || []).map(v => v.name).filter(Boolean);
+      const hasCur = val && !names.some(n => n.toLowerCase() === String(val).toLowerCase());
+      inp = `<select name="${f.k}"><option value="">— Direct Expense (No Vendor)</option>` +
+        names.map(n => `<option value="${esc(n)}" ${String(val).toLowerCase() === n.toLowerCase() ? 'selected' : ''}>${esc(n)}</option>`).join('') +
+        (hasCur ? `<option value="${esc(val)}" selected>${esc(val)}</option>` : '') + `</select>`;
+    } else if (f.opts) {
+      inp = `<select name="${f.k}">${f.opts.map(o => `<option value="${esc(o)}" ${val === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    } else if (f.type === 'textarea') {
+      inp = `<textarea name="${f.k}" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
+    } else if (f.type === 'checkbox') {
+      return `<div class="m-field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="${f.k}" ${val ? 'checked' : ''}> ${esc(f.l)}</label></div>`;
+    } else {
+      inp = `<input type="${f.type || 'text'}" name="${f.k}" value="${esc(val)}" ${f.req ? 'required' : ''} ${useOrgDL ? 'list="orgNamesDL"' : ''} placeholder="${esc(f.ph || '')}">`;
+    }
     return `<div class="m-field ${f.full ? 'full' : ''}"><label>${esc(f.l)}${f.req ? ' *' : ''}</label>${inp}</div>`;
   }).join('');
 
@@ -1420,60 +1569,72 @@ function openModuleModal(mod, idx = null) {
   if ($('#mDel')) $('#mDel').onclick = () => {
     if (!confirm(t('confirm_del'))) return;
     closeDrawer();
-    if (mod === 'rooms') { deleteRoomWithGuests(idx); return; }
-    M[mod].splice(idx, 1);
-    commitEdit(t('deleted_toast'), { module: mod, items: M[mod] });
+    if (tbl === 'rooms') { deleteRoomWithGuests(idx); return; }
+    if (tbl === 'expenses') { deleteExpenseRow(idx); return; }
+    D[tbl].splice(idx, 1);
+    commitEdit(t('deleted_toast'), { module: tbl, items: D[tbl] });
   };
   $('#mForm').onsubmit = e => {
     e.preventDefault();
-    const fd = new FormData(e.target), obj = {};
+    const fd = new FormData(e.target);
+    const base = idx !== null ? clone(D[tbl][idx]) : {};
+    const obj = {};
+    for (const c of TABLE_COLS[tbl]) obj[c] = base[c] ?? (['beds','expected','panthiCapacity','quote','estimated','paid'].includes(c) ? 0 : ['elderFriendly','pinned'].includes(c) ? false : '');
+    if (sc.fixed) Object.assign(obj, sc.fixed);
     for (const f of sc.fields) {
       if (f.type === 'checkbox') obj[f.k] = !!fd.get(f.k);
       else if (f.type === 'number') obj[f.k] = Number(fd.get(f.k) || 0);
       else obj[f.k] = String(fd.get(f.k) || '').trim();
     }
-    if (mod === 'vendors') obj.balance = Math.max(0, (obj.quote || 0) - (obj.advance || 0));
-    if (mod === 'notes' && !obj.date) obj.date = fmtDateTime(Date.now());
-    if (idx !== null) M[mod][idx] = obj; else M[mod].push(obj);
-    let syncJob = { module: mod, items: M[mod] };
-    if (mod === 'rooms' && prevRoomKey) {
+    if (tbl === 'notes' && !obj.date) obj.date = fmtDateTime(Date.now());
+    if (tbl === 'expenses' && obj.paidBy) localStorage.setItem('wp_author', obj.paidBy);
+    const prevExpVendor = tbl === 'expenses' && idx !== null ? (item.vendor || '') : '';
+    if (idx !== null) D[tbl][idx] = obj; else D[tbl].push(obj);
+
+    let syncJob = { module: tbl, items: D[tbl] };
+    if (tbl === 'rooms' && prevRoomKey) {
       const newRoomKey = roomKey(obj);
       if (newRoomKey && newRoomKey.toLowerCase() !== prevRoomKey.toLowerCase()) {
         const affected = [];
-        for (const tr of STATE.trips) {
-          if (tr.direction === 'return') continue;
-          for (const p of tr.people) {
-            if ((p.room || '').trim().toLowerCase() === prevRoomKey.toLowerCase()) {
-              p.room = newRoomKey;
-              affected.push({ prevName: p.name, guest: { ...p, tab: tr.tab, modeLabel: modeName(tr.mode), date: tr.date || '', from: tr.from || '' } });
-            }
+        for (const g of D.guests || []) {
+          if ((g.room || '').trim().toLowerCase() === prevRoomKey.toLowerCase()) {
+            g.room = newRoomKey;
+            affected.push(g);
           }
         }
-        recalcRoomsFromGuests();
-        if (affected.length) syncJob = { module: 'guest_batch_upsert', guests: affected, rooms: M.rooms };
+        if (affected.length) syncJob = { module: 'guest_batch_upsert', guests: affected, rooms: D.rooms };
       }
+    } else if (tbl === 'vendors' && prevVendorName && obj.name.toLowerCase() !== prevVendorName.toLowerCase()) {
+      let touched = false;
+      for (const ex of D.expenses || []) {
+        if (String(ex.vendor || '').trim().toLowerCase() === prevVendorName.toLowerCase()) { ex.vendor = obj.name; touched = true; }
+      }
+      if (touched) syncJob = { module: 'multi', tables: { vendors: D.vendors, expenses: D.expenses } };
+    } else if (tbl === 'expenses') {
+      const c1 = obj.vendor ? syncVendorStatusFor(obj.vendor) : false;
+      const c2 = prevExpVendor && prevExpVendor.toLowerCase() !== (obj.vendor || '').toLowerCase() ? syncVendorStatusFor(prevExpVendor) : false;
+      if (c1 || c2) syncJob = { module: 'multi', tables: { vendors: D.vendors, expenses: D.expenses } };
     }
     closeDrawer(); commitEdit(t('saved_toast'), syncJob);
   };
 }
 
-function findGuestByGid(gid) {
-  for (let ti = 0; ti < STATE.trips.length; ti++) {
-    const tr = STATE.trips[ti];
-    const pi = tr.people.findIndex((p, idx) => `${tr.id}|${p.sl || idx}|${p.name}` === gid);
-    if (pi >= 0) return { ti, pi, tr, p: tr.people[pi] };
-  }
-  return null;
-}
-
-// ONE directly-editable Slide-Over Guest Drawer (connected bidirectionally to Rooms & Travel)
+// ONE directly-editable Slide-Over Guest Drawer (Identity + Onward + Return + Stay/Room in 1 row!)
 function openGuestDrawer(gid = null, defaultDir = 'onward') {
-  const found = gid ? findGuestByGid(gid) : null;
-  const p = found ? found.p : { name:'', count:1, age:'', gender:'', berth:'', idType:'', idDetails:'', phone:'', vehicle:'', pnr:'', side:'', relation:'', priority:'', stay:'', room:'', notes:'' };
-  const tr = found ? found.tr : { direction: defaultDir, mode:'train', from: defaultDir === 'return' ? 'Madurai' : 'Chennai', to: defaultDir === 'return' ? 'Chennai' : 'Madurai', date: defaultDir === 'return' ? '2027-02-01' : '' };
+  const existing = gid ? findGuest(gid) : null;
+  const g = existing || {
+    id:'', name:'', count:1, age:'', gender:'', phone:'', idType:'', idDetails:'',
+    side:'', relation:'', priority:'',
+    onwardMode:'Train', onwardDate:'', from:'Chennai', berth:'', onwardPnr:'',
+    returnMode: defaultDir === 'return' ? 'Train' : '', returnDate: defaultDir === 'return' ? '2027-02-01' : '',
+    returnTo: defaultDir === 'return' ? 'Chennai' : '', returnPnr:'',
+    stay:'', room:'', notes:'',
+  };
+  const onMode = modeKey(g.onwardMode || 'Train');
+  const retMode = g.returnMode ? modeKey(g.returnMode) : '';
   const isChk = gid ? gChecked.has(gid) : false;
-  const curStayVal = p.room ? 'room:' + p.room : (p.stay || '');
-  const roomOpts = (M.rooms || []).map(rm => {
+  const curStayVal = g.room ? 'room:' + g.room : (g.stay || '');
+  const roomOpts = (D.rooms || []).map(rm => {
     const rk = roomKey(rm), occ = roomOccupants(rm), beds = Number(rm.beds || 0);
     const full = beds > 0 && occ.pax >= beds ? ' · FULL' : '';
     const eld = rm.elderFriendly ? ' · Elder OK' : '';
@@ -1483,47 +1644,56 @@ function openGuestDrawer(gid = null, defaultDir = 'onward') {
   $('#drawerBox').innerHTML = `<form id="mForm" style="display:flex;flex-direction:column;height:100%">
     <div class="dr-head">
       <div class="name-cell">
-        <span class="avatar" style="width:38px;height:38px;font-size:13px">${esc(initials(p.name || 'New'))}</span>
+        <span class="avatar" style="width:38px;height:38px;font-size:13px">${esc(initials(g.name || 'New'))}</span>
         <div>
-          <div style="font-weight:700;font-size:16px">${found ? esc(p.name) : t('add_guest')}</div>
-          <div class="muted">${found ? `${esc(tr.tab)} ${p.sl ? '#' + esc(p.sl) : ''}` : 'Master Guest Directory'}</div>
+          <div style="font-weight:700;font-size:16px">${existing ? esc(g.name) : t('add_guest')}</div>
+          <div class="muted">${existing ? `${esc(g.id)} · Guests` : 'Master Guest Directory'}</div>
         </div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
-        ${found && p.phone ? `<a class="ic-btn" href="tel:${esc(digits(p.phone))}" title="Call">${IC.vendors}</a>` : ''}
-        ${found ? `<button type="button" class="chk-btn ${isChk ? 'on' : ''}" id="drCheck">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>` : ''}
+        ${existing && g.phone ? `<a class="ic-btn" href="tel:${esc(digits(g.phone))}" title="Call">${IC.vendors}</a>` : ''}
+        ${existing ? `<button type="button" class="chk-btn ${isChk ? 'on' : ''}" id="drCheck">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>` : ''}
         <button type="button" class="ic-btn" id="drClose">${IC.x}</button>
       </div>
     </div>
     <div class="dr-body">
       <div class="dr-sec">Identity &amp; Relationship</div>
       <div class="m-grid" style="margin-top:0">
-        <div class="m-field"><label>Name *</label><input name="name" required value="${esc(p.name)}" placeholder="e.g. K.M. Mohanan"></div>
-        <div class="m-field"><label>Headcount (Pax)</label><input type="number" min="1" name="count" value="${esc(p.count || 1)}"></div>
-        <div class="m-field"><label>Priority</label><select name="priority"><option value="">—</option>${PRIO_OPTS.map(pr => `<option value="${pr}" ${(p.priority || '') === pr ? 'selected' : ''}>${pr}</option>`).join('')}</select></div>
-        <div class="m-field"><label>Side (Bride / Groom)</label><select name="side"><option value="">—</option>${SIDE_OPTS.map(s => `<option value="${s}" ${(p.side || '') === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-        <div class="m-field"><label>Relation</label><input name="relation" value="${esc(p.relation || '')}" placeholder="Parents, Uncle, Cousin, Friend"></div>
-        <div class="m-field"><label>Phone</label><input name="phone" value="${esc(p.phone || '')}" placeholder="98400 12345"></div>
-        <div class="m-field"><label>Age</label><input name="age" value="${esc(p.age || '')}" placeholder="e.g. 58"></div>
+        <div class="m-field"><label>Name *</label><input name="name" required value="${esc(g.name)}" placeholder="e.g. K.M. Mohanan"></div>
+        <div class="m-field"><label>Headcount (Pax)</label><input type="number" min="1" name="count" value="${esc(g.count || 1)}"></div>
+        <div class="m-field"><label>Priority</label><select name="priority"><option value="">—</option>${PRIO_OPTS.map(pr => `<option value="${pr}" ${(g.priority || '') === pr ? 'selected' : ''}>${pr}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Side (Bride / Groom)</label><select name="side"><option value="">—</option>${SIDE_OPTS.map(s => `<option value="${s}" ${(g.side || '') === s ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div class="m-field"><label>Relation</label><input name="relation" value="${esc(g.relation || '')}" placeholder="Parents, Uncle, Cousin, Friend"></div>
+        <div class="m-field"><label>Phone</label><input name="phone" value="${esc(g.phone || '')}" placeholder="98400 12345"></div>
+        <div class="m-field"><label>Age</label><input name="age" value="${esc(g.age || '')}" placeholder="e.g. 58"></div>
         <div class="m-field"><label>Gender</label><select name="gender">
-          <option value="" ${!p.gender ? 'selected' : ''}>—</option>
-          <option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option>
-          <option value="Female" ${p.gender === 'Female' ? 'selected' : ''}>Female</option>
+          <option value="" ${!g.gender ? 'selected' : ''}>—</option>
+          <option value="Male" ${g.gender === 'Male' ? 'selected' : ''}>Male</option>
+          <option value="Female" ${g.gender === 'Female' ? 'selected' : ''}>Female</option>
         </select></div>
       </div>
 
-      <div class="dr-sec">Travel Plan</div>
+      <div class="dr-sec">Onward Travel (To Madurai)</div>
       <div class="m-grid" style="margin-top:0">
-        <div class="m-field"><label>Travel Mode</label><select name="mode">${MODE_OPTS.map(m => `<option value="${m}" ${tr.mode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}</select></div>
-        <div class="m-field"><label>Direction</label><select name="direction">
-          <option value="onward" ${tr.direction !== 'return' ? 'selected' : ''}>Onward / Attending</option>
-          <option value="return" ${tr.direction === 'return' ? 'selected' : ''}>Return to Chennai / Hosur</option>
+        <div class="m-field"><label>Onward Mode</label><select name="onwardMode">${MODE_OPTS.map(m => `<option value="${m}" ${onMode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}</select></div>
+        <div class="m-field"><label>From City</label><input name="from" value="${esc(g.from || '')}" placeholder="Chennai / Hosur / Madurai"></div>
+        <div class="m-field"><label>Onward Date</label><input type="date" name="onwardDate" value="${esc(g.onwardDate || '')}"></div>
+        <div class="m-field"><label>Berth Preference</label><select name="berth">${['','Lower','Middle','Upper','Side Lower','Side Upper','No Preference'].map(b => `<option value="${b}" ${g.berth === b ? 'selected' : ''}>${b || '—'}</option>`).join('')}</select></div>
+        <div class="m-field full"><label>Onward Train / Vehicle &amp; PNR</label><input name="onwardPnr" value="${esc(g.onwardPnr || '')}" placeholder="12637 Pandian / PNR / Seat"></div>
+      </div>
+
+      <div class="dr-sec" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Return Travel (From Madurai)</span>
+        ${retMode ? `<button type="button" class="btn ghost sm" id="drClearRet" style="min-height:24px;padding:2px 8px;font-size:11px">Clear Return</button>` : ''}
+      </div>
+      <div class="m-grid" style="margin-top:0">
+        <div class="m-field"><label>Return Mode</label><select name="returnMode">
+          <option value="" ${!retMode ? 'selected' : ''}>— Not Planned</option>
+          ${MODE_OPTS.filter(m => m !== 'local').map(m => `<option value="${m}" ${retMode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}
         </select></div>
-        <div class="m-field"><label>From City</label><input name="from" value="${esc(tr.from || '')}" placeholder="Chennai / Hosur / Madurai"></div>
-        <div class="m-field"><label>To City</label><input name="to" value="${esc(tr.to || '')}" placeholder="Madurai / Chennai"></div>
-        <div class="m-field"><label>Travel Date</label><input type="date" name="date" value="${esc(tr.date || '')}"></div>
-        <div class="m-field"><label>Berth Preference</label><select name="berth">${['','Lower','Middle','Upper','Side Lower','Side Upper','No Preference'].map(b => `<option value="${b}" ${p.berth === b ? 'selected' : ''}>${b || '—'}</option>`).join('')}</select></div>
-        <div class="m-field full"><label>Train / Vehicle &amp; PNR</label><input name="pnr" value="${esc([p.vehicle, p.pnr].filter(Boolean).join(' / '))}" placeholder="Pandian Exp / PNR / Seat"></div>
+        <div class="m-field"><label>Return To City</label><input name="returnTo" value="${esc(g.returnTo || '')}" placeholder="Chennai / Hosur"></div>
+        <div class="m-field"><label>Return Date</label><input type="date" name="returnDate" value="${esc(g.returnDate || '')}"></div>
+        <div class="m-field"><label>Return Train / PNR</label><input name="returnPnr" value="${esc(g.returnPnr || '')}" placeholder="Train / PNR / Seat"></div>
       </div>
 
       <div class="dr-sec">Accommodation &amp; Room Allocation</div>
@@ -1535,21 +1705,21 @@ function openGuestDrawer(gid = null, defaultDir = 'onward') {
             <option value="Own Stay" ${curStayVal === 'Own Stay' ? 'selected' : ''}>Own Stay / Hotel</option>
             <option value="Not Staying" ${curStayVal === 'Not Staying' ? 'selected' : ''}>Not Staying (Local / Day-trip)</option>
             ${roomOpts ? `<optgroup label="Assign to Existing Room">${roomOpts}</optgroup>` : ''}
-            ${p.room && !(M.rooms || []).some(rm => roomKey(rm) === p.room) ? `<option value="room:${esc(p.room)}" selected>${esc(p.room)}</option>` : ''}
+            ${g.room && !(D.rooms || []).some(rm => roomKey(rm) === g.room) ? `<option value="room:${esc(g.room)}" selected>${esc(g.room)}</option>` : ''}
           </select>
-          ${!M.rooms.length ? `<div class="muted" style="font-size:11.5px;margin-top:3px">Add rooms in the <b>Rooms</b> tab to assign existing rooms directly here.</div>` : ''}
+          ${!D.rooms.length ? `<div class="muted" style="font-size:11.5px;margin-top:3px">Add rooms in the <b>Rooms</b> tab to assign existing rooms directly here.</div>` : ''}
         </div>
       </div>
 
       <div class="dr-sec">ID Proof &amp; Notes</div>
       <div class="m-grid" style="margin-top:0">
-        <div class="m-field"><label>ID Proof Type</label><input name="idType" value="${esc(p.idType || '')}" placeholder="Aadhaar / Voter ID"></div>
-        <div class="m-field"><label>ID Proof Details</label><input name="idDetails" value="${esc(p.idDetails || '')}" placeholder="ID number"></div>
-        <div class="m-field full"><label>Notes</label><textarea name="notes">${esc(p.notes || '')}</textarea></div>
+        <div class="m-field"><label>ID Proof Type</label><input name="idType" value="${esc(g.idType || '')}" placeholder="Aadhaar / Voter ID"></div>
+        <div class="m-field"><label>ID Proof Details</label><input name="idDetails" value="${esc(g.idDetails || '')}" placeholder="ID number"></div>
+        <div class="m-field full"><label>Notes</label><textarea name="notes">${esc(g.notes || '')}</textarea></div>
       </div>
     </div>
     <div class="dr-foot">
-      ${found ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">${IC.trash}<span>${t('del')}</span></button>` : ''}
+      ${existing ? `<button type="button" class="btn danger" id="mDel" style="margin-right:auto">${IC.trash}<span>${t('del')}</span></button>` : ''}
       <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
       <button type="submit" class="btn">${t('save')}</button>
     </div></form>`;
@@ -1559,82 +1729,76 @@ function openGuestDrawer(gid = null, defaultDir = 'onward') {
     if (gChecked.has(gid)) gChecked.delete(gid); else gChecked.add(gid);
     saveChecked(); updateGuests(); openGuestDrawer(gid);
   };
+  if ($('#drClearRet')) $('#drClearRet').onclick = () => {
+    const f = $('#mForm');
+    f.returnMode.value = ''; f.returnDate.value = ''; f.returnTo.value = ''; f.returnPnr.value = '';
+    toast('Return fields cleared — click Save');
+  };
   if ($('#mDel')) $('#mDel').onclick = () => {
     if (!confirm(t('confirm_del'))) return;
-    const delDir = found.tr.direction, delTab = found.tr.tab, delName = found.p.name, prevRoom = (found.p.room || '').trim();
-    STATE.trips[found.ti].people.splice(found.pi, 1);
-    if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
-    let roomsPayload;
-    if (prevRoom) {
-      const oldR = (M.rooms || []).find(r => roomKey(r).toLowerCase() === prevRoom.toLowerCase());
-      if (oldR) oldR._autoCleared = true;
-      recalcRoomsFromGuests();
-      roomsPayload = M.rooms;
-    }
-    const syncJob = delDir === 'return'
-      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-      : { module: 'guest_delete', tab: delTab, name: delName, ...(roomsPayload ? { rooms: roomsPayload } : {}) };
-    closeDrawer(); commitEdit(t('deleted_toast'), syncJob);
+    const idx = D.guests.findIndex(x => x.id === existing.id);
+    if (idx >= 0) D.guests.splice(idx, 1);
+    gChecked.delete(existing.id); gSelected.delete(existing.id); saveChecked();
+    closeDrawer();
+    commitEdit(t('deleted_toast'), { module: 'guest_delete', id: existing.id, name: existing.name });
   };
   $('#mForm').onsubmit = e => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const dir = fd.get('direction'), mode = fd.get('mode'), from = String(fd.get('from') || '').trim() || (mode === 'local' ? 'Madurai' : 'Chennai'), to = String(fd.get('to') || '').trim() || 'Madurai', date = String(fd.get('date') || '').trim() || null;
-    const name = String(fd.get('name') || '').trim();
+    const om = String(fd.get('onwardMode') || 'own');
+    const rm = String(fd.get('returnMode') || '');
+    const fromVal = String(fd.get('from') || '').trim() || (om === 'local' ? 'Madurai' : 'Chennai');
     const rawStay = String(fd.get('stayRoom') || '').trim();
     const stay = rawStay.startsWith('room:') ? 'Room Assigned' : rawStay;
     const room = rawStay.startsWith('room:') ? rawStay.slice(5) : '';
-    const prevRoom = found ? (found.p.room || '').trim() : '';
-    const prevTab = found ? found.tr.tab : '';
-    const newPerson = {
-      sl: found ? found.p.sl : '', name, count: Math.max(1, Number(fd.get('count') || 1)),
-      age: String(fd.get('age') || '').trim(), gender: String(fd.get('gender') || '').trim(),
-      berth: String(fd.get('berth') || '').trim(), idType: String(fd.get('idType') || '').trim(),
-      idDetails: String(fd.get('idDetails') || '').trim(), phone: String(fd.get('phone') || '').trim(),
-      vehicle: '', pnr: String(fd.get('pnr') || '').trim(),
-      side: String(fd.get('side') || '').trim(), relation: String(fd.get('relation') || '').trim(),
+    const nextG = {
+      id: existing ? existing.id : nextGuestId(),
+      name: String(fd.get('name') || '').trim(),
+      count: Math.max(1, Number(fd.get('count') || 1)),
+      age: String(fd.get('age') || '').trim(),
+      gender: String(fd.get('gender') || '').trim(),
+      phone: String(fd.get('phone') || '').trim(),
+      idType: String(fd.get('idType') || '').trim(),
+      idDetails: String(fd.get('idDetails') || '').trim(),
+      side: String(fd.get('side') || '').trim(),
+      relation: String(fd.get('relation') || '').trim(),
       priority: String(fd.get('priority') || '').trim(),
-      stay, room, notes: String(fd.get('notes') || '').trim(), companions: /\+\s*\d+/.test(name),
+      onwardMode: MODE_SHEET_VAL[om] || om,
+      onwardDate: om === 'local' ? '' : String(fd.get('onwardDate') || '').trim(),
+      from: fromVal,
+      berth: String(fd.get('berth') || '').trim(),
+      onwardPnr: String(fd.get('onwardPnr') || '').trim(),
+      returnMode: rm ? (MODE_SHEET_VAL[rm] || rm) : '',
+      returnDate: rm ? String(fd.get('returnDate') || '').trim() : '',
+      returnTo: rm ? (String(fd.get('returnTo') || '').trim() || (fromVal !== 'Madurai' ? fromVal : 'Chennai')) : '',
+      returnPnr: rm ? String(fd.get('returnPnr') || '').trim() : '',
+      stay, room,
+      notes: String(fd.get('notes') || '').trim(),
     };
-    if (found) {
-      STATE.trips[found.ti].people.splice(found.pi, 1);
-      if (!STATE.trips[found.ti].people.length) STATE.trips.splice(found.ti, 1);
+    if (existing) Object.assign(existing, nextG);
+    else D.guests.push(nextG);
+    let roomsChanged = false;
+    if (room) {
+      const assignedRoom = (D.rooms || []).find(r => roomKey(r).toLowerCase() === room.toLowerCase());
+      if (assignedRoom && /to book/i.test(assignedRoom.status)) { assignedRoom.status = 'Booked'; roomsChanged = true; }
     }
-    let dest = STATE.trips.find(x => x.direction === dir && x.mode === mode && (x.date || null) === date && (x.from || '').toLowerCase() === from.toLowerCase());
-    if (!dest) {
-      const tabName = dir === 'return' ? 'Return' : (mode === 'train' ? 'Train' : mode === 'van' ? 'Bus' : (mode === 'own' || mode === 'local') ? 'Local' : from || 'Road');
-      dest = { id: `${tabName}|${mode}|${date || 'undated'}|${from}|${to}`, tab: tabName, title: tabName, mode, direction: dir, from, to, date, fields: [], people: [] };
-      STATE.trips.push(dest);
-    }
-    if (!newPerson.sl) newPerson.sl = String(dest.people.length + 1);
-    dest.people.push(newPerson);
-    const roomChanged = prevRoom !== room || (room && found && (found.p.count !== newPerson.count || found.p.name !== newPerson.name));
-    if (prevRoom && prevRoom !== room) {
-      const oldR = (M.rooms || []).find(r => roomKey(r).toLowerCase() === prevRoom.toLowerCase());
-      if (oldR) oldR._autoCleared = true;
-    }
-    if (roomChanged) recalcRoomsFromGuests();
-    const syncJob = dir === 'return'
-      ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-      : { module: 'guest_upsert', prevName: found ? found.p.name : newPerson.name, prevTab: prevTab || dest.tab, guest: { ...newPerson, tab: dest.tab, modeLabel: modeName(mode), date: date || '', from }, ...(roomChanged ? { rooms: M.rooms } : {}) };
-    closeDrawer(); commitEdit(t('saved_toast'), syncJob);
+    closeDrawer();
+    commitEdit(t('saved_toast'), { module: 'guest_upsert', guest: nextG, ...(roomsChanged ? { rooms: D.rooms } : {}) });
   };
 }
 
-// Pillar 2: Copy Onward Guests -> Return Trip Drawer (eliminates re-typing 84 passengers!)
+// Plan Return Travel in Bulk (updates returnMode/returnDate/returnTo directly on existing Guest rows — zero duplicates!)
 function openCopyReturnDrawer() {
-  const normN = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF]/g, '');
-  const existingRet = new Set(ret.flatMap(x => x.people.map(p => normN(p.name))));
-  const candidates = onward.filter(x => x.mode !== 'local').flatMap(x => x.people.map((p, idx) => ({
-    gid: `${x.id}|${p.sl || idx}|${p.name}`, p, x, inRet: existingRet.has(normN(p.name)),
-  })));
-  const missingCnt = candidates.filter(c => !c.inRet).length;
+  const candidates = (D.guests || []).filter(g => modeKey(g.onwardMode) !== 'local').map(g => ({
+    g, mode: modeKey(g.onwardMode), hasRet: !!(g.returnMode && String(g.returnMode).trim()),
+  }));
+  const missingCnt = candidates.filter(c => !c.hasRet).length;
 
   $('#drawerBox').innerHTML = `<form id="copyRetForm" style="display:flex;flex-direction:column;height:100%">
     <div class="dr-head">
       <div>
-        <h2 style="margin:0;font-size:20px">Copy Onward Guests → Return</h2>
-        <div class="muted">${missingCnt} of ${candidates.length} outstation entries not yet in Return</div>
+        <h2 style="margin:0;font-size:20px">Plan Return Travel (Bulk)</h2>
+        <div class="muted">${missingCnt} of ${candidates.length} outstation guests without return plan</div>
       </div>
       <button type="button" class="ic-btn" id="drClose">${IC.x}</button>
     </div>
@@ -1644,8 +1808,9 @@ function openCopyReturnDrawer() {
         <div class="m-field"><label>Return Date</label><input type="date" name="retDate" value="2027-02-01" required></div>
         <div class="m-field"><label>Return Mode</label><select name="retMode">
           <option value="train" selected>Train</option>
-          <option value="van">Van / Bus</option>
           <option value="bus">Bus</option>
+          <option value="van">Van</option>
+          <option value="road">Road</option>
           <option value="car">Car</option>
           <option value="own">Own Travel</option>
         </select></div>
@@ -1662,26 +1827,27 @@ function openCopyReturnDrawer() {
         <button type="button" class="chip" data-crpre="2027-01-28">28 Jan Train</button>
         <button type="button" class="chip" data-crpre="2027-01-30">30 Jan Train</button>
         <button type="button" class="chip" data-crpre="bus">Bus Group</button>
+        <button type="button" class="chip" data-crpre="road">Hosur / Road</button>
         <button type="button" class="chip" data-crpre="none">Clear</button>
       </div>
       <div style="border:1px solid var(--line);border-radius:12px;padding:6px 12px;max-height:360px;overflow-y:auto;background:var(--bg)">
         ${candidates.map((c, i) => `<label style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:13px;cursor:pointer">
-          <input type="checkbox" name="pick" value="${i}" data-crdate="${esc(c.x.date || '')}" data-crmode="${esc(c.x.mode)}" data-crinret="${c.inRet ? '1' : '0'}" ${!c.inRet ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--wine)">
-          <span style="flex:1"><b>${esc(c.p.name)}</b>${c.p.count > 1 ? ` <span class="pill p-gold">×${c.p.count}</span>` : ''}
-            <div class="muted" style="font-size:11.5px">${esc(city(c.x.from))} · ${modeName(c.x.mode)}${c.x.date ? ' · ' + fmtDate(c.x.date, true) : ''}</div></span>
-          ${c.inRet ? '<span class="pill p-green">In Return</span>' : ''}
+          <input type="checkbox" name="pick" value="${i}" data-crdate="${esc(c.g.onwardDate || '')}" data-crmode="${esc(c.mode)}" data-crinret="${c.hasRet ? '1' : '0'}" ${!c.hasRet ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--wine)">
+          <span style="flex:1"><b>${esc(c.g.name)}</b>${c.g.count > 1 ? ` <span class="pill p-gold">×${c.g.count}</span>` : ''}
+            <div class="muted" style="font-size:11.5px">${esc(city(c.g.from))} · ${modeName(c.mode)}${c.g.onwardDate ? ' · ' + fmtDate(c.g.onwardDate, true) : ''}</div></span>
+          ${c.hasRet ? `<span class="pill p-green">${esc(c.g.returnMode)}${c.g.returnDate ? ' · ' + fmtDate(c.g.returnDate, true) : ''}</span>` : ''}
         </label>`).join('')}
       </div>
     </div>
     <div class="dr-foot">
       <button type="button" class="btn ghost" id="mCancel">${t('cancel')}</button>
-      <button type="submit" class="btn" id="crSubmit">Add Selected to Return</button>
+      <button type="submit" class="btn" id="crSubmit">Set Return Plan</button>
     </div></form>`;
   $('#drawerBg').classList.add('open');
   $('#drClose').onclick = $('#mCancel').onclick = closeDrawer;
   const updateBtn = () => {
     const n = document.querySelectorAll('#copyRetForm input[name="pick"]:checked').length;
-    $('#crSubmit').textContent = `Add ${n} Guest${n === 1 ? '' : 's'} to Return`;
+    $('#crSubmit').textContent = `Set Return for ${n} Guest${n === 1 ? '' : 's'}`;
   };
   updateBtn();
   $('#copyRetForm').addEventListener('change', updateBtn);
@@ -1692,6 +1858,7 @@ function openCopyReturnDrawer() {
       else if (pre === '2027-01-28') cb.checked = cb.dataset.crdate === '2027-01-28' && cb.dataset.crmode === 'train';
       else if (pre === '2027-01-30') cb.checked = cb.dataset.crdate === '2027-01-30' && cb.dataset.crmode === 'train';
       else if (pre === 'bus') cb.checked = cb.dataset.crmode === 'van' || cb.dataset.crmode === 'bus';
+      else if (pre === 'road') cb.checked = cb.dataset.crmode === 'road' || cb.dataset.crmode === 'car';
       else cb.checked = false;
     });
     updateBtn();
@@ -1704,54 +1871,36 @@ function openCopyReturnDrawer() {
     const retToChoice = String(fd.get('retTo') || 'auto').trim();
     const picks = fd.getAll('pick').map(Number);
     if (!picks.length) { toast('Select at least one guest'); return; }
-    let added = 0;
+    const updated = [];
     for (const idx of picks) {
       const c = candidates[idx]; if (!c) continue;
-      const toCity = retToChoice === 'auto' ? (c.x.from || 'Chennai') : retToChoice;
-      let dest = STATE.trips.find(x => x.direction === 'return' && x.mode === retMode && (x.date || '') === retDate && (x.to || '').toLowerCase() === toCity.toLowerCase());
-      if (!dest) {
-        dest = { id: `Return|${retMode}|${retDate}|Madurai|${toCity}`, tab: 'Return', title: 'Return', mode: retMode, direction: 'return', from: 'Madurai', to: toCity, date: retDate, fields: [], people: [] };
-        STATE.trips.push(dest);
-      }
-      if (dest.people.some(gp => normN(gp.name) === normN(c.p.name))) continue;
-      dest.people.push({
-        sl: String(dest.people.length + 1), name: c.p.name, count: c.p.count || 1,
-        age: c.p.age || '', gender: c.p.gender || '', berth: c.p.berth || '',
-        idType: c.p.idType || '', idDetails: c.p.idDetails || '', phone: c.p.phone || '',
-        vehicle: '', pnr: '', side: c.p.side || '', relation: c.p.relation || '',
-        priority: c.p.priority || '', stay: c.p.stay || '', room: c.p.room || '',
-        notes: '', companions: !!c.p.companions,
-      });
-      added++;
+      c.g.returnMode = MODE_SHEET_VAL[retMode] || retMode;
+      c.g.returnDate = retDate;
+      c.g.returnTo = retToChoice === 'auto' ? (c.g.from || 'Chennai') : retToChoice;
+      updated.push(c.g);
     }
-    const items = STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to })));
     closeDrawer();
-    commitEdit(`Added ${added} guest(s) to Return`, { module: 'return', items });
+    commitEdit(`Set return travel for ${updated.length} guest(s)`, { module: 'guest_batch_upsert', guests: updated });
   };
 }
 
-// Pillar 2: Stamp Train Name & PNR across an entire 6-person IRCTC booking group in 1 click
+// Stamp Train Name & PNR across an entire 6-person IRCTC booking group in 1 click
 function stampGroupPnr(tripId, grpIdx, trainVal, pnrVal) {
-  const tr = STATE.trips.find(x => x.id === tripId);
+  const tr = trips.find(x => x.id === tripId);
   if (!tr) return;
   const slice = tr.people.slice(grpIdx * 6, grpIdx * 6 + 6);
   if (!slice.length) return;
-  const tVal = String(trainVal || '').trim(), pVal = String(pnrVal || '').trim();
-  const combined = [tVal, pVal].filter(Boolean).join(' / ');
-  for (const p of slice) {
-    if (tr.direction === 'return') { p.vehicle = tVal; p.pnr = pVal; }
-    else { p.vehicle = ''; p.pnr = combined; }
-  }
-  const syncJob = tr.direction === 'return'
-    ? { module: 'return', items: STATE.trips.filter(x => x.direction === 'return').flatMap(x => x.people.map(gp => ({ ...gp, mode: x.mode, date: x.date || '', from: x.from, to: x.to }))) }
-    : { module: 'guest_batch_upsert', guests: slice.map(p => ({ prevName: p.name, guest: { ...p, tab: tr.tab, modeLabel: modeName(tr.mode), date: tr.date || '', from: tr.from || '' } })) };
-  commitEdit(`Stamped PNR for ${slice.length} passenger(s)`, syncJob);
+  const combined = [String(trainVal || '').trim(), String(pnrVal || '').trim()].filter(Boolean).join(' / ');
+  const field = tr.direction === 'return' ? 'returnPnr' : 'onwardPnr';
+  for (const g of slice) g[field] = combined;
+  commitEdit(`Stamped PNR for ${slice.length} passenger(s)`, { module: 'guest_batch_upsert', guests: slice });
 }
 
-// Pillar 3: Quick "+ Payment" Drawer for Vendors (auto-recalculates Balance, Status & Budget totals)
+// Quick "+ Payment" Drawer for Vendors — writes directly to the single Expenses ledger + updates Vendor status!
 function openVendorPaymentDrawer(idx) {
-  const v = M.vendors[idx];
+  const v = D.vendors[idx];
   if (!v) return;
+  const paidSoFar = vendorPaid(v), bal = vendorBalance(v);
   $('#drawerBox').innerHTML = `<form id="vPayForm" style="display:flex;flex-direction:column;height:100%">
     <div class="dr-head">
       <div>
@@ -1763,11 +1912,12 @@ function openVendorPaymentDrawer(idx) {
     <div class="dr-body">
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
         <div class="route-node" style="padding:10px"><div class="muted" style="font-size:11px">Quote</div><div style="font-weight:700;font-size:16px">${inr(v.quote)}</div></div>
-        <div class="route-node" style="padding:10px"><div class="muted" style="font-size:11px">Paid So Far</div><div style="font-weight:700;font-size:16px;color:var(--green)">${inr(v.advance)}</div></div>
-        <div class="route-node" style="padding:10px"><div class="muted" style="font-size:11px">Balance</div><div style="font-weight:700;font-size:16px;color:${v.balance ? 'var(--red)' : 'var(--green)'}">${inr(v.balance)}</div></div>
+        <div class="route-node" style="padding:10px"><div class="muted" style="font-size:11px">Paid So Far</div><div style="font-weight:700;font-size:16px;color:var(--green)">${inr(paidSoFar)}</div></div>
+        <div class="route-node" style="padding:10px"><div class="muted" style="font-size:11px">Balance</div><div style="font-weight:700;font-size:16px;color:${bal ? 'var(--red)' : 'var(--green)'}">${inr(bal)}</div></div>
       </div>
       <div class="m-grid" style="margin-top:0">
-        <div class="m-field full"><label>Amount Paid Now (INR) *</label><input type="number" name="amount" min="1" required value="${v.balance || ''}" placeholder="e.g. 25000"></div>
+        <div class="m-field full"><label>Amount Paid Now (INR) *</label><input type="number" name="amount" min="1" required value="${bal || ''}" placeholder="e.g. 25000"></div>
+        <div class="m-field full"><label>Payment Description</label><input name="item" value="${esc(paidSoFar ? `Balance / Installment — ${v.name}` : `Advance — ${v.name}`)}" placeholder="e.g. Hall advance"></div>
         <div class="m-field"><label>Paid By</label><input name="paidBy" list="orgNamesDL" value="${esc(localStorage.getItem('wp_author') || '')}" placeholder="e.g. Deepak / Murugavel"></div>
         <div class="m-field"><label>Payment Mode</label><select name="mode"><option value="UPI">UPI</option><option value="Bank Transfer">Bank Transfer</option><option value="Cash">Cash</option><option value="Card">Card</option></select></div>
         <div class="m-field"><label>Payment Date</label><input type="date" name="date" value="${istTodayISO()}"></div>
@@ -1789,15 +1939,12 @@ function openVendorPaymentDrawer(idx) {
     const mode = String(fd.get('mode') || 'UPI').trim();
     const date = String(fd.get('date') || istTodayISO()).trim();
     const ref = String(fd.get('ref') || '').trim();
+    const item = String(fd.get('item') || '').trim() || `Payment — ${v.name}`;
     if (paidBy) localStorage.setItem('wp_author', paidBy);
-    v.advance = Number(v.advance || 0) + amt;
-    v.balance = Math.max(0, Number(v.quote || 0) - v.advance);
-    if (v.quote > 0 && v.balance === 0) v.status = 'Fully Paid';
-    else if (v.advance > 0 && !/fully paid/i.test(v.status)) v.status = 'Advance Paid';
-    const tag = `[${fmtDate(date, true)} · ${inr(amt)}${paidBy ? ' by ' + paidBy : ''} via ${mode}${ref ? ' · ' + ref : ''}]`;
-    v.notes = v.notes ? `${v.notes} ${tag}` : tag;
+    D.expenses.push({ date, category: v.category || 'Misc', vendor: v.name, item, estimated: 0, paid: amt, paidBy, mode, notes: ref });
+    syncVendorStatusFor(v.name);
     closeDrawer();
-    commitEdit(`Recorded ${inr(amt)} payment to ${v.name}`, { module: 'vendors', items: M.vendors });
+    commitEdit(`Recorded ${inr(amt)} payment to ${v.name}`, { module: 'multi', tables: { vendors: D.vendors, expenses: D.expenses } });
   };
 }
 const openGuestModal = openGuestDrawer;
@@ -1805,8 +1952,10 @@ const closeDrawer = () => $('#drawerBg').classList.remove('open');
 const closeModal = () => $('#modalBg').classList.remove('open');
 
 function copyTabTSV(mod) {
-  const sc = SCHEMAS[mod];
-  const rows = (M[mod] || []).map(item => sc.tsvCols.map(k => {
+  const tbl = SCHEMAS[mod]?.table || mod;
+  const cols = TABLE_COLS[tbl];
+  if (!cols) return;
+  const rows = (D[tbl] || []).map(item => cols.map(k => {
     const v = item[k];
     return typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v ?? '').replace(/\t|\r?\n/g, ' ');
   }).join('\t'));
@@ -1872,22 +2021,23 @@ function renderOverview() {
   const allG = guestRows();
   const readyPct = allG.length ? Math.round((allG.filter(r => !r.missing).length / allG.length) * 100) : 100;
   const urgent = computeIssues().filter(i => i.sev === 'high').length;
-  const bookedRooms = M.rooms.filter(r => /booked|checked/i.test(r.status)).length;
-  const doneTasks = M.checklist.filter(c => /done/i.test(c.status)).length;
-  const taskPct = M.checklist.length ? Math.round((doneTasks / M.checklist.length) * 100) : 0;
-  const budgetPaid = M.budget.reduce((s, b) => s + Number(b.paid || 0), 0) + M.vendors.reduce((s, v) => s + Number(v.advance || 0), 0);
+  const bookedRooms = D.rooms.filter(r => /booked|checked/i.test(r.status)).length;
+  const tks = tasksList();
+  const doneTasks = tks.filter(o => /done/i.test(o.tk.status)).length;
+  const taskPct = tks.length ? Math.round((doneTasks / tks.length) * 100) : 0;
+  const budgetPaid = (D.expenses || []).reduce((s, b) => s + Number(b.paid || 0), 0);
 
   h += `<div class="grid">
     ${kpiCard(totalOnward, t('total_people'), IC.guests, '', 'guests')}
     ${kpiCard(`${readyPct}%`, t('g_ready'), IC.checks, readyPct === 100 ? 'green' : '', 'guests', readyPct)}
-    ${kpiCard(`${bookedRooms}/${M.rooms.length}`, t('rooms_booked'), IC.rooms, '', 'rooms')}
+    ${kpiCard(`${bookedRooms}/${D.rooms.length}`, t('rooms_booked'), IC.rooms, '', 'rooms')}
     ${kpiCard(budgetPaid ? inr(budgetPaid) : '₹0', t('budget_paid'), IC.budget, '', 'budget')}
-    ${kpiCard(`${doneTasks}/${M.checklist.length}`, t('tasks_done'), IC.checklist, 'green', 'checklist', taskPct)}
+    ${kpiCard(`${doneTasks}/${tks.length}`, t('tasks_done'), IC.checklist, 'green', 'checklist', taskPct)}
     ${kpiCard(urgent, t('urgent_items'), IC.checks, urgent ? 'red' : 'green', 'checks')}
   </div>`;
 
   // Pinned Notes on Overview
-  const pinnedNotes = (M.notes || []).filter(n => n.pinned && !/resolved/i.test(n.status));
+  const pinnedNotes = (D.notes || []).filter(n => n.pinned && !/resolved/i.test(n.status));
   if (pinnedNotes.length) {
     h += `<div class="card"><div class="card-title"><h3>${IC.pin}<span>${t('pinned_notes')}</span></h3><button class="btn ghost sm" data-go="notes">${t('nav_notes')} →</button></div>`;
     for (const n of pinnedNotes) {
@@ -1954,7 +2104,7 @@ function renderOverview() {
     <div class="muted" style="margin-bottom:8px">${t('deadline_note', { d: BASE_DATA.config.irctcAdvanceDays || 60 })}</div>
     ${dl.length ? dl.map(({ x, ir }) => `<div class="deadline">
       <div class="d">${fmtDate(ir.openDate)}</div>
-      <div class="m"><b>${fmtDate(x.date, true)}</b> · ${esc(city(x.from))} → ${esc(city(x.to))}<div class="muted">${peopleLabel(x.people.length)} · ${pnrLabel(ir.pnrs)}</div></div>
+      <div class="m"><b>${fmtDate(x.date, true)}</b> · ${esc(city(x.from))} → ${esc(city(x.to))}<div class="muted">${peopleLabel(heads(x))} · ${pnrLabel(ir.pnrs)}</div></div>
       <span class="pill ${ir.cls}">${esc(ir.status)}</span>
     </div>`).join('') : '<div class="muted">No upcoming train booking deadlines.</div>'}
   </div></div>`;
@@ -1963,11 +2113,12 @@ function renderOverview() {
   if ($('#guideBox')) $('#guideBox').addEventListener('toggle', e => { showGuide = e.target.open; localStorage.setItem('wp_guide', showGuide ? '1' : '0'); });
 }
 
-// ---------- 2. Events ----------
+// ---------- 2. Events (Ceremonies from Events tab) ----------
 function renderEvents() {
   let h = secHead('sub_events', 'events', 'add_event');
-  if (!M.events.length) { $('#sec-events').innerHTML = h + emptyCard(IC.events, 'events_empty_title', 'events_empty_body', 'events', 'add_event'); return; }
-  const indexed = M.events.map((ev, idx) => ({ ev, idx })).sort((a, b) => cmpDate(a.ev.date, b.ev.date));
+  const listAll = ceremoniesList();
+  if (!listAll.length) { $('#sec-events').innerHTML = h + emptyCard(IC.events, 'events_empty_title', 'events_empty_body', 'events', 'add_event'); return; }
+  const indexed = listAll.slice().sort((a, b) => cmpDate(a.ev.date, b.ev.date));
   const byDate = new Map();
   indexed.forEach(o => { const k = o.ev.date || 'undated'; if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(o); });
   for (const [d, list] of byDate.entries()) {
@@ -1983,7 +2134,7 @@ function renderEvents() {
           <button class="ic-btn" data-edit="events:${idx}">${IC.edit}</button>
           <button class="ic-btn del" data-del="events:${idx}">${IC.trash}</button>
         </span></div>
-        <div class="muted" style="margin-top:4px">${[ev.location, ev.dressCode, ev.coordinator].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="muted" style="margin-top:4px">${[ev.location, ev.detail, ev.coordinator].filter(Boolean).map(esc).join(' · ')}</div>
         ${ev.notes ? `<div style="font-size:13px;margin-top:4px;color:var(--ink-2)">${esc(ev.notes)}</div>` : ''}</div>`;
     }
     h += `</div></div>`;
@@ -1991,9 +2142,10 @@ function renderEvents() {
   $('#sec-events').innerHTML = h;
 }
 
-// ---------- 3. Travel (Boarding-Pass Cards + Group PNR Stamping + Bus Pickups + Copy to Return) ----------
+// ---------- 3. Travel (Boarding-Pass Cards Derived Live from Guests + Group PNR Stamping + Bulk Return Planner) ----------
 function tripCard(x) {
   const n = heads(x), ir = irctc(x), isTrain = x.mode === 'train';
+  const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
   const groups = isTrain ? chunk(x.people, 6) : [x.people];
   let h = `<div class="card trip" data-id="${esc(x.id)}">
     <div class="trip-banner">
@@ -2010,9 +2162,10 @@ function tripCard(x) {
     </div>`;
 
   if (isTrain) {
-    h += `<div class="pnr-pills">${groups.map((g, i) => {
-      const booked = g.every(p => p.pnr || p.vehicle);
-      return `<span class="pnr-slot" style="${booked ? 'background:var(--green-soft);color:var(--green);border-color:#B5DFC0' : ''}">PNR ${i + 1}: <b>${g.length}/6</b>${booked ? ' ✓' : ''}</span>`;
+    h += `<div class="pnr-pills">${groups.map((grp, i) => {
+      const grpHeads = grp.reduce((s, p) => s + Number(p.count || 1), 0);
+      const booked = grp.every(p => p[pnrField]);
+      return `<span class="pnr-slot" style="${booked ? 'background:var(--green-soft);color:var(--green);border-color:#B5DFC0' : ''}">PNR ${i + 1}: <b>${grpHeads}/6</b>${booked ? ' ✓' : ''}</span>`;
     }).join('')}
       ${ir ? `<span class="muted" style="align-self:center;margin-left:4px">${t('opens_on')}: ${fmtDate(ir.openDate)}</span>` : ''}</div>`;
   } else {
@@ -2020,40 +2173,41 @@ function tripCard(x) {
     h += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${esc(vehicle(n))}</b></span><span class="muted">${n} / ${cap} seats</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
     const stops = pickupBreakdown(x);
-    if (stops.length > 1 || (stops.length === 1 && stops[0][0] !== 'Chennai / Main')) {
+    if (stops.length > 1 || (stops.length === 1 && !/\/ Main$/.test(stops[0][0]))) {
       h += `<div class="pickup-strip">${stops.map(([stop, cnt]) => `<span class="pickup-pill">${esc(stop)}: <b>${cnt}</b></span>`).join('')}</div>`;
     }
   }
 
   const berthOpts = ['Lower','Middle','Upper','Side Lower','Side Upper','No Preference'];
-  groups.forEach((g, i) => {
+  groups.forEach((grp, i) => {
     if (isTrain) {
-      const samplePnr = g.find(p => p.pnr || p.vehicle);
-      const preTrain = samplePnr?.vehicle || '';
-      const prePnr = samplePnr?.pnr || '';
-      h += `<div class="grp">${t('group', { n: i + 1 })} · ${peopleLabel(g.length)}</div>
+      const sample = grp.find(p => p[pnrField])?.[pnrField] || '';
+      const parts = sample.includes(' / ') ? sample.split(' / ') : ['', sample];
+      const preTrain = parts[0] || '', prePnr = parts.slice(1).join(' / ') || '';
+      const grpHeads = grp.reduce((s, p) => s + Number(p.count || 1), 0);
+      h += `<div class="grp">${t('group', { n: i + 1 })} · ${peopleLabel(grpHeads)}</div>
       <div class="pnr-bar" data-pnrgrp="${esc(x.id)}|${i}">
         <input type="text" data-pnr-train value="${esc(preTrain)}" placeholder="Train (e.g. 12637 Pandian)">
         <input type="text" data-pnr-code value="${esc(prePnr)}" placeholder="PNR / Coach-Seat">
-        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${i}">Apply to Group (${g.length})</button>
+        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${i}">Apply to Group (${grp.length})</button>
       </div>`;
     }
     h += `<div class="tbl"><table><thead><tr><th>#</th><th>${t('col_name')}</th>` +
       (isTrain ? `<th>${t('col_age')}</th><th>${t('col_gender')}</th><th>${t('col_berth')}</th><th>${t('col_pnr')}</th>` : `<th class="num">${t('col_count')}</th><th>${t('col_age')}</th><th>${t('col_id')}</th>`) +
       `<th></th></tr></thead><tbody>`;
-    g.forEach(p => {
-      const pi = x.people.indexOf(p), gid = `${x.id}|${p.sl || pi}|${p.name}`;
-      const pnrDisp = [p.vehicle, p.pnr].filter(Boolean).join(' / ');
-      h += `<tr><td class="muted">${esc(p.sl)}</td><td><b>${esc(p.name)}</b>${p.notes ? `<div class="muted" style="font-size:11.5px">${esc(p.notes)}</div>` : ''}</td>` +
+    grp.forEach((p, j) => {
+      const seq = isTrain ? (i * 6 + j + 1) : (j + 1);
+      const pnrDisp = p[pnrField] || '';
+      h += `<tr><td class="muted">${seq}</td><td><b>${esc(p.name)}</b>${p.count > 1 && isTrain ? ` <span class="pill p-gold">×${p.count}</span>` : ''}${p.notes ? `<div class="muted" style="font-size:11.5px">${esc(p.notes)}</div>` : ''}</td>` +
         (isTrain
-          ? `<td><input class="cell-in ${!p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(gid)}"></td>
-             <td>${inlineSelect(!p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], p.gender || '')}</td>
-             <td>${inlineSelect('p-grey', `data-gsel-f="berth" data-gid="${esc(gid)}"`, berthOpts, p.berth || '')}</td>
-             <td><input class="cell-in" style="width:138px" type="text" placeholder="Train / PNR" value="${esc(pnrDisp)}" data-gin="pnr" data-gid="${esc(gid)}"></td>`
+          ? `<td><input class="cell-in ${!p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(p.id)}"></td>
+             <td>${inlineSelect(!p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(p.id)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], p.gender || '')}</td>
+             <td>${inlineSelect('p-grey', `data-gsel-f="berth" data-gid="${esc(p.id)}"`, berthOpts, p.berth || '')}</td>
+             <td><input class="cell-in" style="width:138px" type="text" placeholder="Train / PNR" value="${esc(pnrDisp)}" data-gin="${pnrField}" data-gid="${esc(p.id)}"></td>`
           : `<td class="num"><b>${p.count}</b></td>
-             <td><input class="cell-in" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(gid)}"></td>
+             <td><input class="cell-in" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(p.id)}"></td>
              <td>${cellOpt([p.idType, p.idDetails].filter(Boolean).join(': '))}</td>`) +
-        `<td class="num"><button class="ic-btn" data-gedit="${esc(gid)}">${IC.edit}</button></td></tr>`;
+        `<td class="num"><button class="ic-btn" data-gedit="${esc(p.id)}">${IC.edit}</button></td></tr>`;
     });
     h += `</tbody></table></div>`;
   });
@@ -2068,12 +2222,14 @@ function tripCard(x) {
 
 function tripText(x) {
   const isTrain = x.mode === 'train';
+  const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
   const lines = [`${modeName(x.mode)} · ${city(x.from)} → ${city(x.to)}`, fmtDate(x.date), peopleLabel(heads(x)), ''];
-  (isTrain ? chunk(x.people, 6) : [x.people]).forEach((g, i) => {
+  (isTrain ? chunk(x.people, 6) : [x.people]).forEach((grp, i) => {
     if (isTrain) lines.push(`— ${t('group', { n: i + 1 })} —`);
-    g.forEach((p, j) => {
-      const extra = [p.age, p.gender, [p.vehicle, p.pnr].filter(Boolean).join(' / ')].filter(Boolean).join(', ');
-      lines.push(`${isTrain ? j + 1 : (p.sl || j + 1)}. ${p.name}${extra ? ` (${extra})` : ''}${!isTrain && p.count > 1 && !p.companions ? ` ×${p.count}` : ''}`);
+    grp.forEach((p, j) => {
+      const extra = [p.age, p.gender, p[pnrField]].filter(Boolean).join(', ');
+      const hasPlus = /\+\s*\d+/.test(p.name || '');
+      lines.push(`${j + 1}. ${p.name}${extra ? ` (${extra})` : ''}${p.count > 1 && !hasPlus ? ` ×${p.count}` : ''}`);
     });
     lines.push('');
   });
@@ -2098,14 +2254,14 @@ function renderTravel() {
       </select>` : ''}
     </div>
     <div class="acts">
-      ${travelDir === 'return' ? `<button class="btn gold sm" data-copyret="1">${IC.copy}<span>Copy from Onward</span></button>` : ''}
+      ${travelDir === 'return' ? `<button class="btn gold sm" data-copyret="1">${IC.copy}<span>Plan Return (Bulk)</span></button>` : ''}
       <button class="btn sm" data-add="guest:${travelDir}">${IC.plus}<span>${t('add_guest')}</span></button>
     </div>
   </div>`;
   if (!list.length) {
     $('#sec-travel').innerHTML = h + `<div class="card empty"><div class="empty-ic">${IC.travel}</div><h3>${t('return_empty_title')}</h3><p class="muted">${esc(t('return_empty_body', { n: totalOnward }))}</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        ${travelDir === 'return' ? `<button class="btn gold" data-copyret="1">${IC.copy}<span>Copy Onward Guests → Return</span></button>` : ''}
+        ${travelDir === 'return' ? `<button class="btn gold" data-copyret="1">${IC.copy}<span>Plan Return Travel (Bulk)</span></button>` : ''}
         <button class="btn" data-add="guest:${travelDir}">${IC.plus}<span>${t('add_guest')}</span></button>
       </div></div>`;
     return;
@@ -2115,27 +2271,27 @@ function renderTravel() {
   if ($('#travelDateDD')) $('#travelDateDD').onchange = e => { travelFilter = e.target.value; renderTravel(); };
 }
 
-// ---------- 4. Rooms (Interactive 2-Column Allocation Board <-> Master Guest Directory) ----------
+// ---------- 4. Rooms (Interactive 2-Column Allocation Board <-> Single Guests Table) ----------
 function renderRooms() {
   let h = secHead('sub_rooms', 'rooms', 'add_room');
   const allG = guestRows();
-  const needRoomList = allG.filter(g => g.p.stay === 'Needs Room').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.p.name.localeCompare(b.p.name));
-  const unsetOutstation = allG.filter(g => !g.p.stay && !g.p.room && g.x.mode !== 'local').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.p.name.localeCompare(b.p.name));
-  const otherUnassigned = allG.filter(g => !g.p.room && g.p.stay !== 'Needs Room' && g.p.stay !== 'Not Staying').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.p.name.localeCompare(b.p.name));
-  const needRoomHeads = needRoomList.reduce((s, g) => s + Number(g.p.count || 1), 0);
-  const totalBeds = M.rooms.reduce((s, r) => s + Number(r.beds || 0), 0);
-  const assignedHeads = M.rooms.reduce((s, r) => s + (roomOccupants(r).pax || Number(r.guestsCount || 0)), 0);
+  const needRoomList = allG.filter(r => r.g.stay === 'Needs Room').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.g.name.localeCompare(b.g.name));
+  const unsetOutstation = allG.filter(r => !r.g.stay && !r.g.room && r.mode !== 'local').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.g.name.localeCompare(b.g.name));
+  const otherUnassigned = allG.filter(r => !r.g.room && r.g.stay !== 'Needs Room' && r.g.stay !== 'Not Staying').sort((a, b) => (b.elder ? 1 : 0) - (a.elder ? 1 : 0) || a.g.name.localeCompare(b.g.name));
+  const needRoomHeads = needRoomList.reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const totalBeds = D.rooms.reduce((s, r) => s + Number(r.beds || 0), 0);
+  const assignedHeads = D.rooms.reduce((s, r) => s + roomOccupants(r).pax, 0);
 
   h += `<div class="grid">
-    ${kpiCard(M.rooms.length, t('nav_rooms'), IC.rooms)}
+    ${kpiCard(D.rooms.length, t('nav_rooms'), IC.rooms)}
     ${kpiCard(totalBeds, 'Total Beds', IC.rooms)}
     ${kpiCard(assignedHeads, 'Guests Placed', IC.guests, 'green')}
     ${kpiCard(needRoomHeads, t('g_needs_room'), IC.checks, needRoomHeads ? 'red' : 'green')}
   </div>`;
 
-  const hotels = [...new Set(M.rooms.map(r => r.hotel || 'Other'))];
-  const indexed = M.rooms.map((r, idx) => ({ r, idx })).filter(({ r }) => (roomHotel === 'all' || (r.hotel || 'Other') === roomHotel) && (!roomElderOnly || r.elderFriendly));
-  if (M.rooms.length) {
+  const hotels = [...new Set(D.rooms.map(r => r.hotel || 'Other'))];
+  const indexed = D.rooms.map((r, idx) => ({ r, idx })).filter(({ r }) => (roomHotel === 'all' || (r.hotel || 'Other') === roomHotel) && (!roomElderOnly || r.elderFriendly));
+  if (D.rooms.length) {
     h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <select class="dd ${roomHotel !== 'all' ? 'active' : ''}" id="roomHotelDD">
         <option value="all">${t('col_hotel')}: ${t('all')}</option>
@@ -2145,9 +2301,8 @@ function renderRooms() {
     </div>`;
   }
 
-  // Left: Room Cards
   let leftHtml = '';
-  if (!M.rooms.length) {
+  if (!D.rooms.length) {
     leftHtml = emptyCard(IC.rooms, 'rooms_empty_title', 'rooms_empty_body', 'rooms', 'add_room');
   } else if (!indexed.length) {
     leftHtml = `<div class="card empty muted">No rooms match the selected hotel / elder-friendly filter.</div>`;
@@ -2157,7 +2312,7 @@ function renderRooms() {
       const beds = Number(r.beds || 0);
       const pct = beds > 0 ? Math.min(100, Math.round((occ.pax / beds) * 100)) : 0;
       const barStyle = occ.overCap ? 'background:var(--red)' : (beds > 0 && occ.pax >= beds ? 'background:var(--green)' : '');
-      const assignOpt = g => `<option value="${esc(g.gid)}">${esc(g.p.name)} (×${g.p.count}${g.elder ? ', 60+' : ''})</option>`;
+      const assignOpt = gr => `<option value="${esc(gr.gid)}">${esc(gr.g.name)} (×${gr.g.count}${gr.elder ? ', 60+' : ''})</option>`;
       return `<div class="room-card ${occ.overCap || occ.elderWarn ? 'warn' : ''}">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
           <div>
@@ -2192,8 +2347,8 @@ function renderRooms() {
 
         <div class="room-occ">
           ${occ.list.length
-            ? occ.list.map(g => `<span class="g-chip"><span class="gn" data-gedit="${esc(g.gid)}">${esc(g.p.name)}${g.p.count > 1 ? ` ×${g.p.count}` : ''}${g.elder ? ' · 60+' : ''}</span><button type="button" class="gx" title="Unassign" data-runassign="${esc(g.gid)}">×</button></span>`).join('')
-            : (r.assignedTo ? `<span class="muted" style="font-size:12.5px">Note: ${esc(r.assignedTo)}</span>` : `<span class="muted" style="font-size:12px">Empty — assign guests below</span>`)}
+            ? occ.list.map(gr => `<span class="g-chip"><span class="gn" data-gedit="${esc(gr.gid)}">${esc(gr.g.name)}${gr.g.count > 1 ? ` ×${gr.g.count}` : ''}${gr.elder ? ' · 60+' : ''}</span><button type="button" class="gx" title="Unassign" data-runassign="${esc(gr.gid)}">×</button></span>`).join('')
+            : `<span class="muted" style="font-size:12px">Empty — assign guests below</span>`}
         </div>
 
         <div style="display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid var(--line-soft)">
@@ -2208,23 +2363,22 @@ function renderRooms() {
     }).join('') + `</div>`;
   }
 
-  // Right: Unassigned / Needs-Room Sidebar
   const queue = [...needRoomList, ...unsetOutstation];
   const rightHtml = `<div class="unassigned-box">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
       <h3 style="margin:0;font-size:17px">Unassigned Guests</h3>
-      <span class="pill ${needRoomList.length ? 'p-red' : 'p-grey'}">${queue.reduce((s, g) => s + Number(g.p.count || 1), 0)} pax</span>
+      <span class="pill ${needRoomList.length ? 'p-red' : 'p-grey'}">${queue.reduce((s, gr) => s + Number(gr.g.count || 1), 0)} pax</span>
     </div>
     <div class="muted" style="font-size:12px;margin-bottom:10px">${needRoomList.length ? `${needRoomList.length} marked Needs Room` : 'Outstation guests without a room yet'} · Elders (60+) shown first.</div>
-    ${queue.length ? queue.map(g => `<div class="ua-row">
+    ${queue.length ? queue.map(gr => `<div class="ua-row">
       <div style="flex:1;min-width:0">
-        <div style="font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-gedit="${esc(g.gid)}">${esc(g.p.name)}${g.p.count > 1 ? ` <span class="muted">×${g.p.count}</span>` : ''}</div>
+        <div style="font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-gedit="${esc(gr.gid)}">${esc(gr.g.name)}${gr.g.count > 1 ? ` <span class="muted">×${gr.g.count}</span>` : ''}</div>
         <div class="muted" style="font-size:11.5px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-          ${g.elder ? '<span class="pill p-amber" style="padding:1px 6px;font-size:10px">60+</span>' : ''}
-          <span>${esc(city(g.x.from))}${g.x.date ? ' · ' + fmtDate(g.x.date, true) : ''}</span>
+          ${gr.elder ? '<span class="pill p-amber" style="padding:1px 6px;font-size:10px">60+</span>' : ''}
+          <span>${esc(city(gr.g.from))}${gr.g.onwardDate ? ' · ' + fmtDate(gr.g.onwardDate, true) : ''}</span>
         </div>
       </div>
-      <div style="flex:none;max-width:142px">${stayRoomSelectHTML(g, 'style="max-width:142px"')}</div>
+      <div style="flex:none;max-width:142px">${stayRoomSelectHTML(gr, 'style="max-width:142px"')}</div>
     </div>`).join('') : `<div class="muted" style="padding:16px 0;text-align:center">All outstation guests have rooms or own stay set!</div>`}
   </div>`;
 
@@ -2233,68 +2387,71 @@ function renderRooms() {
   if ($('#roomHotelDD')) $('#roomHotelDD').onchange = e => { roomHotel = e.target.value; renderRooms(); };
 }
 
-// ---------- 5. Catering (Arrival-Aware + Visual Panthi Batches + Starter List) ----------
+// ---------- 5. Catering (Meals from unified Events tab · Type = Meal) ----------
 function renderCatering() {
-  let h = secHead('sub_catering', 'catering', 'add_meal');
-  if (!M.catering.length) { $('#sec-catering').innerHTML = h + emptyCard(IC.catering, 'catering_empty_title', 'catering_empty_body', 'catering', 'add_meal', null, 'catering'); return; }
+  let h = secHead('sub_catering', 'meals', 'add_meal');
+  const meals = mealsList();
+  if (!meals.length) { $('#sec-catering').innerHTML = h + emptyCard(IC.catering, 'catering_empty_title', 'catering_empty_body', 'meals', 'add_meal', null, 'meals'); return; }
   h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_date')}</th><th>${t('col_meal')}</th><th>${t('col_time')}</th><th class="num">${t('col_expected')}</th><th class="num">${t('col_panthi')}</th><th>${t('col_menu')}</th><th>${t('col_status')}</th><th></th></tr></thead><tbody>`;
-  M.catering.forEach((c, idx) => {
+  meals.forEach(({ ev: c, idx }) => {
     const batches = c.expected && c.panthiCapacity ? Math.ceil(c.expected / c.panthiCapacity) : 0;
     const inTown = arrivedByDate(c.date);
     const underCatering = c.expected > 0 && inTown > c.expected;
     const tiles = batches ? Array.from({ length: Math.min(batches, 8) }, (_, b) => `<span class="panthi-box">B${b + 1}</span>`).join('') + (batches > 8 ? `<span class="panthi-box">+${batches - 8}</span>` : '') : '';
-    h += `<tr><td>${c.date ? fmtDate(c.date, true) : '–'}</td><td><b>${esc(c.meal)}</b>${c.coordinator ? `<div class="muted">${esc(c.coordinator)}</div>` : ''}</td>
+    h += `<tr><td>${c.date ? fmtDate(c.date, true) : '–'}</td><td><b>${esc(c.nameEn || c.nameTa)}</b>${c.coordinator ? `<div class="muted">${esc(c.coordinator)}</div>` : ''}</td>
       <td>${esc(c.time || '–')}</td>
       <td class="num"><b>${c.expected || '–'}</b><div class="${underCatering ? 'miss' : 'muted'}" style="font-size:11px;font-style:normal">${inTown} outstation in Madurai</div></td>
       <td class="num">${batches ? `<div class="panthi-grid">${tiles}</div><div class="muted" style="margin-top:3px">${t('batches', { n: batches })} · ${c.panthiCapacity}/batch</div>` : '–'}</td>
-      <td>${esc(c.menu || '–')}${c.dietary ? `<div class="muted">${esc(c.dietary)}</div>` : ''}</td>
-      <td>${inlineSelect(statusCls(c.status), `data-modsel="catering:${idx}:status"`, STATUS_CYCLE.catering, c.status, null)}</td>
-      <td class="num"><button class="ic-btn" data-edit="catering:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="catering:${idx}">${IC.trash}</button></td></tr>`;
+      <td>${esc(c.detail || '–')}${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ''}</td>
+      <td>${inlineSelect(statusCls(c.status), `data-modsel="events:${idx}:status"`, STATUS_CYCLE.meals, c.status, null)}</td>
+      <td class="num"><button class="ic-btn" data-edit="meals:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="events:${idx}">${IC.trash}</button></td></tr>`;
   });
   h += `</tbody></table></div></div>`;
   $('#sec-catering').innerHTML = h;
 }
 
-// ---------- 6. Supplies ----------
+// ---------- 6. Supplies (Purchases from unified Tasks tab · Kind = Purchase) ----------
 function renderSupplies() {
   let h = secHead('sub_supplies', 'supplies', 'add_supply');
-  if (!M.supplies.length) { $('#sec-supplies').innerHTML = h + emptyCard(IC.supplies, 'supplies_empty_title', 'supplies_empty_body', 'supplies', 'add_supply', null, 'supplies'); return; }
-  const cats = [...new Set(M.supplies.map(s => s.category))];
-  const indexed = M.supplies.map((s, idx) => ({ s, idx })).filter(o => supplyCat === 'all' || o.s.category === supplyCat);
+  const allSup = suppliesList();
+  if (!allSup.length) { $('#sec-supplies').innerHTML = h + emptyCard(IC.supplies, 'supplies_empty_title', 'supplies_empty_body', 'supplies', 'add_supply', null, 'supplies'); return; }
+  const cats = [...new Set(allSup.map(o => o.tk.category))];
+  const indexed = allSup.filter(o => supplyCat === 'all' || o.tk.category === supplyCat);
   h += `<div style="margin-bottom:12px"><select class="dd ${supplyCat !== 'all' ? 'active' : ''}" id="supplyCatDD">
-    <option value="all">${t('col_cat')}: ${t('all')} (${M.supplies.length})</option>
+    <option value="all">${t('col_cat')}: ${t('all')} (${allSup.length})</option>
     ${cats.map(c => `<option value="${esc(c)}" ${supplyCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
   </select></div>`;
   h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_cat')}</th><th>${t('col_item')}</th><th>${t('col_qty')}</th><th>${t('col_from')}</th><th>${t('col_owner')}</th><th>${t('col_status')}</th><th></th></tr></thead><tbody>`;
-  for (const { s, idx } of indexed) {
+  for (const { tk: s, idx } of indexed) {
     h += `<tr><td><span class="pill p-grey">${esc(s.category)}</span></td><td><b>${esc(s.item)}</b>${s.notes ? `<div class="muted">${esc(s.notes)}</div>` : ''}</td>
-      <td>${esc(s.quantity || '–')}</td><td>${esc(s.bringFrom)}</td><td>${esc(s.assignedTo || '–')}</td>
-      <td>${inlineSelect(statusCls(s.status), `data-modsel="supplies:${idx}:status"`, STATUS_CYCLE.supplies, s.status, null)}</td>
-      <td class="num"><button class="ic-btn" data-edit="supplies:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="supplies:${idx}">${IC.trash}</button></td></tr>`;
+      <td>${esc(s.quantity || '–')}</td><td>${esc(s.source || '–')}</td><td>${esc(s.owner || '–')}</td>
+      <td>${inlineSelect(statusCls(s.status), `data-modsel="tasks:${idx}:status"`, STATUS_CYCLE.supplies, s.status, null)}</td>
+      <td class="num"><button class="ic-btn" data-edit="supplies:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="tasks:${idx}">${IC.trash}</button></td></tr>`;
   }
   h += `</tbody></table></div></div>`;
   $('#sec-supplies').innerHTML = h;
   $('#supplyCatDD').onchange = e => { supplyCat = e.target.value; renderSupplies(); };
 }
 
-// ---------- 7. Vendors (with 1-Click + Payment Drawer -> Auto-linked to Budget) ----------
+// ---------- 7. Vendors (Paid & Balance computed live from Expenses ledger) ----------
 function renderVendors() {
   let h = secHead('sub_vendors', 'vendors', 'add_vendor');
-  if (!M.vendors.length) { $('#sec-vendors').innerHTML = h + emptyCard(IC.vendors, 'vendors_empty_title', 'vendors_empty_body', 'vendors', 'add_vendor'); return; }
-  const cats = [...new Set(M.vendors.map(v => v.category))];
-  const indexed = M.vendors.map((v, idx) => ({ v, idx })).filter(o => vendorCat === 'all' || o.v.category === vendorCat);
+  if (!D.vendors.length) { $('#sec-vendors').innerHTML = h + emptyCard(IC.vendors, 'vendors_empty_title', 'vendors_empty_body', 'vendors', 'add_vendor'); return; }
+  const cats = [...new Set(D.vendors.map(v => v.category))];
+  const indexed = D.vendors.map((v, idx) => ({ v, idx, paid: vendorPaid(v), bal: vendorBalance(v) }))
+    .filter(o => vendorCat === 'all' || o.v.category === vendorCat);
   const totQuote = indexed.reduce((s, o) => s + Number(o.v.quote || 0), 0);
-  const totAdv = indexed.reduce((s, o) => s + Number(o.v.advance || 0), 0);
-  const totBal = indexed.reduce((s, o) => s + Number(o.v.balance || 0), 0);
-  h += `<div class="grid">${kpiCard(inr(totQuote), t('quote'), IC.budget)}${kpiCard(inr(totAdv), t('advance'), IC.checklist, 'green')}${kpiCard(inr(totBal), t('balance'), IC.checks, totBal ? 'red' : 'green')}</div>`;
+  const totPaid = indexed.reduce((s, o) => s + o.paid, 0);
+  const totBal = indexed.reduce((s, o) => s + o.bal, 0);
+  h += `<div class="grid">${kpiCard(inr(totQuote), t('quote'), IC.budget)}${kpiCard(inr(totPaid), t('col_paid'), IC.checklist, 'green')}${kpiCard(inr(totBal), t('balance'), IC.checks, totBal ? 'red' : 'green')}</div>`;
   h += `<div style="margin-bottom:12px"><select class="dd ${vendorCat !== 'all' ? 'active' : ''}" id="vendorCatDD">
-    <option value="all">${t('col_cat')}: ${t('all')} (${M.vendors.length})</option>
+    <option value="all">${t('col_cat')}: ${t('all')} (${D.vendors.length})</option>
     ${cats.map(c => `<option value="${esc(c)}" ${vendorCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
   </select></div>`;
-  h += `<div class="card">` + indexed.map(({ v, idx }) => `<div class="v-card"><div style="flex:1;min-width:200px">
+  h += `<div class="card">` + indexed.map(({ v, idx, paid, bal }) => `<div class="v-card"><div style="flex:1;min-width:200px">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill p-gold">${esc(v.category)}</span><b>${esc(v.name)}</b>${inlineSelect(statusCls(v.status), `data-modsel="vendors:${idx}:status"`, STATUS_CYCLE.vendors, v.status, null)}</div>
     <div class="muted" style="margin-top:4px">${[v.contact, v.phone, v.dueDate && t('due') + ': ' + fmtDate(v.dueDate, true)].filter(Boolean).map(esc).join(' · ')}</div>
-    <div style="font-size:13px;margin-top:5px">${t('quote')}: <b>${inr(v.quote)}</b> · ${t('advance')}: ${inr(v.advance)} · ${t('balance')}: <b style="color:${v.balance ? 'var(--red)' : 'var(--green)'}">${inr(v.balance)}</b></div>
+    <div style="font-size:13px;margin-top:5px">${t('quote')}: <b>${inr(v.quote)}</b> · ${t('col_paid')}: <span style="color:var(--green);font-weight:600">${inr(paid)}</span> · ${t('balance')}: <b style="color:${bal ? 'var(--red)' : 'var(--green)'}">${inr(bal)}</b></div>
     ${v.notes ? `<div class="muted" style="margin-top:3px">${esc(v.notes)}</div>` : ''}</div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <button class="btn gold sm" data-vpay="${idx}">${IC.plus}<span>Payment</span></button>
@@ -2305,67 +2462,51 @@ function renderVendors() {
   $('#vendorCatDD').onchange = e => { vendorCat = e.target.value; renderVendors(); };
 }
 
-// ---------- 8. Budget (Single Source of Truth: Direct Expenses + Auto-Linked Vendors + Family Split) ----------
+// ---------- 8. Budget & Expenses (Single Payment Ledger + Vendor Quotes + Clean Family Cost Split) ----------
 function renderBudget() {
-  let h = secHead('sub_budget', 'budget', 'add_budget');
-  const linkedVendors = M.vendors.map((v, vi) => ({ v, vi })).filter(o => Number(o.v.quote || 0) > 0 || Number(o.v.advance || 0) > 0);
-  if (!M.budget.length && !linkedVendors.length) { $('#sec-budget').innerHTML = h + emptyCard(IC.budget, 'budget_empty_title', 'budget_empty_body', 'budget', 'add_budget'); return; }
+  let h = secHead('sub_budget', 'expenses', 'add_budget');
+  const quotedVendors = D.vendors.map((v, vi) => ({ v, vi, paid: vendorPaid(v), bal: vendorBalance(v) })).filter(o => Number(o.v.quote || 0) > 0 || o.paid > 0);
+  if (!D.expenses.length && !quotedVendors.length) { $('#sec-budget').innerHTML = h + emptyCard(IC.budget, 'budget_empty_title', 'budget_empty_body', 'expenses', 'add_budget'); return; }
 
-  const allEntries = [
-    ...M.budget.map((b, idx) => ({
-      source: 'budget', idx, category: b.category || 'Misc', item: b.item,
-      estimated: Number(b.estimated || 0), actual: Number(b.actual || b.estimated || 0),
-      paid: Number(b.paid || 0), paidBy: b.paidBy || '', mode: b.mode || '', date: b.date || '', notes: b.notes || '',
-    })),
-    ...linkedVendors.map(({ v, vi }) => ({
-      source: 'vendor', idx: vi, category: v.category || 'Vendors', item: v.name,
-      estimated: Number(v.quote || 0), actual: Number(v.quote || v.advance || 0),
-      paid: Number(v.advance || 0), paidBy: '', mode: '', date: v.dueDate || '', notes: v.notes || '',
-    })),
-  ];
+  const vendorNames = new Set(D.vendors.map(v => String(v.name || '').trim().toLowerCase()).filter(Boolean));
+  const standalone = D.expenses.filter(e => !e.vendor || !vendorNames.has(String(e.vendor).trim().toLowerCase()));
 
-  const est = allEntries.reduce((s, b) => s + b.estimated, 0);
-  const act = allEntries.reduce((s, b) => s + b.actual, 0);
-  const paid = allEntries.reduce((s, b) => s + b.paid, 0);
-  const bal = Math.max(0, act - paid);
-  const paidPct = act ? Math.round((paid / act) * 100) : 0;
+  const totalPaid = D.expenses.reduce((s, e) => s + Number(e.paid || 0), 0);
+  const totalEst = D.vendors.reduce((s, v) => s + Number(v.quote || 0), 0) + standalone.reduce((s, e) => s + Number(e.estimated || 0), 0);
+  const totalCommitted = quotedVendors.reduce((s, o) => s + Math.max(Number(o.v.quote || 0), o.paid), 0) +
+    standalone.reduce((s, e) => s + Math.max(Number(e.estimated || 0), Number(e.paid || 0)), 0);
+  const totalBal = Math.max(0, totalCommitted - totalPaid);
+  const paidPct = totalCommitted ? Math.round((totalPaid / totalCommitted) * 100) : 0;
 
   h += `<div class="grid">
-    ${kpiCard(inr(est), t('col_est'), IC.budget)}
-    ${kpiCard(inr(act), t('col_act'), IC.budget)}
-    ${kpiCard(inr(paid), t('col_paid'), IC.checklist, 'green', '', paidPct)}
-    ${kpiCard(inr(bal), t('col_bal'), IC.checks, bal ? 'red' : 'green')}
+    ${kpiCard(inr(totalEst), t('col_est'), IC.budget)}
+    ${kpiCard(inr(totalCommitted), t('col_act'), IC.budget)}
+    ${kpiCard(inr(totalPaid), t('col_paid'), IC.checklist, 'green', '', paidPct)}
+    ${kpiCard(inr(totalBal), t('col_bal'), IC.checks, totalBal ? 'red' : 'green')}
   </div>`;
 
   const byCat = new Map();
-  for (const b of allEntries) {
-    const cur = byCat.get(b.category) || { act:0, paid:0 };
-    cur.act += b.actual; cur.paid += b.paid;
-    byCat.set(b.category, cur);
-  }
+  const addCat = (cat, actVal, paidVal) => {
+    const k = cat || 'Misc';
+    const cur = byCat.get(k) || { act:0, paid:0 };
+    cur.act += actVal; cur.paid += paidVal;
+    byCat.set(k, cur);
+  };
+  for (const o of quotedVendors) addCat(o.v.category || 'Vendors', Math.max(Number(o.v.quote || 0), o.paid), o.paid);
+  for (const e of standalone) addCat(e.category || 'Misc', Math.max(Number(e.estimated || 0), Number(e.paid || 0)), Number(e.paid || 0));
   const catArr = [...byCat.entries()].sort((a, b) => b[1].act - a[1].act);
   const slices = catArr.map(([k, v], i) => ({ label: k, val: v.act, color: PALETTE[i % PALETTE.length] }));
 
-  // Family Cost Split ("Paid By") across direct expenses + tagged vendor payments
+  // Family Cost Split ("Paid By") — directly from the single Expenses ledger!
   const byPayer = new Map();
-  const addPay = (who, amt) => { if (amt > 0) byPayer.set(who, (byPayer.get(who) || 0) + amt); };
-  for (const b of M.budget) addPay((b.paidBy || '').trim() || 'Unassigned', Number(b.paid || 0));
-  for (const { v } of linkedVendors) {
-    let tagged = 0;
-    const re = /₹([\d,]+)\s+by\s+([^\]]+?)(?:\s+via\b|\s*·|\s*\])/gi;
-    let m;
-    while ((m = re.exec(v.notes || '')) !== null) {
-      const a = Number(m[1].replace(/,/g, '')) || 0;
-      addPay(m[2].trim(), a);
-      tagged += a;
-    }
-    const rem = Math.max(0, Number(v.advance || 0) - tagged);
-    if (rem > 0) addPay('Vendor Advance (Unassigned)', rem);
+  for (const e of D.expenses) {
+    const amt = Number(e.paid || 0);
+    if (amt > 0) { const who = (e.paidBy || '').trim() || 'Unassigned'; byPayer.set(who, (byPayer.get(who) || 0) + amt); }
   }
   const payerArr = [...byPayer.entries()].sort((a, b) => b[1] - a[1]);
 
   h += `<div class="viz-grid">
-    <div class="card" style="margin:0"><div class="card-title"><h3>${t('budget_by_cat')}</h3>${linkedVendors.length ? `<span class="pill p-gold">+${linkedVendors.length} Vendors linked</span>` : ''}</div>
+    <div class="card" style="margin:0"><div class="card-title"><h3>${t('budget_by_cat')}</h3>${quotedVendors.length ? `<span class="pill p-gold">${quotedVendors.length} Vendors</span>` : ''}</div>
       <div class="donut-wrap">
         ${donutSVG(slices, `${paidPct}%`, 'PAID')}
         <div class="legend">${slices.map(s => `<div class="leg-row"><span class="leg-dot" style="background:${s.color}"></span><span>${esc(s.label)}</span><span class="leg-val">${inr(s.val)}</span></div>`).join('')}</div>
@@ -2379,51 +2520,69 @@ function renderBudget() {
       ${payerArr.length ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)">
         <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:8px">Family Cost Split (Paid By)</div>
         ${payerArr.map(([who, amt]) => {
-          const pct = paid ? Math.round((amt / paid) * 100) : 0;
+          const pct = totalPaid ? Math.round((amt / totalPaid) * 100) : 0;
           return `<div class="mini-bar"><span class="lbl" style="min-width:110px">${esc(who)}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="val" style="min-width:74px">${inr(amt)}</span></div>`;
         }).join('')}
       </div>` : ''}
     </div>
   </div>`;
 
-  h += `<div class="card"><div class="card-title"><h3>${t('payment_log')}</h3><span class="muted">${allEntries.length} items</span></div><div class="tbl"><table><thead><tr><th>${t('col_cat')}</th><th>${t('col_item')}</th><th class="num">${t('col_est')}</th><th class="num">${t('col_act')}</th><th class="num">${t('col_paid')}</th><th>${t('col_by')}</th><th></th></tr></thead><tbody>`;
-  allEntries.forEach(b => {
-    const isV = b.source === 'vendor';
-    h += `<tr><td><span class="pill ${isV ? 'p-gold' : 'p-grey'}">${esc(b.category)}</span></td>
-      <td><b>${esc(b.item)}</b>${isV ? ` <span class="pill p-wine" style="font-size:10px;padding:1px 7px">Vendor · Auto-linked</span>` : ''}${b.notes ? `<div class="muted">${esc(b.notes)}</div>` : ''}</td>
-      <td class="num">${inr(b.estimated)}</td><td class="num">${b.actual ? inr(b.actual) : '–'}</td><td class="num"><b>${inr(b.paid)}</b></td>
-      <td class="muted">${isV ? (b.date ? 'Due ' + fmtDate(b.date, true) : 'Via Vendors') : ([b.paidBy, b.mode, b.date && fmtDate(b.date, true)].filter(Boolean).map(esc).join(' · ') || '–')}</td>
-      <td class="num">${isV
-        ? `<button class="ic-btn" title="Record Payment" data-vpay="${b.idx}">${IC.plus}</button> <button class="ic-btn" title="Edit Vendor" data-edit="vendors:${b.idx}">${IC.edit}</button>`
-        : `<button class="ic-btn" data-edit="budget:${b.idx}">${IC.edit}</button> <button class="ic-btn del" data-del="budget:${b.idx}">${IC.trash}</button>`}</td></tr>`;
-  });
-  h += `</tbody></table></div></div>`;
+  const dueVendors = quotedVendors.filter(o => o.bal > 0);
+  if (dueVendors.length) {
+    h += `<div class="card"><div class="card-title"><h3>Vendor Balances Due</h3><span class="pill p-red">${inr(dueVendors.reduce((s, o) => s + o.bal, 0))}</span></div><div class="tbl"><table><thead><tr><th>${t('col_cat')}</th><th>${t('col_vendor')}</th><th class="num">${t('quote')}</th><th class="num">${t('col_paid')}</th><th class="num">${t('col_bal')}</th><th>${t('col_due')}</th><th></th></tr></thead><tbody>`;
+    for (const { v, vi, paid, bal } of dueVendors) {
+      h += `<tr><td><span class="pill p-gold">${esc(v.category)}</span></td><td><b>${esc(v.name)}</b></td>
+        <td class="num">${inr(v.quote)}</td><td class="num">${inr(paid)}</td><td class="num"><b style="color:var(--red)">${inr(bal)}</b></td>
+        <td class="muted">${v.dueDate ? fmtDate(v.dueDate, true) : '–'}</td>
+        <td class="num"><button class="btn gold sm" data-vpay="${vi}">${IC.plus}<span>Pay</span></button></td></tr>`;
+    }
+    h += `</tbody></table></div></div>`;
+  }
+
+  h += `<div class="card"><div class="card-title"><h3>${t('payment_log')}</h3><span class="muted">${D.expenses.length} entries</span></div>`;
+  if (!D.expenses.length) {
+    h += `<div class="muted" style="padding:12px 0">No payments logged yet. Click <b>+ Add Expense</b> or <b>+ Pay</b> on a vendor above.</div>`;
+  } else {
+    h += `<div class="tbl"><table><thead><tr><th>${t('col_date')}</th><th>${t('col_cat')}</th><th>${t('col_item')}</th><th class="num">${t('col_est')}</th><th class="num">${t('col_paid')}</th><th>${t('col_by')}</th><th></th></tr></thead><tbody>`;
+    D.expenses.forEach((b, idx) => {
+      h += `<tr><td class="muted" style="white-space:nowrap">${b.date ? fmtDate(b.date, true) : '–'}</td>
+        <td><span class="pill ${b.vendor ? 'p-gold' : 'p-grey'}">${esc(b.category)}</span></td>
+        <td><b>${esc(b.item)}</b>${b.vendor ? ` <span class="pill p-wine" style="font-size:10px;padding:1px 7px">${esc(b.vendor)}</span>` : ''}${b.notes ? `<div class="muted">${esc(b.notes)}</div>` : ''}</td>
+        <td class="num">${b.estimated ? inr(b.estimated) : '–'}</td>
+        <td class="num"><b>${inr(b.paid)}</b></td>
+        <td class="muted">${[b.paidBy, b.mode].filter(Boolean).map(esc).join(' · ') || '–'}</td>
+        <td class="num"><button class="ic-btn" data-edit="expenses:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="expenses:${idx}">${IC.trash}</button></td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+  }
+  h += `</div>`;
   $('#sec-budget').innerHTML = h;
 }
 
-// ---------- 9. Checklist ----------
+// ---------- 9. Checklist (Tasks from unified Tasks tab · Kind = Task) ----------
 function renderChecklist() {
-  let h = secHead('sub_checklist', 'checklist', 'add_task');
-  if (!M.checklist.length) { $('#sec-checklist').innerHTML = h + emptyCard(IC.checklist, 'checklist_empty_title', 'checklist_empty_body', 'checklist', 'add_task', null, 'checklist'); return; }
-  const timelines = [...new Set(M.checklist.map(c => c.timeline))];
-  const indexed = M.checklist.map((c, idx) => ({ c, idx })).filter(o => taskFilter === 'all' || o.c.timeline === taskFilter);
-  const done = indexed.filter(o => /done/i.test(o.c.status)).length;
+  let h = secHead('sub_checklist', 'tasks', 'add_task');
+  const allTasks = tasksList();
+  if (!allTasks.length) { $('#sec-checklist').innerHTML = h + emptyCard(IC.checklist, 'checklist_empty_title', 'checklist_empty_body', 'tasks', 'add_task', null, 'tasks'); return; }
+  const timelines = [...new Set(allTasks.map(o => o.tk.timeline).filter(Boolean))];
+  const indexed = allTasks.filter(o => taskFilter === 'all' || o.tk.timeline === taskFilter);
+  const done = indexed.filter(o => /done/i.test(o.tk.status)).length;
   const pct = indexed.length ? Math.round((done / indexed.length) * 100) : 0;
   h += `<div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
     ${ringSVG(pct, 'var(--green)')}
     <div style="flex:1;min-width:160px"><div style="font-weight:700">${t('tasks_done')}: ${done} / ${indexed.length} (${pct}%)</div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <select class="dd ${taskFilter !== 'all' ? 'active' : ''}" id="taskFilDD">
-      <option value="all">Timeline: ${t('all')} (${M.checklist.length})</option>
+      <option value="all">Timeline: ${t('all')} (${allTasks.length})</option>
       ${timelines.map(tl => `<option value="${esc(tl)}" ${taskFilter === tl ? 'selected' : ''}>${esc(tl)}</option>`).join('')}
     </select>
   </div>`;
   h += `<div class="card"><div class="tbl"><table><thead><tr><th>${t('col_task')}</th><th>${t('col_owner')}</th><th>${t('col_due')}</th><th>${t('col_prio')}</th><th>${t('col_status')}</th><th></th></tr></thead><tbody>`;
-  for (const { c, idx } of indexed) {
-    h += `<tr><td><span class="pill p-gold">${esc(c.area)}</span> <b style="margin-left:4px">${esc(c.task)}</b>${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ''}</td>
+  for (const { tk: c, idx } of indexed) {
+    h += `<tr><td><span class="pill p-gold">${esc(c.category)}</span> <b style="margin-left:4px">${esc(c.item)}</b>${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ''}</td>
       <td>${esc(c.owner || '–')}</td><td>${c.dueDate ? fmtDate(c.dueDate, true) : '–'}</td>
-      <td>${inlineSelect(statusCls(c.priority), `data-modsel="checklist:${idx}:priority"`, ['High','Medium','Low'], c.priority, null)}</td>
-      <td>${inlineSelect(statusCls(c.status), `data-modsel="checklist:${idx}:status"`, STATUS_CYCLE.checklist, c.status, null)}</td>
-      <td class="num"><button class="ic-btn" data-edit="checklist:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="checklist:${idx}">${IC.trash}</button></td></tr>`;
+      <td>${inlineSelect(statusCls(c.priority), `data-modsel="tasks:${idx}:priority"`, ['High','Medium','Low'], c.priority, null)}</td>
+      <td>${inlineSelect(statusCls(c.status), `data-modsel="tasks:${idx}:status"`, STATUS_CYCLE.tasks, c.status, null)}</td>
+      <td class="num"><button class="ic-btn" data-edit="tasks:${idx}">${IC.edit}</button> <button class="ic-btn del" data-del="tasks:${idx}">${IC.trash}</button></td></tr>`;
   }
   h += `</tbody></table></div></div>`;
   $('#sec-checklist').innerHTML = h;
@@ -2448,7 +2607,7 @@ function renderNotes() {
     </div>
   </form>`;
 
-  const all = (M.notes || []).map((n, idx) => ({ n, idx }));
+  const all = (D.notes || []).map((n, idx) => ({ n, idx }));
   const usedCats = [...new Set(all.map(o => o.n.category))];
   h += `<div class="toolbar"><div class="tb-row">
     <div class="search-box">${IC.search}<input type="search" id="nq" placeholder="${esc(t('search'))}" value="${esc(noteQuery)}"></div>
@@ -2498,74 +2657,77 @@ function renderNotes() {
     e.preventDefault();
     const fd = new FormData(e.target), author = String(fd.get('author') || '').trim();
     localStorage.setItem('wp_author', author);
-    M.notes.push({
+    D.notes.push({
       date: fmtDateTime(Date.now()), author, category: String(fd.get('category') || 'General'),
       title: String(fd.get('title') || '').trim(), message: String(fd.get('message') || '').trim(),
       pinned: !!fd.get('pinned'), status: 'Open',
     });
-    commitEdit(t('saved_toast'), { module: 'notes', items: M.notes });
+    commitEdit(t('saved_toast'), { module: 'notes', items: D.notes });
   });
 }
 
-// ---------- 11. Guests (Modern Dropdowns + SVG Donut + View Switcher + Slide-Over Inspector) ----------
+// ---------- 11. Guests (Single Source of Truth · Inline Edit · SVG Donut · View Switcher) ----------
 function guestRows() {
-  return onward.flatMap(x => x.people.map((p, idx) => {
-    const ageNum = /^\d+$/.test(String(p.age || '').trim()) ? Number(p.age) : null;
+  return (D.guests || []).map(g => {
+    const mode = modeKey(g.onwardMode || 'Own');
+    const retMode = g.returnMode ? modeKey(g.returnMode) : '';
+    const ageNum = /^\d+$/.test(String(g.age || '').trim()) ? Number(g.age) : null;
+    const companions = /\+\s*\d+/.test(g.name || '');
     const missList = [];
-    if (x.mode === 'train' && !p.age) missList.push(t('col_age'));
-    if (x.mode === 'train' && !p.gender) missList.push(t('col_gender'));
-    if (p.companions) missList.push('+1 names');
-    if (!x.date && x.mode !== 'local' && x.mode !== 'own') missList.push(t('col_date'));
+    if ((mode === 'train' || retMode === 'train') && !g.age) missList.push(t('col_age'));
+    if ((mode === 'train' || retMode === 'train') && !g.gender) missList.push(t('col_gender'));
+    if (companions) missList.push('+1 names');
+    if (!g.onwardDate && mode !== 'local' && mode !== 'own') missList.push(t('col_date'));
     return {
-      gid: `${x.id}|${p.sl || idx}|${p.name}`, p, x, ageNum,
+      gid: g.id, g, mode, retMode, ageNum, companions,
       elder: ageNum !== null && ageNum >= 60,
-      multi: Number(p.count || 1) > 1 || p.companions,
+      multi: Number(g.count || 1) > 1 || companions,
       missing: missList.length > 0, missList,
     };
-  }));
+  });
 }
 
 function filteredGuests() {
   const all = guestRows(), q = guestQuery.trim().toLowerCase();
   const rows = all.filter(r => {
-    if (gMode !== 'all' && r.x.mode !== gMode) return false;
-    if (gCity !== 'all' && (r.x.from || '') !== gCity) return false;
-    if (gDate !== 'all' && (r.x.date || 'none') !== gDate) return false;
-    if (gSide !== 'all' && (r.p.side || 'Unset') !== gSide) return false;
-    if (gPrio !== 'all' && (r.p.priority || 'Unset') !== gPrio) return false;
-    if (gStay !== 'all' && (r.p.stay || 'Unset') !== gStay) return false;
+    if (gMode !== 'all' && r.mode !== gMode) return false;
+    if (gCity !== 'all' && (r.g.from || '') !== gCity) return false;
+    if (gDate !== 'all' && (r.g.onwardDate || 'none') !== gDate) return false;
+    if (gSide !== 'all' && (r.g.side || 'Unset') !== gSide) return false;
+    if (gPrio !== 'all' && (r.g.priority || 'Unset') !== gPrio) return false;
+    if (gStay !== 'all' && (r.g.stay || 'Unset') !== gStay) return false;
     if (gQuick === 'missing' && !r.missing) return false;
     if (gQuick === 'elders' && !r.elder) return false;
     if (gQuick === 'multi' && !r.multi) return false;
     if (gQuick === 'checked' && !gChecked.has(r.gid)) return false;
     if (q) {
-      const hay = [r.p.name, r.x.tab, r.x.from, r.x.to, r.p.side, r.p.relation, r.p.priority, r.p.stay, r.p.room, r.p.idType, r.p.idDetails, r.p.berth, r.p.pnr, r.p.vehicle, r.p.notes].join(' ').toLowerCase();
+      const hay = [r.g.id, r.g.name, r.g.from, r.g.onwardMode, r.g.returnMode, r.g.returnTo, r.g.side, r.g.relation, r.g.priority, r.g.stay, r.g.room, r.g.phone, r.g.idType, r.g.idDetails, r.g.berth, r.g.onwardPnr, r.g.returnPnr, r.g.notes].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
   rows.sort((a, b) => {
     let va, vb;
-    if (gSortKey === 'name') { va = a.p.name.toLowerCase(); vb = b.p.name.toLowerCase(); }
-    else if (gSortKey === 'count') { va = Number(a.p.count || 1); vb = Number(b.p.count || 1); }
-    else if (gSortKey === 'mode') { va = MODE_ORDER[a.x.mode] ?? 9; vb = MODE_ORDER[b.x.mode] ?? 9; }
-    else if (gSortKey === 'city') { va = (a.x.from || '').toLowerCase(); vb = (b.x.from || '').toLowerCase(); }
-    else if (gSortKey === 'prio') { va = PRIO_ORDER[a.p.priority] ?? 9; vb = PRIO_ORDER[b.p.priority] ?? 9; }
-    else if (gSortKey === 'side') { va = (a.p.side || 'z').toLowerCase(); vb = (b.p.side || 'z').toLowerCase(); }
-    else if (gSortKey === 'stay') { va = (a.p.stay || 'z').toLowerCase(); vb = (b.p.stay || 'z').toLowerCase(); }
+    if (gSortKey === 'name') { va = a.g.name.toLowerCase(); vb = b.g.name.toLowerCase(); }
+    else if (gSortKey === 'count') { va = Number(a.g.count || 1); vb = Number(b.g.count || 1); }
+    else if (gSortKey === 'mode') { va = MODE_ORDER[a.mode] ?? 9; vb = MODE_ORDER[b.mode] ?? 9; }
+    else if (gSortKey === 'city') { va = (a.g.from || '').toLowerCase(); vb = (b.g.from || '').toLowerCase(); }
+    else if (gSortKey === 'prio') { va = PRIO_ORDER[a.g.priority] ?? 9; vb = PRIO_ORDER[b.g.priority] ?? 9; }
+    else if (gSortKey === 'side') { va = (a.g.side || 'z').toLowerCase(); vb = (b.g.side || 'z').toLowerCase(); }
+    else if (gSortKey === 'stay') { va = (a.g.stay || 'z').toLowerCase(); vb = (b.g.stay || 'z').toLowerCase(); }
     else if (gSortKey === 'age') { va = a.ageNum ?? 999; vb = b.ageNum ?? 999; }
-    else if (gSortKey === 'gender') { va = (a.p.gender || 'z').toLowerCase(); vb = (b.p.gender || 'z').toLowerCase(); }
-    else { va = a.x.date || '9999'; vb = b.x.date || '9999'; }
-    return (va < vb ? -1 : va > vb ? 1 : a.p.name.localeCompare(b.p.name)) * gSortDir;
+    else if (gSortKey === 'gender') { va = (a.g.gender || 'z').toLowerCase(); vb = (b.g.gender || 'z').toLowerCase(); }
+    else { va = a.g.onwardDate || '9999'; vb = b.g.onwardDate || '9999'; }
+    return (va < vb ? -1 : va > vb ? 1 : a.g.name.localeCompare(b.g.name)) * gSortDir;
   });
   return { all, rows };
 }
 
 function renderGuests() {
   const all = guestRows();
-  const modes = [...new Set(all.map(r => r.x.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
-  const cities = [...new Set(all.map(r => r.x.from || '').filter(Boolean))].sort();
-  const dates = [...new Set(all.map(r => r.x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
+  const modes = [...new Set(all.map(r => r.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
+  const cities = [...new Set(all.map(r => r.g.from || '').filter(Boolean))].sort();
+  const dates = [...new Set(all.map(r => r.g.onwardDate || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
   const activeCount = [gMode !== 'all', gCity !== 'all', gDate !== 'all', gSide !== 'all', gPrio !== 'all', gStay !== 'all', gQuick !== 'all', !!guestQuery.trim()].filter(Boolean).length;
 
   let h = secHead('sub_guests', 'guest', 'add_guest') + `<div id="g-agg"></div>
@@ -2612,7 +2774,7 @@ function renderGuests() {
         <option value="checked" ${gQuick === 'checked' ? 'selected' : ''}>${t('g_only_checked')}</option>
       </select>
       ${gView === 'grouped' ? `<select class="dd active" data-gdd="group">
-        ${[['date','g_grp_date'],['mode','g_grp_mode'],['stay','g_grp_stay'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['tab','g_grp_tab'],['status','g_grp_status']]
+        ${[['date','g_grp_date'],['mode','g_grp_mode'],['stay','g_grp_stay'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['return','g_grp_return'],['status','g_grp_status']]
           .map(([k, lbl]) => `<option value="${k}" ${gGroupBy === k ? 'selected' : ''}>${t(lbl)}</option>`).join('')}
       </select>` : ''}
       ${activeCount ? `<button class="btn ghost sm" data-greset="1" style="margin-left:auto">${t('g_reset')}</button>` : ''}
@@ -2635,30 +2797,31 @@ function renderGuests() {
 
 function guestListHTML(rows, forceCards = false) {
   if (!rows.length) return `<div class="empty muted">${t('g_no_match')}</div>`;
-  const isTrain = r => r.x.mode === 'train';
+  const needsIRCTC = r => r.mode === 'train' || r.retMode === 'train';
   const modeOpts = MODE_OPTS.map(m => ({ v: m, l: modeName(m) }));
   if (forceCards || gView === 'cards') {
     return `<div class="g-cards">` + rows.map(r => {
       const isChk = gChecked.has(r.gid), isSel = gSelected.has(r.gid);
+      const retHint = r.retMode ? `↩ ${modeName(r.retMode)}` : '';
       return `<div class="g-card ${isChk ? 'checked' : ''}" data-ginspect="${esc(r.gid)}">
         <div class="g-card-top">
           <input type="checkbox" style="width:17px;height:17px;margin-top:4px;accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}>
-          <span class="avatar">${esc(initials(r.p.name))}</span>
+          <span class="avatar">${esc(initials(r.g.name))}</span>
           <div style="flex:1;min-width:0">
-            <div style="font-weight:700">${esc(r.p.name)}</div>
-            <div class="muted" style="font-size:12px">${[city(r.x.from), r.x.date ? fmtDate(r.x.date, true) : t('date_unset'), r.p.relation].filter(Boolean).map(esc).join(' · ')}</div>
+            <div style="font-weight:700">${esc(r.g.name)}</div>
+            <div class="muted" style="font-size:12px">${[city(r.g.from), r.g.onwardDate ? fmtDate(r.g.onwardDate, true) : (r.mode === 'local' ? 'Local' : t('date_unset')), r.g.relation, retHint].filter(Boolean).map(esc).join(' · ')}</div>
           </div>
-          <span class="pill p-gold">×${r.p.count}</span>
+          <span class="pill p-gold">×${r.g.count}</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-          ${inlineSelect(prioCls(r.p.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.p.priority || '', 'Priority')}
-          ${inlineSelect(r.p.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.p.side || '', 'Side')}
-          ${inlineSelect('p-grey', `data-gsel-f="mode" data-gid="${esc(r.gid)}"`, modeOpts, r.x.mode, null)}
+          ${inlineSelect(prioCls(r.g.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.g.priority || '', 'Priority')}
+          ${inlineSelect(r.g.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.g.side || '', 'Side')}
+          ${inlineSelect('p-grey', `data-gsel-f="onwardMode" data-gid="${esc(r.gid)}"`, modeOpts, r.mode, null)}
           ${stayRoomSelectHTML(r)}
         </div>
         <div class="g-card-acts">
-          <input class="cell-in ${isTrain(r) && !r.p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="Age" value="${esc(r.p.age || '')}" data-gin="age" data-gid="${esc(r.gid)}" style="width:54px;border:1px solid var(--line);background:var(--bg)">
-          ${inlineSelect(isTrain(r) && !r.p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.p.gender || '', 'Sex')}
+          <input class="cell-in ${needsIRCTC(r) && !r.g.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="Age" value="${esc(r.g.age || '')}" data-gin="age" data-gid="${esc(r.gid)}" style="width:54px;border:1px solid var(--line);background:var(--bg)">
+          ${inlineSelect(needsIRCTC(r) && !r.g.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.g.gender || '', 'Sex')}
           <button class="chk-btn ${isChk ? 'on' : ''}" style="margin-left:auto" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button>
         </div>
       </div>`;
@@ -2681,17 +2844,18 @@ function guestListHTML(rows, forceCards = false) {
   </tr></thead><tbody>`;
   for (const r of rows) {
     const isChk = gChecked.has(r.gid), isSel = gSelected.has(r.gid);
+    const retHint = r.retMode ? `↩ ${modeName(r.retMode)}` : '';
     h += `<tr class="g-row ${isChk ? 'checked' : ''}" data-ginspect="${esc(r.gid)}">
       <td><input type="checkbox" style="accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}></td>
-      <td><div class="name-cell"><span class="avatar">${esc(initials(r.p.name))}</span><div><b>${esc(r.p.name)}</b><div class="muted" style="font-size:11.5px">${[city(r.x.from), r.p.relation, r.p.room && 'Rm ' + r.p.room].filter(Boolean).map(esc).join(' · ')}</div></div></div></td>
-      <td>${inlineSelect(prioCls(r.p.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.p.priority || '')}</td>
-      <td>${inlineSelect(r.p.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.p.side || '')}</td>
-      <td class="num"><b>${r.p.count}</b></td>
-      <td>${inlineSelect('p-grey', `data-gsel-f="mode" data-gid="${esc(r.gid)}"`, modeOpts, r.x.mode, null)}</td>
+      <td><div class="name-cell"><span class="avatar">${esc(initials(r.g.name))}</span><div><b>${esc(r.g.name)}</b><div class="muted" style="font-size:11.5px">${[city(r.g.from), r.g.relation, r.g.room && 'Rm ' + r.g.room, retHint].filter(Boolean).map(esc).join(' · ')}</div></div></div></td>
+      <td>${inlineSelect(prioCls(r.g.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.g.priority || '')}</td>
+      <td>${inlineSelect(r.g.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.g.side || '')}</td>
+      <td class="num"><b>${r.g.count}</b></td>
+      <td>${inlineSelect('p-grey', `data-gsel-f="onwardMode" data-gid="${esc(r.gid)}"`, modeOpts, r.mode, null)}</td>
       <td>${stayRoomSelectHTML(r)}</td>
-      <td style="white-space:nowrap">${r.x.mode === 'local' ? '<span class="muted">Local</span>' : (r.x.date ? fmtDate(r.x.date, true) : `<span class="miss">${t('date_unset')}</span>`)}</td>
-      <td><input class="cell-in ${isTrain(r) && !r.p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(r.p.age || '')}" data-gin="age" data-gid="${esc(r.gid)}"></td>
-      <td>${inlineSelect(isTrain(r) && !r.p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.p.gender || '')}</td>
+      <td style="white-space:nowrap">${r.mode === 'local' ? '<span class="muted">Local</span>' : (r.g.onwardDate ? fmtDate(r.g.onwardDate, true) : `<span class="miss">${t('date_unset')}</span>`)}</td>
+      <td><input class="cell-in ${needsIRCTC(r) && !r.g.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(r.g.age || '')}" data-gin="age" data-gid="${esc(r.gid)}"></td>
+      <td>${inlineSelect(needsIRCTC(r) && !r.g.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(r.gid)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], r.g.gender || '')}</td>
       <td><button class="chk-btn ${isChk ? 'on' : ''}" data-gchk="${esc(r.gid)}">${isChk ? t('g_uncheck') : t('g_mark_checked')}</button></td>
     </tr>`;
   }
@@ -2700,20 +2864,20 @@ function guestListHTML(rows, forceCards = false) {
 
 function updateGuests() {
   const { all, rows } = filteredGuests();
-  const totalHeads = all.reduce((s, r) => s + Number(r.p.count || 1), 0);
-  const shownHeads = rows.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const totalHeads = all.reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const shownHeads = rows.reduce((s, r) => s + Number(r.g.count || 1), 0);
   const readyEntries = rows.filter(r => !r.missing).length;
   const readyPct = rows.length ? Math.round((readyEntries / rows.length) * 100) : 0;
-  const vipHeads = rows.filter(r => r.p.priority === 'VIP' || r.p.priority === 'Close Family').reduce((s, r) => s + Number(r.p.count || 1), 0);
-  const needRoomHeads = rows.filter(r => r.p.stay === 'Needs Room').reduce((s, r) => s + Number(r.p.count || 1), 0);
-  const checkedHeads = rows.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const vipHeads = rows.filter(r => r.g.priority === 'VIP' || r.g.priority === 'Close Family').reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const needRoomHeads = rows.filter(r => r.g.stay === 'Needs Room').reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const checkedHeads = rows.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.g.count || 1), 0);
   const ages = rows.map(r => r.ageNum).filter(a => a !== null);
   const avgAge = ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : null;
 
   const byMode = new Map(), byCity = new Map();
   for (const r of rows) {
-    byMode.set(r.x.mode, (byMode.get(r.x.mode) || 0) + Number(r.p.count || 1));
-    const c = r.x.from || 'Other'; byCity.set(c, (byCity.get(c) || 0) + Number(r.p.count || 1));
+    byMode.set(r.mode, (byMode.get(r.mode) || 0) + Number(r.g.count || 1));
+    const c = r.g.from || 'Other'; byCity.set(c, (byCity.get(c) || 0) + Number(r.g.count || 1));
   }
   const modeSlices = [...byMode.entries()].sort((a, b) => b[1] - a[1]).map(([m, val]) => ({ key: m, label: modeName(m), val, color: MODE_COLORS[m] || '#666' }));
   const cityBars = [...byCity.entries()].sort((a, b) => b[1] - a[1]).map(([c, v]) => {
@@ -2741,7 +2905,7 @@ function updateGuests() {
 
   const visSelected = rows.filter(r => gSelected.has(r.gid));
   const target = visSelected.length ? visSelected : rows;
-  const targetHeads = target.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const targetHeads = target.reduce((s, r) => s + Number(r.g.count || 1), 0);
   $('#g-bulk').innerHTML = `<div class="bulk-bar">
     <span style="flex:1"><b>${visSelected.length ? t('g_selected', { e: visSelected.length, p: targetHeads }) : t('g_all_filtered', { e: rows.length, p: shownHeads })}</b></span>
     <button class="btn sm" data-gact="copy">${IC.copy}<span>${t('copy')}</span></button>
@@ -2755,22 +2919,22 @@ function updateGuests() {
     return;
   }
 
-  const grpKey = r => gGroupBy === 'date' ? (r.x.date || 'none') : gGroupBy === 'mode' ? r.x.mode : gGroupBy === 'stay' ? (r.p.stay || 'Unset') : gGroupBy === 'city' ? (r.x.from || 'Other') : gGroupBy === 'tab' ? r.x.tab : gGroupBy === 'prio' ? (r.p.priority || 'Unset') : gGroupBy === 'side' ? (r.p.side || 'Unset') : (r.missing ? 'missing' : 'ready');
-  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side' || gGroupBy === 'stay') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
+  const grpKey = r => gGroupBy === 'date' ? (r.g.onwardDate || 'none') : gGroupBy === 'mode' ? r.mode : gGroupBy === 'stay' ? (r.g.stay || 'Unset') : gGroupBy === 'city' ? (r.g.from || 'Other') : gGroupBy === 'return' ? (r.retMode || 'none') : gGroupBy === 'prio' ? (r.g.priority || 'Unset') : gGroupBy === 'side' ? (r.g.side || 'Unset') : (r.missing ? 'missing' : 'ready');
+  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'return' ? (k === 'none' ? 'Not Planned' : `Return · ${modeName(k)}`) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side' || gGroupBy === 'stay') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
   const groups = new Map();
   for (const r of rows) { const k = grpKey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   const entries = [...groups.entries()].sort((a, b) =>
     gGroupBy === 'date' ? cmpDate(a[0] === 'none' ? '' : a[0], b[0] === 'none' ? '' : b[0]) :
     gGroupBy === 'prio' ? (PRIO_ORDER[a[0]] ?? 9) - (PRIO_ORDER[b[0]] ?? 9) :
-    b[1].reduce((s, r) => s + Number(r.p.count || 1), 0) - a[1].reduce((s, r) => s + Number(r.p.count || 1), 0));
+    b[1].reduce((s, r) => s + Number(r.g.count || 1), 0) - a[1].reduce((s, r) => s + Number(r.g.count || 1), 0));
 
   let ch = `<div class="card"><div class="card-title"><h3>${t('g_grp_' + gGroupBy)}</h3></div><div class="tbl"><table>
     <thead><tr><th>${t('g_grp_' + gGroupBy)}</th><th class="num">${t('g_col_entries')}</th><th class="num">${t('col_count')}</th><th>${t('g_col_share')}</th><th class="num">${t('g_status_missing')}</th><th class="num">${t('g_col_roll')}</th></tr></thead><tbody>`;
   for (const [k, list] of entries) {
-    const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+    const hds = list.reduce((s, r) => s + Number(r.g.count || 1), 0);
     const pct = shownHeads ? Math.round((hds / shownHeads) * 100) : 0;
     const miss = list.filter(r => r.missing).length;
-    const chk = list.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.p.count || 1), 0);
+    const chk = list.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.g.count || 1), 0);
     ch += `<tr><td><b>${esc(grpLabel(k))}</b></td><td class="num">${list.length}</td><td class="num"><b>${hds}</b></td>
       <td style="min-width:120px"><div class="mini-bar" style="margin:0"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="val">${pct}%</span></div></td>
       <td class="num">${miss ? `<span class="pill p-red">${miss}</span>` : '0'}</td>
@@ -2778,31 +2942,31 @@ function updateGuests() {
   }
   ch += `</tbody><tfoot><tr><td>${t('total')}</td><td class="num">${rows.length}</td><td class="num">${shownHeads}</td><td>100%</td><td class="num">${rows.filter(r => r.missing).length}</td><td class="num">${checkedHeads}/${shownHeads}</td></tr></tfoot></table></div></div>`;
   for (const [k, list] of entries) {
-    const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+    const hds = list.reduce((s, r) => s + Number(r.g.count || 1), 0);
     ch += `<div class="card"><details open><summary style="font-size:15px;margin:0">${esc(grpLabel(k))} · <span class="pill p-gold">${peopleLabel(hds)}</span></summary><div style="margin-top:12px">${guestListHTML(list, DEVICE === 'mobile')}</div></details></div>`;
   }
   $('#g-content').innerHTML = ch;
 }
 
 function guestsExportText(list) {
-  const hds = list.reduce((s, r) => s + Number(r.p.count || 1), 0);
+  const hds = list.reduce((s, r) => s + Number(r.g.count || 1), 0);
   const lines = [`${BASE_DATA.config.title?.[lang] || 'Guests'} — ${peopleLabel(hds)} (${list.length})`, ''];
   list.forEach((r, i) => {
-    const info = [modeName(r.x.mode), r.x.date ? fmtDate(r.x.date, true) : t('date_unset'), r.p.age && `Age ${r.p.age}`, r.p.gender].filter(Boolean).join(', ');
-    lines.push(`${i + 1}. ${r.p.name}${r.p.count > 1 && !r.p.companions ? ` ×${r.p.count}` : ''} (${info})`);
+    const info = [modeName(r.mode), r.g.onwardDate ? fmtDate(r.g.onwardDate, true) : t('date_unset'), r.g.age && `Age ${r.g.age}`, r.g.gender].filter(Boolean).join(', ');
+    lines.push(`${i + 1}. ${r.g.name}${r.g.count > 1 && !r.companions ? ` ×${r.g.count}` : ''} (${info})`);
   });
   return lines.join('\n');
 }
 function downloadGuestsCSV(list) {
   const escCsv = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const header = ['Name', 'Side', 'Relation', 'Priority', 'Stay', 'Room', 'Count', 'Mode', 'Origin', 'Destination', 'Date', 'Age', 'Gender', 'Berth', 'ID Proof', 'ID Details', 'Sheet Tab', 'Checked In'];
-  const body = list.map(r => [r.p.name, r.p.side || '', r.p.relation || '', r.p.priority || '', r.p.stay || '', r.p.room || '', r.p.count, r.x.mode, r.x.from, r.x.to, r.x.date || '', r.p.age, r.p.gender, r.p.berth, r.p.idType, r.p.idDetails, r.x.tab, gChecked.has(r.gid) ? 'Yes' : 'No'].map(escCsv).join(','));
+  const header = ['ID', 'Name', 'Count', 'Side', 'Relation', 'Priority', 'Onward Mode', 'From', 'Onward Date', 'Onward PNR', 'Return Mode', 'Return To', 'Return Date', 'Return PNR', 'Stay', 'Room', 'Age', 'Gender', 'Berth', 'Phone', 'ID Proof', 'ID Number', 'Notes', 'Checked In'];
+  const body = list.map(r => [r.g.id, r.g.name, r.g.count, r.g.side, r.g.relation, r.g.priority, r.g.onwardMode, r.g.from, r.g.onwardDate, r.g.onwardPnr, r.g.returnMode, r.g.returnTo, r.g.returnDate, r.g.returnPnr, r.g.stay, r.g.room, r.g.age, r.g.gender, r.g.berth, r.g.phone, r.g.idType, r.g.idDetails, r.g.notes, gChecked.has(r.gid) ? 'Yes' : 'No'].map(escCsv).join(','));
   const blob = new Blob([[header.join(','), ...body].join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wedding-guests.csv'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-// ---------- 12. Actionable Checks & Other ----------
+// ---------- 12. Actionable Checks ----------
 function renderChecks() {
   const order = { high:0, med:1, low:2 }, cls = { high:'p-red', med:'p-amber', low:'p-grey' };
   const issues = computeIssues().sort((a, b) => order[a.sev] - order[b.sev]);
@@ -2833,16 +2997,7 @@ function runFix(fixKey) {
   else if (fixKey === 'go_vendors') go('vendors');
 }
 
-function renderOther() {
-  const tabs = BASE_DATA.otherTabs || [];
-  $('#sec-other').innerHTML = !tabs.length ? `<div class="card empty muted">${t('other_empty')}</div>` : tabs.map(tb => {
-    const rows = tb.rows.filter(r => r.some(Boolean));
-    const w = Math.max(0, ...rows.map(r => r.length));
-    return `<div class="card"><div class="card-title"><h3>${esc(tb.title)}</h3><span class="pill p-grey">${Math.max(0, rows.length - 1)}</span></div><div class="tbl"><table><tbody>${rows.map((r, i) => `<tr>${Array.from({ length: w }, (_, j) => i === 0 ? `<th>${esc(r[j])}</th>` : `<td>${esc(r[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
-  }).join('');
-}
-
-// ---------- Pillar 6: Global Ctrl+K Command Palette ----------
+// ---------- Global Ctrl+K Command Palette ----------
 let cmdMatches = [];
 function openCmdPalette() {
   $('#cmdInWrap').innerHTML = `${IC.search}<input type="search" id="cmdInput" placeholder="Search any guest, room, vendor, event, task, or action…" autocomplete="off"><span class="kbd">ESC</span>`;
@@ -2862,43 +3017,39 @@ function renderCmdResults(rawQ) {
   if (!q) {
     push({ ic: IC.plus, title: 'Add Guest', sub: 'Open Master Guest Directory drawer', tag: 'Action', fn: () => openGuestDrawer(null, 'onward') });
     push({ ic: IC.rooms, title: 'Add Madurai Room', sub: 'Add hotel or mandapam room to allocation board', tag: 'Action', fn: () => openModuleModal('rooms', null) });
-    push({ ic: IC.copy, title: 'Copy Onward Guests → Return', sub: 'Pre-fill Return trip from existing onward travellers', tag: 'Travel', fn: () => { current = 'travel'; travelDir = 'return'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); openCopyReturnDrawer(); } });
+    push({ ic: IC.copy, title: 'Plan Return Travel (Bulk)', sub: 'Set return mode & date for outstation guests', tag: 'Travel', fn: () => { current = 'travel'; travelDir = 'return'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); openCopyReturnDrawer(); } });
     push({ ic: IC.checks, title: 'Review Actionable Checks', sub: `${computeIssues().filter(i => i.sev === 'high').length} urgent items`, tag: 'Checks', fn: () => { current = 'checks'; localStorage.setItem('wp_tab', 'checks'); renderNav(); window.scrollTo(0, 0); } });
     if (isLiveSync()) push({ ic: IC.globe, title: 'Pull Latest from Google Sheet', sub: 'Refresh all tabs live', tag: 'Sync', fn: () => pullFromSheet() });
   } else {
-    for (const g of guestRows()) {
-      const hay = `${g.p.name} ${g.p.relation || ''} ${g.p.side || ''} ${g.p.room || ''} ${g.p.pnr || ''} ${g.x.from || ''} ${g.p.notes || ''}`.toLowerCase();
-      if (hay.includes(q)) push({ ic: IC.guests, title: g.p.name, sub: `${modeName(g.x.mode)} · ${city(g.x.from)}${g.p.room ? ' · ' + g.p.room : ''}`, tag: 'Guest', fn: () => { current = 'guests'; localStorage.setItem('wp_tab', 'guests'); renderNav(); openGuestDrawer(g.gid); } });
+    for (const r of guestRows()) {
+      const hay = `${r.g.id} ${r.g.name} ${r.g.relation} ${r.g.side} ${r.g.room} ${r.g.onwardPnr} ${r.g.returnPnr} ${r.g.from} ${r.g.notes}`.toLowerCase();
+      if (hay.includes(q)) push({ ic: IC.guests, title: r.g.name, sub: `${modeName(r.mode)} · ${city(r.g.from)}${r.g.room ? ' · ' + r.g.room : ''}`, tag: 'Guest', fn: () => { current = 'guests'; localStorage.setItem('wp_tab', 'guests'); renderNav(); openGuestDrawer(r.gid); } });
     }
-    (M.rooms || []).forEach((r, idx) => {
-      if (`${r.hotel} ${r.roomNo} ${r.assignedTo} ${r.notes}`.toLowerCase().includes(q))
-        push({ ic: IC.rooms, title: roomKey(r) || r.hotel, sub: `${r.roomType || ''} · ${r.status || ''}`, tag: 'Room', fn: () => { current = 'rooms'; localStorage.setItem('wp_tab', 'rooms'); renderNav(); openModuleModal('rooms', idx); } });
+    (D.rooms || []).forEach((r, idx) => {
+      const occ = roomOccupants(r);
+      const occNames = occ.list.map(x => x.g.name).join(' ');
+      if (`${r.hotel} ${r.roomNo} ${occNames} ${r.notes}`.toLowerCase().includes(q))
+        push({ ic: IC.rooms, title: roomKey(r) || r.hotel, sub: `${r.roomType || ''} · ${occ.pax}/${r.beds || '?'} beds · ${r.status || ''}`, tag: 'Room', fn: () => { current = 'rooms'; localStorage.setItem('wp_tab', 'rooms'); renderNav(); openModuleModal('rooms', idx); } });
     });
-    (M.vendors || []).forEach((v, idx) => {
+    (D.vendors || []).forEach((v, idx) => {
       if (`${v.name} ${v.category} ${v.contact} ${v.phone} ${v.notes}`.toLowerCase().includes(q))
-        push({ ic: IC.vendors, title: v.name, sub: `${v.category} · Bal ${inr(v.balance)}`, tag: 'Vendor', fn: () => { current = 'vendors'; localStorage.setItem('wp_tab', 'vendors'); renderNav(); openModuleModal('vendors', idx); } });
+        push({ ic: IC.vendors, title: v.name, sub: `${v.category} · Bal ${inr(vendorBalance(v))}`, tag: 'Vendor', fn: () => { current = 'vendors'; localStorage.setItem('wp_tab', 'vendors'); renderNav(); openModuleModal('vendors', idx); } });
     });
-    (M.events || []).forEach((ev, idx) => {
-      if (`${ev.nameEn} ${ev.nameTa} ${ev.location} ${ev.coordinator}`.toLowerCase().includes(q))
-        push({ ic: IC.events, title: ev.nameEn || ev.nameTa, sub: `${ev.date ? fmtDate(ev.date, true) : ''} ${ev.time || ''}`, tag: 'Event', fn: () => { current = 'events'; localStorage.setItem('wp_tab', 'events'); renderNav(); openModuleModal('events', idx); } });
+    (D.events || []).forEach((ev, idx) => {
+      const isMeal = /meal/i.test(ev.type);
+      if (`${ev.nameEn} ${ev.nameTa} ${ev.location} ${ev.detail} ${ev.coordinator}`.toLowerCase().includes(q))
+        push({ ic: isMeal ? IC.catering : IC.events, title: ev.nameEn || ev.nameTa, sub: `${ev.date ? fmtDate(ev.date, true) : ''} ${ev.time || ''}`, tag: isMeal ? 'Meal' : 'Event', fn: () => { const sec = isMeal ? 'catering' : 'events'; current = sec; localStorage.setItem('wp_tab', sec); renderNav(); openModuleModal(isMeal ? 'meals' : 'events', idx); } });
     });
-    (M.checklist || []).forEach((c, idx) => {
-      if (`${c.task} ${c.area} ${c.owner} ${c.timeline}`.toLowerCase().includes(q))
-        push({ ic: IC.checklist, title: c.task, sub: `${c.timeline} · ${c.status}`, tag: 'Task', fn: () => { current = 'checklist'; localStorage.setItem('wp_tab', 'checklist'); renderNav(); openModuleModal('checklist', idx); } });
+    (D.tasks || []).forEach((tk, idx) => {
+      const isSup = /purchase|supply/i.test(tk.kind);
+      if (`${tk.item} ${tk.category} ${tk.owner} ${tk.timeline} ${tk.source}`.toLowerCase().includes(q))
+        push({ ic: isSup ? IC.supplies : IC.checklist, title: tk.item, sub: `${isSup ? tk.category : tk.timeline} · ${tk.status}`, tag: isSup ? 'Supply' : 'Task', fn: () => { const sec = isSup ? 'supplies' : 'checklist'; current = sec; localStorage.setItem('wp_tab', sec); renderNav(); openModuleModal(isSup ? 'supplies' : 'tasks', idx); } });
     });
-    (M.supplies || []).forEach((s, idx) => {
-      if (`${s.item} ${s.category} ${s.assignedTo} ${s.bringFrom}`.toLowerCase().includes(q))
-        push({ ic: IC.supplies, title: s.item, sub: `${s.category} · ${s.status}`, tag: 'Supply', fn: () => { current = 'supplies'; localStorage.setItem('wp_tab', 'supplies'); renderNav(); openModuleModal('supplies', idx); } });
+    (D.expenses || []).forEach((b, idx) => {
+      if (`${b.item} ${b.category} ${b.vendor} ${b.paidBy} ${b.notes}`.toLowerCase().includes(q))
+        push({ ic: IC.budget, title: b.item, sub: `${b.category}${b.vendor ? ' · ' + b.vendor : ''} · Paid ${inr(b.paid)}`, tag: 'Expense', fn: () => { current = 'budget'; localStorage.setItem('wp_tab', 'budget'); renderNav(); openModuleModal('expenses', idx); } });
     });
-    (M.catering || []).forEach((c, idx) => {
-      if (`${c.meal} ${c.menu} ${c.coordinator}`.toLowerCase().includes(q))
-        push({ ic: IC.catering, title: c.meal, sub: `${c.date ? fmtDate(c.date, true) : ''} · ${c.expected || 0} guests`, tag: 'Meal', fn: () => { current = 'catering'; localStorage.setItem('wp_tab', 'catering'); renderNav(); openModuleModal('catering', idx); } });
-    });
-    (M.budget || []).forEach((b, idx) => {
-      if (`${b.item} ${b.category} ${b.paidBy} ${b.notes}`.toLowerCase().includes(q))
-        push({ ic: IC.budget, title: b.item, sub: `${b.category} · Paid ${inr(b.paid)}`, tag: 'Expense', fn: () => { current = 'budget'; localStorage.setItem('wp_tab', 'budget'); renderNav(); openModuleModal('budget', idx); } });
-    });
-    (M.notes || []).forEach((n, idx) => {
+    (D.notes || []).forEach((n, idx) => {
       if (`${n.title} ${n.message} ${n.author} ${n.category}`.toLowerCase().includes(q))
         push({ ic: IC.notes, title: n.title, sub: `${n.author} · ${n.category}`, tag: 'Note', fn: () => { current = 'notes'; localStorage.setItem('wp_tab', 'notes'); renderNav(); openModuleModal('notes', idx); } });
     });
@@ -2917,10 +3068,9 @@ function renderCmdResults(rawQ) {
 // ---------- Navigation (Sidebar + Topbar + Mobile Floating Bar) ----------
 function navGroups() {
   const urgent = computeIssues().filter(i => i.sev === 'high').length;
-  const openTasks = M.checklist.filter(c => !/done/i.test(c.status)).length;
-  const openNotes = (M.notes || []).filter(n => !/resolved/i.test(n.status)).length;
-  const linkedVendorCnt = M.vendors.filter(v => Number(v.quote || 0) > 0 || Number(v.advance || 0) > 0).length;
-  const g = [
+  const openTasks = tasksList().filter(o => !/done/i.test(o.tk.status)).length;
+  const openNotes = (D.notes || []).filter(n => !/resolved/i.test(n.status)).length;
+  return [
     { lbl:'grp_dash', items:[
       { id:'overview', b:null },
       { id:'checks', b:urgent || null, red:true },
@@ -2928,22 +3078,20 @@ function navGroups() {
     { lbl:'grp_log', items:[
       { id:'guests', b:totalOnward || null },
       { id:'travel', b:trips.length || null },
-      { id:'rooms', b:M.rooms.length || null },
+      { id:'rooms', b:D.rooms.length || null },
     ]},
     { lbl:'grp_cel', items:[
-      { id:'events', b:M.events.length || null },
-      { id:'catering', b:M.catering.length || null },
-      { id:'supplies', b:M.supplies.length || null },
+      { id:'events', b:ceremoniesList().length || null },
+      { id:'catering', b:mealsList().length || null },
+      { id:'supplies', b:suppliesList().length || null },
     ]},
     { lbl:'grp_ops', items:[
-      { id:'vendors', b:M.vendors.length || null },
-      { id:'budget', b:(M.budget.length + linkedVendorCnt) || null },
+      { id:'vendors', b:D.vendors.length || null },
+      { id:'budget', b:D.expenses.length || null },
       { id:'checklist', b:openTasks || null },
       { id:'notes', b:openNotes || null },
     ]},
   ];
-  if ((BASE_DATA.otherTabs || []).length) g.push({ lbl:'grp_arc', items:[{ id:'other', b:BASE_DATA.otherTabs.length }] });
-  return g;
 }
 
 function renderNav() {
@@ -2979,7 +3127,7 @@ function renderAll() {
   $('#langBtn').textContent = t('lang_other');
   $('#lockBtn').innerHTML = `${IC.lock}${DEVICE === 'mobile' ? '' : `<span>${t('lock')}</span>`}`;
   if ($('#orgNamesDL')) $('#orgNamesDL').innerHTML = organiserNames().map(n => `<option value="${esc(n)}">`).join('');
-  renderSyncBtn(); renderEditBar(); renderNav(); renderOverview(); renderEvents(); renderTravel(); renderRooms(); renderCatering(); renderSupplies(); renderVendors(); renderBudget(); renderChecklist(); renderNotes(); renderGuests(); renderChecks(); renderOther();
+  renderSyncBtn(); renderEditBar(); renderNav(); renderOverview(); renderEvents(); renderTravel(); renderRooms(); renderCatering(); renderSupplies(); renderVendors(); renderBudget(); renderChecklist(); renderNotes(); renderGuests(); renderChecks();
   $('#footer').innerHTML = `${t('data_as_of')}: ${esc(fmtDateTime(STATE.lastSyncedAt || BASE_DATA.fetchedAt))} · ${esc(BASE_DATA.sheetTitle)} · ${t('readonly_note')}`;
 }
 
@@ -3016,13 +3164,16 @@ document.addEventListener('click', e => {
     current = nav.dataset.nav || nav.dataset.go; localStorage.setItem('wp_tab', current); renderNav(); window.scrollTo(0, 0); return;
   }
 
-  // Relational actions (Checks Fix, Starters, Copy Return, Group PNR Stamp, Vendor Payment, Room Unassign & Share)
+  // Relational actions
   const fix = e.target.closest('[data-fix]');
   if (fix) { runFix(fix.dataset.fix); return; }
   const st = e.target.closest('[data-starter]');
   if (st) {
-    const mod = st.dataset.starter;
-    if (STARTERS[mod]) { M[mod] = clone(STARTERS[mod]); commitEdit(`Loaded ${M[mod].length} Tamil wedding starter items`, { module: mod, items: M[mod] }); }
+    const pack = STARTERS[st.dataset.starter];
+    if (pack) {
+      D[pack.table].push(...clone(pack.items));
+      commitEdit(`Loaded ${pack.items.length} Tamil wedding starter items`, { module: pack.table, items: D[pack.table] });
+    }
     return;
   }
   if (e.target.closest('[data-copyret]')) { openCopyReturnDrawer(); return; }
@@ -3039,10 +3190,10 @@ document.addEventListener('click', e => {
   if (runa) { assignGuestRoomOrStay(runa.dataset.runassign, 'Needs Room'); return; }
   const rsh = e.target.closest('[data-rshare]');
   if (rsh) {
-    const r = M.rooms[Number(rsh.dataset.rshare)];
+    const r = D.rooms[Number(rsh.dataset.rshare)];
     if (r) {
       const occ = roomOccupants(r), W = BASE_DATA.config.wedding || {};
-      const guestsTxt = occ.list.length ? occ.list.map(g => `${g.p.name}${g.p.count > 1 ? ` (×${g.p.count})` : ''}`).join(', ') : (r.assignedTo || 'TBD');
+      const guestsTxt = occ.list.length ? occ.list.map(gr => `${gr.g.name}${gr.g.count > 1 ? ` (×${gr.g.count})` : ''}`).join(', ') : 'TBD';
       const text = [
         `Room Details — ${W.groom?.en || 'Surya'} & ${W.bride?.en || 'Bhavadharani'} Wedding`,
         `Hotel: ${r.hotel}${r.roomNo ? ' · Room #' + r.roomNo : ''}`,
@@ -3066,12 +3217,13 @@ document.addEventListener('click', e => {
   const dl = e.target.closest('[data-del]');
   if (dl) {
     if (!confirm(t('confirm_del'))) return;
-    const [mod, idx] = dl.dataset.del.split(':');
-    if (mod === 'rooms') { deleteRoomWithGuests(Number(idx)); return; }
-    M[mod].splice(Number(idx), 1); commitEdit(t('deleted_toast'), { module: mod, items: M[mod] }); return;
+    const [tbl, idx] = dl.dataset.del.split(':');
+    if (tbl === 'rooms') { deleteRoomWithGuests(Number(idx)); return; }
+    if (tbl === 'expenses') { deleteExpenseRow(Number(idx)); return; }
+    D[tbl].splice(Number(idx), 1);
+    commitEdit(t('deleted_toast'), { module: tbl, items: D[tbl] });
+    return;
   }
-  const cyc = e.target.closest('[data-cycle]');
-  if (cyc) { const [mod, idx] = cyc.dataset.cycle.split(':'); const list = STATUS_CYCLE[mod], item = M[mod][Number(idx)]; item.status = list[(list.indexOf(item.status) + 1) % list.length]; commitEdit(`${t('status_updated')}: ${item.status}`, { module: mod, items: M[mod] }); return; }
   const tsv = e.target.closest('[data-tsv]');
   if (tsv) { copyTabTSV(tsv.dataset.tsv); return; }
   const ged = e.target.closest('[data-gedit]');
@@ -3082,9 +3234,9 @@ document.addEventListener('click', e => {
   if (td) { travelDir = td.dataset.tdir; travelFilter = 'all'; renderTravel(); return; }
   if (e.target.closest('[data-relder]')) { roomElderOnly = !roomElderOnly; renderRooms(); return; }
   const npin = e.target.closest('[data-npin]');
-  if (npin) { const idx = Number(npin.dataset.npin); M.notes[idx].pinned = !M.notes[idx].pinned; commitEdit(M.notes[idx].pinned ? 'Pinned' : 'Unpinned', { module: 'notes', items: M.notes }); return; }
+  if (npin) { const idx = Number(npin.dataset.npin); D.notes[idx].pinned = !D.notes[idx].pinned; commitEdit(D.notes[idx].pinned ? 'Pinned' : 'Unpinned', { module: 'notes', items: D.notes }); return; }
   const nsh = e.target.closest('[data-nshare]');
-  if (nsh) { const n = M.notes[Number(nsh.dataset.nshare)]; const text = `[${n.category}] ${n.title}\n\n${n.message}\n\n— ${n.author}${n.date ? ' (' + n.date + ')' : ''}`; if (navigator.share) navigator.share({ text }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
+  if (nsh) { const n = D.notes[Number(nsh.dataset.nshare)]; const text = `[${n.category}] ${n.title}\n\n${n.message}\n\n— ${n.author}${n.date ? ' (' + n.date + ')' : ''}`; if (navigator.share) navigator.share({ text }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
 
   // Guests interactions
   const gv = e.target.closest('[data-gview]');
@@ -3122,20 +3274,20 @@ document.addEventListener('click', e => {
   else if (b.dataset.act === 'print') { card.classList.add('print-target'); document.body.classList.add('print-one'); window.print(); setTimeout(() => { card.classList.remove('print-target'); document.body.classList.remove('print-one'); }, 500); }
 });
 
-// Direct 1-click inline editors (select dropdowns, bidirectional room pickers & inline text/age/PNR inputs!)
+// Direct 1-click inline editors (select dropdowns, bidirectional room pickers & inline text/age/PNR inputs)
 document.addEventListener('change', e => {
   const gr = e.target.closest('[data-groom]');
   if (gr) { assignGuestRoomOrStay(gr.dataset.groom, gr.value); return; }
   const ra = e.target.closest('[data-rassign]');
   if (ra && ra.value) {
-    const rm = M.rooms[Number(ra.dataset.rassign)];
+    const rm = D.rooms[Number(ra.dataset.rassign)];
     if (rm) assignGuestRoomOrStay(ra.value, 'room:' + roomKey(rm));
     return;
   }
   const ms = e.target.closest('[data-modsel]');
   if (ms) {
-    const [mod, idx, field] = ms.dataset.modsel.split(':');
-    quickUpdateModule(mod, Number(idx), field, ms.value);
+    const [tbl, idx, field] = ms.dataset.modsel.split(':');
+    quickUpdateModule(tbl, Number(idx), field, ms.value);
     return;
   }
   const gs = e.target.closest('[data-gsel-f]');

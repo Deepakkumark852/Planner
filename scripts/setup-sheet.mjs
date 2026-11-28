@@ -1,5 +1,7 @@
-// Safely adds planning tabs with headers and dropdowns to the Google Sheet.
-// Never modifies existing tabs (Train, Hosur, Bus).
+// Safely creates any missing tabs of the normalized 7-tab wedding schema
+// (Guests, Rooms, Events, Vendors, Expenses, Tasks, Notes) with headers,
+// formatting, frozen header rows, dropdowns, and live Sheet formulas.
+// Never modifies existing tabs.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,65 +15,77 @@ function gs(args, json = false) {
   return json ? JSON.parse(out) : out;
 }
 
+const colLetter = n => {
+  let s = '';
+  for (let x = n; x > 0; x = Math.floor((x - 1) / 26)) s = String.fromCharCode(65 + ((x - 1) % 26)) + s;
+  return s;
+};
+
 const TABS = [
   {
-    title: 'Return',
-    headers: ['Sl No', 'Passenger Name', 'Count', 'Mode', 'Date', 'From', 'To', 'Age', 'Gender', 'Train / Vehicle', 'PNR / Seat', 'Notes'],
-    validations: { D: 'Train,Van,Bus,Car,Flight', I: 'Male,Female' },
-  },
-  {
-    title: 'Events',
-    headers: ['Date', 'Time', 'Event (English)', 'Event (Tamil)', 'Location', 'Dress Code', 'Coordinator', 'Status', 'Notes'],
-    validations: { H: 'Planned,Confirmed,Done' },
+    title: 'Guests',
+    headers: ['ID', 'Name', 'Count', 'Age', 'Gender', 'Phone', 'ID Proof', 'ID Number', 'Side', 'Relation', 'Priority', 'Onward Mode', 'Onward Date', 'From', 'Berth', 'Onward PNR', 'Return Mode', 'Return Date', 'Return To', 'Return PNR', 'Stay', 'Room', 'Notes'],
+    validations: {
+      E: 'Male,Female',
+      I: 'Bride,Groom,Common',
+      K: 'VIP,Close Family,Family,Friend,General',
+      L: 'Train,Bus,Van,Road,Car,Flight,Own,Local',
+      O: 'Lower,Middle,Upper,Side Lower,Side Upper,No Preference',
+      Q: 'Train,Bus,Van,Road,Car,Flight,Own',
+      U: 'Needs Room,Room Assigned,Own Stay,Not Staying',
+    },
   },
   {
     title: 'Rooms',
-    headers: ['Hotel / Lodge', 'Room No', 'Room Type', 'Floor / Lift', 'Beds', 'Assigned To', 'Guests Count', 'Check-in', 'Check-out', 'Elder Friendly', 'Status', 'Contact / Notes'],
+    headers: ['Hotel', 'Room No', 'Room Type', 'Floor', 'Beds', 'Check-in', 'Check-out', 'Elder Friendly', 'Status', 'Notes', 'Assigned Guests (Auto)', 'Occupancy (Auto)'],
     validations: {
       C: 'AC Double,AC Triple,AC Family,Non-AC Double,Mandapam Room,Suite',
       D: 'Ground Floor,Lift Available,1st Floor,2nd Floor+',
-      J: 'Yes,No',
-      K: 'To Book,Booked,Checked In',
+      H: 'Yes,No',
+      I: 'To Book,Booked,Checked In',
+    },
+    formulas: row => ({
+      K: `=IF(A${row}="","",IFERROR(TEXTJOIN(", ",TRUE,FILTER(Guests!$B$2:$B,LOWER(TRIM(Guests!$V$2:$V))=LOWER(TRIM(A${row}&IF(B${row}="",""," #"&B${row}))))),""))`,
+      L: `=IF(A${row}="","",SUMIFS(Guests!$C$2:$C,Guests!$V$2:$V,TRIM(A${row}&IF(B${row}="",""," #"&B${row}))))`,
+    }),
+  },
+  {
+    title: 'Events',
+    headers: ['Type', 'Date', 'Time', 'Name (English)', 'Name (Tamil)', 'Location', 'Dress / Menu', 'Expected Guests', 'Panthi Size', 'Coordinator', 'Status', 'Notes'],
+    validations: {
+      A: 'Ceremony,Meal',
+      K: 'Planned,Confirmed,Done',
     },
   },
   {
     title: 'Vendors',
-    headers: ['Category', 'Vendor Name', 'Contact Person', 'Phone', 'Quote (INR)', 'Advance Paid (INR)', 'Balance Due (INR)', 'Due Date', 'Status', 'Notes'],
+    headers: ['Category', 'Vendor Name', 'Contact Person', 'Phone', 'Quote (INR)', 'Due Date', 'Status', 'Notes', 'Paid (Auto)', 'Balance (Auto)'],
     validations: {
       A: 'Mandapam,Catering,Decor & Flowers,Photo & Video,Nadaswaram / Music,Vadhyar,Makeup / Draping,Travels / Cabs,Hotels,Other',
-      I: 'Shortlisted,Booked,Advance Paid,Fully Paid',
+      G: 'Shortlisted,Booked,Advance Paid,Fully Paid',
+    },
+    formulas: row => ({
+      I: `=IF(B${row}="","",SUMIFS(Expenses!$F$2:$F,Expenses!$C$2:$C,B${row}))`,
+      J: `=IF(B${row}="","",MAX(0,N(E${row})-N(I${row})))`,
+    }),
+  },
+  {
+    title: 'Expenses',
+    headers: ['Date', 'Category', 'Vendor', 'Item / Description', 'Estimated (INR)', 'Paid (INR)', 'Paid By', 'Mode', 'Notes'],
+    validations: {
+      B: 'Mandapam,Catering,Travel,Accommodation,Decor & Flowers,Photo & Video,Music / Vadhyar,Apparel & Gold,Thamboolam & Gifts,Cash Envelopes / Tips,Misc',
+      H: 'UPI,Bank Transfer,Cash,Card',
     },
   },
   {
-    title: 'Budget',
-    headers: ['Category', 'Item / Description', 'Estimated (INR)', 'Actual (INR)', 'Paid (INR)', 'Paid By', 'Payment Mode', 'Date', 'Notes'],
+    title: 'Tasks',
+    headers: ['Kind', 'Timeline', 'Category', 'Item / Task', 'Quantity', 'Source', 'Owner', 'Due Date', 'Priority', 'Status', 'Notes'],
     validations: {
-      A: 'Mandapam,Catering,Travel,Accommodation,Decor & Flowers,Photo & Video,Music / Vadhyar,Apparel & Gold,Thamboolam & Gifts,Cash Envelopes / Tips,Misc',
-      G: 'UPI,Bank Transfer,Cash,Card',
-    },
-  },
-  {
-    title: 'Checklist',
-    headers: ['Timeline', 'Area', 'Task', 'Owner', 'Due Date', 'Priority', 'Status', 'Notes'],
-    validations: {
-      A: '60 Days Before,30 Days Before,14 Days Before,7 Days Before,1 Day Before,Wedding Day,Post Wedding',
-      B: 'Transport,Rooms,Hall & Stage,Catering,Rituals & Seer,Vendors,Guests & Invites,General',
-      F: 'High,Medium,Low',
-      G: 'Pending,In Progress,Done',
-    },
-  },
-  {
-    title: 'Catering',
-    headers: ['Date', 'Meal', 'Time', 'Expected Guests', 'Panthi Capacity', 'Menu Highlights', 'Dietary / Elder Notes', 'Coordinator', 'Status'],
-    validations: { I: 'Planned,Confirmed,Done' },
-  },
-  {
-    title: 'Supplies',
-    headers: ['Category', 'Item', 'Quantity', 'Bring From', 'Assigned To', 'Status', 'Notes'],
-    validations: {
-      A: 'Pooja / Vadhyar,Seer Varisai,Thamboolam / Gifts,Garlands & Flowers,Apparel,Invitations,General',
-      D: 'Chennai,Buy in Madurai,Vendor Provided',
-      F: 'To Buy,Ordered,Bought,Packed',
+      A: 'Task,Purchase',
+      B: '60 Days Before,30 Days Before,14 Days Before,7 Days Before,1 Day Before,Wedding Day,Post Wedding',
+      F: 'Chennai,Buy in Madurai,Vendor Provided',
+      I: 'High,Medium,Low',
+      J: 'Pending,In Progress,Done,To Buy,Ordered,Bought,Packed',
     },
   },
   {
@@ -97,7 +111,7 @@ for (const tab of TABS) {
   const sheets = gs(['readonly', 'list-sheets', id, '--json'], true);
   const sheetId = sheets.find(s => s.title === tab.title)?.id;
 
-  const endCol = String.fromCharCode(64 + tab.headers.length);
+  const endCol = colLetter(tab.headers.length);
   const rowStr = tab.headers.map(h => h.replace(/,/g, '\\,')).join(',');
   gs(['mutate', 'write', id, `"${tab.title}!A1:${endCol}1"`, `"${rowStr}"`]);
 
@@ -109,7 +123,15 @@ for (const tab of TABS) {
   for (const [col, values] of Object.entries(tab.validations || {})) {
     gs(['mutate', 'data-validation', id, '--range', `"${tab.title}!${col}2:${col}200"`, '--values', `"${values}"`, '--strict=false']);
   }
+
+  if (tab.formulas) {
+    for (let r = 2; r <= 60; r++) {
+      const f = tab.formulas(r);
+      for (const [col, expr] of Object.entries(f)) {
+        gs(['mutate', 'write', id, `"${tab.title}!${col}${r}"`, `"${expr.replace(/"/g, '\\"')}"`]);
+      }
+    }
+  }
 }
 
-console.log('Done setting up planning tabs.');
-
+console.log('Done setting up normalized wedding tabs.');

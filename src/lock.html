@@ -4,74 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>🔒 Organisers</title>
+<title>Organisers Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="lockStyle">
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%;min-height:100dvh}
   body{
+    position:relative;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
     background:
-      radial-gradient(circle at 50% 18%, rgba(212,162,58,.24), transparent 52%),
-      radial-gradient(circle at 50% 30%, #7d1335, #3a0617 65%, #22030d);
-    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+      radial-gradient(ellipse 75% 55% at 50% 18%, rgba(223,185,107,.18), transparent 60%),
+      radial-gradient(circle at 50% 0%, #6D1437 0%, #440921 55%, #230310 100%);
+    font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,sans-serif;
     color:#fff;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));
   }
+  .bg-art{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.07}
+  .bg-art svg{width:min(640px,130vw);height:auto}
   .box{
-    width:100%;max-width:400px;text-align:center;
-    background:rgba(255,255,255,.06);backdrop-filter:blur(16px);
-    border:1px solid rgba(246,226,174,.38);border-radius:24px;
-    padding:34px 26px 26px;
-    box-shadow:0 24px 64px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.15);
+    position:relative;z-index:2;width:100%;max-width:410px;text-align:center;
+    background:rgba(255,255,255,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(223,185,107,.32);border-radius:26px;
+    padding:36px 28px 28px;
+    box-shadow:0 32px 80px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.14);
   }
-  .ic-ring{
-    width:72px;height:72px;margin:0 auto 14px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:34px;
-    background:radial-gradient(circle, rgba(246,226,174,.22), rgba(212,162,58,.06));
-    border:1px solid rgba(246,226,174,.45);
-    box-shadow:0 0 32px rgba(212,162,58,.24);
+  .box.shake{animation:shake .35s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .emblem{
+    width:62px;height:62px;margin:0 auto 16px;border-radius:18px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(223,185,107,.24),rgba(223,185,107,.06));
+    border:1px solid rgba(223,185,107,.42);color:#F6E2AE;
   }
-  h1{font-family:"Playfair Display","Noto Sans Tamil",serif;font-size:22px;font-weight:700;color:#f6e2ae;margin:0 0 6px}
-  p{margin:0 0 20px;font-size:13.5px;color:#f3dfc0;opacity:.85}
-  input[type=password]{
-    width:100%;min-height:48px;padding:12px 16px;border-radius:12px;
-    border:1px solid rgba(246,226,174,.45);background:rgba(0,0,0,.28);
-    color:#fff;font:inherit;font-size:16px;text-align:center;outline:none;
-    transition:border-color .18s, box-shadow .18s;
+  .emblem svg{width:28px;height:28px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#DFB96B;margin-bottom:6px}
+  h1{font-family:"Cormorant Garamond","Noto Sans Tamil",serif;font-size:28px;font-weight:700;color:#FFF6E5;margin:0 0 6px;line-height:1.15}
+  p{margin:0 0 22px;font-size:13.5px;color:rgba(255,244,226,.78)}
+  .pw-wrap{position:relative}
+  input[type=password],input[type=text]{
+    width:100%;min-height:48px;padding:12px 46px 12px 16px;border-radius:12px;
+    border:1px solid rgba(223,185,107,.38);background:rgba(0,0,0,.28);
+    color:#fff;font:inherit;font-size:16px;outline:none;transition:all .16s;
   }
-  input[type=password]:focus{border-color:#f6e2ae;box-shadow:0 0 0 3px rgba(212,162,58,.25)}
-  label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;margin:14px 0 16px;color:#f3dfc0;opacity:.9;min-height:36px;cursor:pointer}
-  button{
-    width:100%;min-height:48px;padding:12px;border:none;border-radius:12px;
-    background:linear-gradient(135deg,#f6e2ae,#d4a23a 55%,#b88425);
-    color:#320614;font:inherit;font-weight:700;font-size:16px;cursor:pointer;
-    box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .15s, filter .15s;
+  input:focus{border-color:#F6E2AE;box-shadow:0 0 0 3px rgba(223,185,107,.22)}
+  .eye{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:rgba(255,244,226,.72);cursor:pointer;
+    width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;
   }
-  button:hover{filter:brightness(1.06);transform:translateY(-1px)}
-  button:disabled{opacity:.6;transform:none}
-  .err{color:#ffb8b8;font-size:13px;min-height:20px;margin-top:12px}
-  .back{display:inline-block;margin-top:14px;color:#f6e2ae;opacity:.8;font-size:13px;text-decoration:none;border-bottom:1px dashed rgba(246,226,174,.45)}
-  .back:hover{opacity:1}
+  .eye:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .eye svg{width:18px;height:18px}
+  .rem{display:flex;gap:9px;align-items:center;justify-content:center;font-size:13px;margin:14px 0 18px;color:rgba(255,244,226,.86);min-height:34px;cursor:pointer}
+  .rem input{width:16px;height:16px;accent-color:#DFB96B}
+  .submit{
+    width:100%;min-height:48px;padding:12px 18px;border:none;border-radius:12px;
+    background:linear-gradient(135deg,#F6E2AE,#D4A23A);
+    color:#2E0514;font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .15s, filter .15s;
+  }
+  .submit:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .submit:disabled{opacity:.6;transform:none}
+  .err{color:#FFB4B4;font-size:13px;min-height:20px;margin-top:12px;font-weight:500}
+  .back{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:rgba(246,226,174,.78);font-size:13px;text-decoration:none}
+  .back:hover{color:#FFF6E5}
 </style>
 </head>
 <body>
+<div class="bg-art" aria-hidden="true">
+  <svg viewBox="0 0 400 400" fill="none" stroke="#F6E2AE" stroke-width="0.9">
+    <circle cx="200" cy="200" r="185" stroke-dasharray="4 6"/>
+    <circle cx="200" cy="200" r="142"/>
+    <polygon points="200,30 348,200 200,370 52,200"/>
+    <polygon points="200,30 348,200 200,370 52,200" transform="rotate(45 200 200)"/>
+  </svg>
+</div>
 <form class="box" id="f" autocomplete="off">
-  <div class="ic-ring">🪔</div>
-  <h1>Organisers Portal · ஏற்பாட்டாளர்கள்</h1>
-  <p>Enter the passphrase to unlock · கடவுச்சொல்லை உள்ளிடவும்</p>
-  <input type="password" id="pw" placeholder="••••••••••••" autofocus required>
-  <label><input type="checkbox" id="rem"> Remember on this device · இந்த சாதனத்தில் நினைவில் கொள்</label>
-  <button id="go">Unlock Portal · திற</button>
+  <div class="emblem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  </div>
+  <div class="kicker">Private Workspace</div>
+  <h1>Organisers Portal</h1>
+  <p>Enter passphrase to unlock · கடவுச்சொல்லை உள்ளிடவும்</p>
+  <div class="pw-wrap">
+    <input type="password" id="pw" placeholder="Enter passphrase" autofocus required>
+    <button type="button" class="eye" id="eyeBtn" aria-label="Toggle password">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <label class="rem"><input type="checkbox" id="rem"> Remember on this device · நினைவில் கொள்</label>
+  <button class="submit" id="go">Unlock Portal · திற</button>
   <div class="err" id="err"></div>
-  <a class="back" href="./index.html">← Back to Wedding Invitation · அழைப்பிதழுக்குத் திரும்பு</a>
+  <a class="back" href="./index.html">← Wedding Invitation</a>
 </form>
 <script>
 (() => {
 const P = { salt:'__SALT__', iv:'__IV__', iter:__ITER__, ct:'__CT__' };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+
+document.getElementById('eyeBtn').onclick = () => {
+  const pw = document.getElementById('pw');
+  pw.type = pw.type === 'password' ? 'text' : 'password';
+};
 
 async function derive(pw) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
@@ -118,7 +153,7 @@ async function tryStored() {
 
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
-  const btn = document.getElementById('go'), err = document.getElementById('err');
+  const btn = document.getElementById('go'), err = document.getElementById('err'), box = document.getElementById('f');
   btn.disabled = true; err.textContent = 'Unlocking… · திறக்கிறது…';
   try {
     const raw = await derive(document.getElementById('pw').value);
@@ -127,7 +162,8 @@ document.getElementById('f').addEventListener('submit', async e => {
     store.setItem('wp_key', JSON.stringify({ salt:P.salt, key:toB64(raw) }));
     show(html);
   } catch {
-    err.textContent = 'Wrong password · தவறான கடவுச்சொல்';
+    err.textContent = 'Wrong passphrase · தவறான கடவுச்சொல்';
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
     btn.disabled = false;
   }
 });

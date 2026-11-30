@@ -1884,16 +1884,62 @@ function openCopyReturnDrawer() {
   };
 }
 
-// Stamp Train Name & PNR across an entire 6-person IRCTC booking group in 1 click
+// Group train passengers by actual booked PNR first, then chunk remaining unbooked passengers into max-6-seat IRCTC batches
+function extractPnrKey(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = /\b(\d{10})\b/.exec(s);
+  if (m) return m[1];
+  return s.split('·')[0].trim();
+}
+function trainGroups(x) {
+  const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
+  const bookedMap = new Map();
+  const unbooked = [];
+  for (const p of x.people || []) {
+    const k = extractPnrKey(p[pnrField]);
+    if (k) {
+      if (!bookedMap.has(k)) bookedMap.set(k, []);
+      bookedMap.get(k).push(p);
+    } else {
+      unbooked.push(p);
+    }
+  }
+  const out = [];
+  for (const [pnrKey, people] of bookedMap.entries()) {
+    const sample = String(people[0]?.[pnrField] || '');
+    const trainName = sample.includes(' / ') ? sample.split(' / ')[0].trim() : '';
+    out.push({ booked: true, pnrKey, trainName, people });
+  }
+  let batch = [], batchSeats = 0, uIdx = 0;
+  const flush = () => { if (batch.length) { uIdx++; out.push({ booked: false, pnrKey: '', trainName: '', batchNo: uIdx, people: batch }); batch = []; batchSeats = 0; } };
+  for (const p of unbooked) {
+    const c = Math.max(1, Number(p.count || 1));
+    if (batch.length && batchSeats + c > 6) flush();
+    batch.push(p);
+    batchSeats += c;
+    if (batchSeats >= 6) flush();
+  }
+  flush();
+  return out;
+}
+
+// Stamp Train Name & PNR across a specific PNR / unbooked IRCTC batch in 1 click (preserves individual seat suffixes)
 function stampGroupPnr(tripId, grpIdx, trainVal, pnrVal) {
   const tr = trips.find(x => x.id === tripId);
   if (!tr) return;
-  const slice = tr.people.slice(grpIdx * 6, grpIdx * 6 + 6);
-  if (!slice.length) return;
-  const combined = [String(trainVal || '').trim(), String(pnrVal || '').trim()].filter(Boolean).join(' / ');
+  const grp = trainGroups(tr)[grpIdx];
+  if (!grp || !grp.people.length) return;
+  const tVal = String(trainVal || '').trim(), pVal = String(pnrVal || '').trim();
+  const base = [tVal, pVal].filter(Boolean).join(' / ');
   const field = tr.direction === 'return' ? 'returnPnr' : 'onwardPnr';
-  for (const g of slice) g[field] = combined;
-  commitEdit(`Stamped PNR for ${slice.length} passenger(s)`, { module: 'guest_batch_upsert', guests: slice });
+  for (const g of grp.people) {
+    const oldSeat = !pVal.includes('·') && String(g[field] || '').includes('·')
+      ? ' · ' + String(g[field]).split('·').slice(1).join('·').trim()
+      : '';
+    g[field] = base ? base + oldSeat : '';
+  }
+  commitEdit(`Stamped PNR for ${grp.people.length} passenger(s)`, { module: 'guest_batch_upsert', guests: grp.people });
 }
 
 // Quick "+ Payment" Drawer for Vendors — writes directly to the single Expenses ledger + updates Vendor status!
@@ -2102,11 +2148,20 @@ function renderOverview() {
   const dl = trips.map(x => ({ x, ir: irctc(x) })).filter(o => o.ir && o.ir.cls !== 'p-grey').sort((a, b) => cmpDate(a.ir.openDate, b.ir.openDate));
   h += `<div class="card" style="margin:0"><div class="card-title"><h3>${IC.travel}<span>${t('deadlines')}</span></h3></div>
     <div class="muted" style="margin-bottom:8px">${t('deadline_note', { d: BASE_DATA.config.irctcAdvanceDays || 60 })}</div>
-    ${dl.length ? dl.map(({ x, ir }) => `<div class="deadline">
+    ${dl.length ? dl.map(({ x, ir }) => {
+      const tgs = trainGroups(x);
+      const bookedPax = tgs.filter(g => g.booked).reduce((s, g) => s + g.people.reduce((a, p) => a + Number(p.count || 1), 0), 0);
+      const totalPax = heads(x);
+      const leftPnrs = tgs.filter(g => !g.booked).length;
+      const subTxt = bookedPax >= totalPax ? `All ${totalPax} booked ✓` : bookedPax > 0 ? `${bookedPax}/${totalPax} booked · ${pnrLabel(leftPnrs)} left` : `${peopleLabel(totalPax)} · ${pnrLabel(ir.pnrs)}`;
+      const pillCls = bookedPax >= totalPax ? 'p-green' : ir.cls;
+      const pillTxt = bookedPax >= totalPax ? 'Booked ✓' : ir.status;
+      return `<div class="deadline">
       <div class="d">${fmtDate(ir.openDate)}</div>
-      <div class="m"><b>${fmtDate(x.date, true)}</b> · ${esc(city(x.from))} → ${esc(city(x.to))}<div class="muted">${peopleLabel(heads(x))} · ${pnrLabel(ir.pnrs)}</div></div>
-      <span class="pill ${ir.cls}">${esc(ir.status)}</span>
-    </div>`).join('') : '<div class="muted">No upcoming train booking deadlines.</div>'}
+      <div class="m"><b>${fmtDate(x.date, true)}</b> · ${esc(city(x.from))} → ${esc(city(x.to))}<div class="muted">${subTxt}</div></div>
+      <span class="pill ${pillCls}">${esc(pillTxt)}</span>
+    </div>`;
+    }).join('') : '<div class="muted">No upcoming train booking deadlines.</div>'}
   </div></div>`;
 
   $('#sec-overview').innerHTML = h;
@@ -2142,11 +2197,12 @@ function renderEvents() {
   $('#sec-events').innerHTML = h;
 }
 
-// ---------- 3. Travel (Boarding-Pass Cards Derived Live from Guests + Group PNR Stamping + Bulk Return Planner) ----------
+// ---------- 3. Travel (Boarding-Pass Cards Derived Live from Guests + PNR-Aware Grouping + Bulk Return Planner) ----------
 function tripCard(x) {
   const n = heads(x), ir = irctc(x), isTrain = x.mode === 'train';
   const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
-  const groups = isTrain ? chunk(x.people, 6) : [x.people];
+  const groups = isTrain ? trainGroups(x) : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, people: x.people }];
+  const allBooked = isTrain && groups.length > 0 && groups.every(g => g.booked);
   let h = `<div class="card trip" data-id="${esc(x.id)}">
     <div class="trip-banner">
       <div class="trip-route">
@@ -2157,17 +2213,18 @@ function tripCard(x) {
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="pill p-wine">${fmtDate(x.date)}</span>
         <span class="pill p-gold">${peopleLabel(n)}</span>
-        ${ir ? `<span class="pill ${ir.cls}">${esc(ir.status)}</span>` : ''}
+        ${allBooked ? `<span class="pill p-green">All Booked ✓</span>` : (ir ? `<span class="pill ${ir.cls}">${esc(ir.status)}</span>` : '')}
       </div>
     </div>`;
 
   if (isTrain) {
-    h += `<div class="pnr-pills">${groups.map((grp, i) => {
-      const grpHeads = grp.reduce((s, p) => s + Number(p.count || 1), 0);
-      const booked = grp.every(p => p[pnrField]);
-      return `<span class="pnr-slot" style="${booked ? 'background:var(--green-soft);color:var(--green);border-color:#B5DFC0' : ''}">PNR ${i + 1}: <b>${grpHeads}/6</b>${booked ? ' ✓' : ''}</span>`;
+    h += `<div class="pnr-pills">${groups.map(grp => {
+      const grpHeads = grp.people.reduce((s, p) => s + Number(p.count || 1), 0);
+      return grp.booked
+        ? `<span class="pnr-slot" style="background:var(--green-soft);color:var(--green);border-color:#B5DFC0">PNR ${esc(grp.pnrKey)}: <b>${grpHeads}/6</b> ✓</span>`
+        : `<span class="pnr-slot">To Book ${grp.batchNo}: <b>${grpHeads}/6</b></span>`;
     }).join('')}
-      ${ir ? `<span class="muted" style="align-self:center;margin-left:4px">${t('opens_on')}: ${fmtDate(ir.openDate)}</span>` : ''}</div>`;
+      ${ir && !allBooked ? `<span class="muted" style="align-self:center;margin-left:4px">${t('opens_on')}: ${fmtDate(ir.openDate)}</span>` : ''}</div>`;
   } else {
     const cap = vehicleCap(n), pct = Math.min(100, Math.round((n / cap) * 100));
     h += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${esc(vehicle(n))}</b></span><span class="muted">${n} / ${cap} seats</span></div>
@@ -2181,29 +2238,28 @@ function tripCard(x) {
   const berthOpts = ['Lower','Middle','Upper','Side Lower','Side Upper','No Preference'];
   groups.forEach((grp, i) => {
     if (isTrain) {
-      const sample = grp.find(p => p[pnrField])?.[pnrField] || '';
-      const parts = sample.includes(' / ') ? sample.split(' / ') : ['', sample];
-      const preTrain = parts[0] || '', prePnr = parts.slice(1).join(' / ') || '';
-      const grpHeads = grp.reduce((s, p) => s + Number(p.count || 1), 0);
-      h += `<div class="grp">${t('group', { n: i + 1 })} · ${peopleLabel(grpHeads)}</div>
+      const grpHeads = grp.people.reduce((s, p) => s + Number(p.count || 1), 0);
+      const titleHtml = grp.booked
+        ? `<span class="pill p-green" style="margin-right:6px">Booked ✓</span>PNR ${esc(grp.pnrKey)}${grp.trainName ? ' · ' + esc(grp.trainName) : ''} · ${peopleLabel(grpHeads)}`
+        : `To Book · Batch ${grp.batchNo} · ${peopleLabel(grpHeads)}`;
+      h += `<div class="grp">${titleHtml}</div>
       <div class="pnr-bar" data-pnrgrp="${esc(x.id)}|${i}">
-        <input type="text" data-pnr-train value="${esc(preTrain)}" placeholder="Train (e.g. 12637 Pandian)">
-        <input type="text" data-pnr-code value="${esc(prePnr)}" placeholder="PNR / Coach-Seat">
-        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${i}">Apply to Group (${grp.length})</button>
+        <input type="text" data-pnr-train value="${esc(grp.trainName)}" placeholder="Train (e.g. 12637 Pandian (3A))">
+        <input type="text" data-pnr-code value="${esc(grp.pnrKey)}" placeholder="PNR / Coach-Seat">
+        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${i}">${grp.booked ? 'Update' : 'Apply to'} Group (${grp.people.length})</button>
       </div>`;
     }
     h += `<div class="tbl"><table><thead><tr><th>#</th><th>${t('col_name')}</th>` +
       (isTrain ? `<th>${t('col_age')}</th><th>${t('col_gender')}</th><th>${t('col_berth')}</th><th>${t('col_pnr')}</th>` : `<th class="num">${t('col_count')}</th><th>${t('col_age')}</th><th>${t('col_id')}</th>`) +
       `<th></th></tr></thead><tbody>`;
-    grp.forEach((p, j) => {
-      const seq = isTrain ? (i * 6 + j + 1) : (j + 1);
+    grp.people.forEach((p, j) => {
       const pnrDisp = p[pnrField] || '';
-      h += `<tr><td class="muted">${seq}</td><td><b>${esc(p.name)}</b>${p.count > 1 && isTrain ? ` <span class="pill p-gold">×${p.count}</span>` : ''}${p.notes ? `<div class="muted" style="font-size:11.5px">${esc(p.notes)}</div>` : ''}</td>` +
+      h += `<tr><td class="muted">${j + 1}</td><td><b>${esc(p.name)}</b>${p.count > 1 && isTrain ? ` <span class="pill p-gold">×${p.count}</span>` : ''}${p.notes ? `<div class="muted" style="font-size:11.5px">${esc(p.notes)}</div>` : ''}</td>` +
         (isTrain
           ? `<td><input class="cell-in ${!p.age ? 'miss-in' : ''}" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(p.id)}"></td>
              <td>${inlineSelect(!p.gender ? 'p-red' : 'p-grey', `data-gsel-f="gender" data-gid="${esc(p.id)}"`, [{v:'Male',l:'M'},{v:'Female',l:'F'}], p.gender || '')}</td>
              <td>${inlineSelect('p-grey', `data-gsel-f="berth" data-gid="${esc(p.id)}"`, berthOpts, p.berth || '')}</td>
-             <td><input class="cell-in" style="width:138px" type="text" placeholder="Train / PNR" value="${esc(pnrDisp)}" data-gin="${pnrField}" data-gid="${esc(p.id)}"></td>`
+             <td><input class="cell-in" style="width:210px" type="text" placeholder="Train / PNR" value="${esc(pnrDisp)}" data-gin="${pnrField}" data-gid="${esc(p.id)}"></td>`
           : `<td class="num"><b>${p.count}</b></td>
              <td><input class="cell-in" type="text" inputmode="numeric" placeholder="–" value="${esc(p.age || '')}" data-gin="age" data-gid="${esc(p.id)}"></td>
              <td>${cellOpt([p.idType, p.idDetails].filter(Boolean).join(': '))}</td>`) +
@@ -2211,7 +2267,7 @@ function tripCard(x) {
     });
     h += `</tbody></table></div>`;
   });
-  if (ir && ir.cls !== 'p-grey') h += `<div class="tip">${t('irctc_tips')}</div>`;
+  if (ir && !allBooked && ir.cls !== 'p-grey') h += `<div class="tip">${t('irctc_tips')}</div>`;
   h += `<div class="actions">
     <button class="btn sm" data-act="copy">${IC.copy}<span>${t('copy')}</span></button>
     <button class="btn ghost sm" data-act="share">${IC.share}<span>${t('share')}</span></button>
@@ -2224,9 +2280,15 @@ function tripText(x) {
   const isTrain = x.mode === 'train';
   const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
   const lines = [`${modeName(x.mode)} · ${city(x.from)} → ${city(x.to)}`, fmtDate(x.date), peopleLabel(heads(x)), ''];
-  (isTrain ? chunk(x.people, 6) : [x.people]).forEach((grp, i) => {
-    if (isTrain) lines.push(`— ${t('group', { n: i + 1 })} —`);
-    grp.forEach((p, j) => {
+  const groups = isTrain ? trainGroups(x) : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, people: x.people }];
+  groups.forEach(grp => {
+    if (isTrain) {
+      const grpHeads = grp.people.reduce((s, p) => s + Number(p.count || 1), 0);
+      lines.push(grp.booked
+        ? `— PNR ${grp.pnrKey}${grp.trainName ? ' · ' + grp.trainName : ''} (${peopleLabel(grpHeads)}) —`
+        : `— To Book · Batch ${grp.batchNo} (${peopleLabel(grpHeads)}) —`);
+    }
+    grp.people.forEach((p, j) => {
       const extra = [p.age, p.gender, p[pnrField]].filter(Boolean).join(', ');
       const hasPlus = /\+\s*\d+/.test(p.name || '');
       lines.push(`${j + 1}. ${p.name}${extra ? ` (${extra})` : ''}${p.count > 1 && !hasPlus ? ` ×${p.count}` : ''}`);

@@ -679,8 +679,12 @@ const I18N = {
     budget_by_cat:'Spend by Category', payment_log:'Expense Ledger',
     g_entries:'{n} entries', g_headcount:'Filtered Headcount', g_ready:'Data Readiness', g_elders:'Elders (60+)', g_checked:'Checked In',
     g_by_mode:'Travel Mode Split', g_by_city:'Origin & Readiness', g_avg_age:'Avg age', g_age_known:'ages recorded',
-    g_filter_mode:'Mode', g_filter_city:'Origin', g_filter_date:'Date', g_filter_quick:'Quick', g_group_by:'Group',
-    g_grp_none:'No Grouping', g_grp_date:'By Arrival Date', g_grp_mode:'By Travel Mode', g_grp_city:'By Origin City', g_grp_return:'By Return Plan', g_grp_status:'By Readiness',
+    g_filter_mode:'Mode', g_filter_city:'Origin', g_filter_date:'Date', g_filter_booked:'Booked', g_filter_quick:'Quick', g_group_by:'Group',
+    g_grp_none:'No Grouping', g_grp_date:'By Arrival Date', g_grp_mode:'By Travel Mode', g_grp_city:'By Origin City', g_grp_booked:'By Booking / Assignment', g_grp_return:'By Return Plan', g_grp_status:'By Readiness',
+    g_booked_any:'Any Booked / Assigned', g_booked_none:'Not Yet Booked / Assigned', g_booked_travel:'Ticket Booked (Any PNR)', g_booked_onward:'Onward Ticket Booked', g_unbooked_onward:'Onward Ticket Unbooked', g_booked_return:'Return Ticket Booked', g_booked_room:'Room Assigned', g_unassigned_room:'Room Unassigned', g_booked_both:'Fully Booked (Ticket + Room)',
+    g_tickets_booked:'Tickets Booked', g_rooms_assigned:'Rooms Assigned',
+    tr_filter_booked:'Booking', tr_booked_only:'Booked Only (PNR)', tr_unbooked_only:'Unbooked Only',
+    rm_occ_all:'Occupancy: All', rm_occ_assigned:'Assigned Only', rm_occ_open:'Open / Available Beds', rm_occ_full:'Full / Over Capacity',
     g_only_elders:'Elders (60+)', g_only_multi:'Multi-person (+1)', g_only_checked:'Checked in', g_reset:'Reset',
     g_col_origin:'Origin', g_col_status:'Status', g_col_roll:'Check-in', g_col_entries:'Entries', g_col_share:'Share',
     g_status_ready:'Ready', g_status_missing:'Needs info', g_selected:'{e} selected ({p} pax)', g_all_filtered:'{e} entries · {p} pax',
@@ -772,8 +776,12 @@ const I18N = {
     budget_by_cat:'பிரிவு வாரியாக செலவு', payment_log:'செலவுப் பட்டியல்',
     g_entries:'{n} பதிவுகள்', g_headcount:'வடிகட்டிய மொத்தம்', g_ready:'தயார் நிலை', g_elders:'பெரியவர்கள் (60+)', g_checked:'வருகை பதிவு',
     g_by_mode:'பயண முறை பகிர்வு', g_by_city:'ஊர் & தயார் நிலை', g_avg_age:'சராசரி வயது', g_age_known:'வயது பதிவு',
-    g_filter_mode:'முறை', g_filter_city:'ஊர்', g_filter_date:'தேதி', g_filter_quick:'விரைவு', g_group_by:'குழு',
-    g_grp_none:'குழுவாக்கம் இல்லை', g_grp_date:'தேதி வாரியாக', g_grp_mode:'முறை வாரியாக', g_grp_city:'ஊர் வாரியாக', g_grp_return:'திரும்பும் பயணம் வாரியாக', g_grp_status:'நிலை வாரியாக',
+    g_filter_mode:'முறை', g_filter_city:'ஊர்', g_filter_date:'தேதி', g_filter_booked:'முன்பதிவு', g_filter_quick:'விரைவு', g_group_by:'குழு',
+    g_grp_none:'குழுவாக்கம் இல்லை', g_grp_date:'தேதி வாரியாக', g_grp_mode:'முறை வாரியாக', g_grp_city:'ஊர் வாரியாக', g_grp_booked:'முன்பதிவு வாரியாக', g_grp_return:'திரும்பும் பயணம் வாரியாக', g_grp_status:'நிலை வாரியாக',
+    g_booked_any:'முன்பதிவு / ஒதுக்கீடு உள்ளவர்', g_booked_none:'இன்னும் முன்பதிவு இல்லை', g_booked_travel:'டிக்கெட் முன்பதிவு (PNR)', g_booked_onward:'செல்லும் டிக்கெட் உள்ளது', g_unbooked_onward:'செல்லும் டிக்கெட் இல்லை', g_booked_return:'திரும்பும் டிக்கெட் உள்ளது', g_booked_room:'அறை ஒதுக்கப்பட்டது', g_unassigned_room:'அறை ஒதுக்கப்படவில்லை', g_booked_both:'டிக்கெட் + அறை இரண்டும்',
+    g_tickets_booked:'டிக்கெட் முன்பதிவு', g_rooms_assigned:'அறை ஒதுக்கீடு',
+    tr_filter_booked:'நிலை', tr_booked_only:'முன்பதிவு ஆனவை (PNR)', tr_unbooked_only:'முன்பதிவு ஆகாதவை',
+    rm_occ_all:'ஒதுக்கீடு: அனைத்தும்', rm_occ_assigned:'ஒதுக்கப்பட்ட அறைகள்', rm_occ_open:'காலி இருக்கை உள்ளவை', rm_occ_full:'நிரம்பியவை',
     g_only_elders:'பெரியவர்கள் (60+)', g_only_multi:'குடும்பம் (+1)', g_only_checked:'வருகை பதிவானோர்', g_reset:'மீட்டமை',
     g_col_origin:'ஊர்', g_col_status:'நிலை', g_col_roll:'வருகை', g_col_entries:'பதிவுகள்', g_col_share:'பங்கு',
     g_status_ready:'தயார்', g_status_missing:'விவரம் தேவை', g_selected:'{e} தேர்வு ({p} நபர்)', g_all_filtered:'{e} பதிவு · {p} நபர்',
@@ -1033,10 +1041,10 @@ function detectDevice() {
 detectDevice();
 let gFiltersOpen = DEVICE !== 'mobile';
 let gView = DEVICE === 'mobile' ? 'cards' : 'table'; // 'table' | 'cards' | 'grouped'
-let travelDir = 'onward', travelFilter = 'all';
-let roomElderOnly = false, roomHotel = 'all';
+let travelDir = 'onward', travelFilter = 'all', travelBooked = 'all';
+let roomElderOnly = false, roomHotel = 'all', roomOcc = 'all', roomGuestTab = 'unassigned';
 let vendorCat = 'all', supplyCat = 'all', taskFilter = 'all', noteFilter = 'all', noteQuery = '';
-let guestQuery = '', gMode = 'all', gCity = 'all', gDate = 'all', gSide = 'all', gPrio = 'all', gStay = 'all', gQuick = 'all';
+let guestQuery = '', gMode = 'all', gCity = 'all', gDate = 'all', gSide = 'all', gPrio = 'all', gStay = 'all', gBooked = 'all', gQuick = 'all';
 let gGroupBy = 'date', gSortKey = 'date', gSortDir = 1;
 const PRIO_ORDER = { 'VIP':0, 'Close Family':1, 'Family':2, 'Friend':3, 'General':4 };
 const prioCls = p => p === 'VIP' ? 'p-red' : p === 'Close Family' ? 'p-gold' : p === 'Family' ? 'p-green' : p === 'Friend' ? 'p-amber' : 'p-grey';
@@ -2201,8 +2209,24 @@ function renderEvents() {
 function tripCard(x) {
   const n = heads(x), ir = irctc(x), isTrain = x.mode === 'train';
   const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
-  const groups = isTrain ? trainGroups(x) : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, people: x.people }];
-  const allBooked = isTrain && groups.length > 0 && groups.every(g => g.booked);
+  const allGroups = isTrain
+    ? trainGroups(x).map((g, i) => ({ ...g, origIdx: i }))
+    : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, origIdx: 0, people: x.people }];
+  let groups = allGroups;
+  if (travelBooked !== 'all') {
+    if (isTrain) {
+      groups = allGroups.filter(g => travelBooked === 'booked' ? g.booked : !g.booked);
+    } else {
+      const filtPeople = x.people.filter(p => {
+        const hasP = !!String(p[pnrField] || '').trim();
+        return travelBooked === 'booked' ? hasP : !hasP;
+      });
+      groups = filtPeople.length ? [{ ...allGroups[0], people: filtPeople }] : [];
+    }
+  }
+  if (!groups.length) return '';
+  const allBooked = isTrain && allGroups.length > 0 && allGroups.every(g => g.booked);
+  const shownHeads = groups.reduce((s, g) => s + g.people.reduce((a, p) => a + Number(p.count || 1), 0), 0);
   let h = `<div class="card trip" data-id="${esc(x.id)}">
     <div class="trip-banner">
       <div class="trip-route">
@@ -2212,7 +2236,7 @@ function tripCard(x) {
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="pill p-wine">${fmtDate(x.date)}</span>
-        <span class="pill p-gold">${peopleLabel(n)}</span>
+        <span class="pill p-gold">${travelBooked !== 'all' && shownHeads !== n ? `${shownHeads}/${n} pax` : peopleLabel(n)}</span>
         ${allBooked ? `<span class="pill p-green">All Booked ✓</span>` : (ir ? `<span class="pill ${ir.cls}">${esc(ir.status)}</span>` : '')}
       </div>
     </div>`;
@@ -2226,27 +2250,27 @@ function tripCard(x) {
     }).join('')}
       ${ir && !allBooked ? `<span class="muted" style="align-self:center;margin-left:4px">${t('opens_on')}: ${fmtDate(ir.openDate)}</span>` : ''}</div>`;
   } else {
-    const cap = vehicleCap(n), pct = Math.min(100, Math.round((n / cap) * 100));
-    h += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${esc(vehicle(n))}</b></span><span class="muted">${n} / ${cap} seats</span></div>
+    const cap = vehicleCap(shownHeads), pct = Math.min(100, Math.round((shownHeads / cap) * 100));
+    h += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span><b>${esc(vehicle(shownHeads))}</b></span><span class="muted">${shownHeads} / ${cap} seats</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
-    const stops = pickupBreakdown(x);
+    const stops = pickupBreakdown({ ...x, people: groups[0].people });
     if (stops.length > 1 || (stops.length === 1 && !/\/ Main$/.test(stops[0][0]))) {
       h += `<div class="pickup-strip">${stops.map(([stop, cnt]) => `<span class="pickup-pill">${esc(stop)}: <b>${cnt}</b></span>`).join('')}</div>`;
     }
   }
 
   const berthOpts = ['Lower','Middle','Upper','Side Lower','Side Upper','No Preference'];
-  groups.forEach((grp, i) => {
+  groups.forEach(grp => {
     if (isTrain) {
       const grpHeads = grp.people.reduce((s, p) => s + Number(p.count || 1), 0);
       const titleHtml = grp.booked
         ? `<span class="pill p-green" style="margin-right:6px">Booked ✓</span>PNR ${esc(grp.pnrKey)}${grp.trainName ? ' · ' + esc(grp.trainName) : ''} · ${peopleLabel(grpHeads)}`
         : `To Book · Batch ${grp.batchNo} · ${peopleLabel(grpHeads)}`;
       h += `<div class="grp">${titleHtml}</div>
-      <div class="pnr-bar" data-pnrgrp="${esc(x.id)}|${i}">
+      <div class="pnr-bar" data-pnrgrp="${esc(x.id)}|${grp.origIdx}">
         <input type="text" data-pnr-train value="${esc(grp.trainName)}" placeholder="Train (e.g. 12637 Pandian (3A))">
         <input type="text" data-pnr-code value="${esc(grp.pnrKey)}" placeholder="PNR / Coach-Seat">
-        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${i}">${grp.booked ? 'Update' : 'Apply to'} Group (${grp.people.length})</button>
+        <button type="button" class="btn sm" data-pnrstamp="${esc(x.id)}|${grp.origIdx}">${grp.booked ? 'Update' : 'Apply to'} Group (${grp.people.length})</button>
       </div>`;
     }
     h += `<div class="tbl"><table><thead><tr><th>#</th><th>${t('col_name')}</th>` +
@@ -2279,8 +2303,18 @@ function tripCard(x) {
 function tripText(x) {
   const isTrain = x.mode === 'train';
   const pnrField = x.direction === 'return' ? 'returnPnr' : 'onwardPnr';
-  const lines = [`${modeName(x.mode)} · ${city(x.from)} → ${city(x.to)}`, fmtDate(x.date), peopleLabel(heads(x)), ''];
-  const groups = isTrain ? trainGroups(x) : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, people: x.people }];
+  const allGroups = isTrain ? trainGroups(x) : [{ booked: false, pnrKey: '', trainName: '', batchNo: 0, people: x.people }];
+  let groups = allGroups;
+  if (travelBooked !== 'all') {
+    if (isTrain) groups = allGroups.filter(g => travelBooked === 'booked' ? g.booked : !g.booked);
+    else {
+      const filt = x.people.filter(p => travelBooked === 'booked' ? !!String(p[pnrField] || '').trim() : !String(p[pnrField] || '').trim());
+      groups = filt.length ? [{ ...allGroups[0], people: filt }] : [];
+    }
+  }
+  const shownHeads = groups.reduce((s, g) => s + g.people.reduce((a, p) => a + Number(p.count || 1), 0), 0);
+  const tag = travelBooked === 'booked' ? ' · Booked Only' : travelBooked === 'unbooked' ? ' · Unbooked Only' : '';
+  const lines = [`${modeName(x.mode)} · ${city(x.from)} → ${city(x.to)}${tag}`, fmtDate(x.date), peopleLabel(shownHeads), ''];
   groups.forEach(grp => {
     if (isTrain) {
       const grpHeads = grp.people.reduce((s, p) => s + Number(p.count || 1), 0);
@@ -2303,6 +2337,10 @@ function renderTravel() {
   const orgOnwardCount = orgOnward.reduce((s, x) => s + heads(x), 0);
   const retCount = ret.reduce((s, x) => s + heads(x), 0);
   const list = travelDir === 'onward' ? orgOnward : ret;
+  const pnrField = travelDir === 'return' ? 'returnPnr' : 'onwardPnr';
+  const dirBookedPax = list.reduce((s, x) => s + x.people.filter(p => String(p[pnrField] || '').trim()).reduce((a, p) => a + Number(p.count || 1), 0), 0);
+  const dirTotalPax = list.reduce((s, x) => s + heads(x), 0);
+  const dirUnbookedPax = Math.max(0, dirTotalPax - dirBookedPax);
   const dates = [...new Set(list.map(x => x.date || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
   let h = `<div class="sec-head">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -2313,6 +2351,11 @@ function renderTravel() {
       ${list.length ? `<select class="dd ${travelFilter !== 'all' ? 'active' : ''}" id="travelDateDD">
         <option value="all">${t('col_date')}: ${t('all')}</option>
         ${dates.map(d => `<option value="${d}" ${travelFilter === d ? 'selected' : ''}>${d === 'none' ? t('date_unset') : fmtDate(d, true)}</option>`).join('')}
+      </select>
+      <select class="dd ${travelBooked !== 'all' ? 'active' : ''}" id="travelBookedDD">
+        <option value="all">${t('tr_filter_booked')}: ${t('all')} (${dirTotalPax})</option>
+        <option value="booked" ${travelBooked === 'booked' ? 'selected' : ''}>${t('tr_booked_only')} (${dirBookedPax})</option>
+        <option value="unbooked" ${travelBooked === 'unbooked' ? 'selected' : ''}>${t('tr_unbooked_only')} (${dirUnbookedPax})</option>
       </select>` : ''}
     </div>
     <div class="acts">
@@ -2328,9 +2371,11 @@ function renderTravel() {
       </div></div>`;
     return;
   }
-  h += list.filter(x => travelFilter === 'all' || (x.date || 'none') === travelFilter).map(tripCard).join('');
+  const cards = list.filter(x => travelFilter === 'all' || (x.date || 'none') === travelFilter).map(tripCard).filter(Boolean).join('');
+  h += cards || `<div class="card empty muted">No ${travelBooked === 'booked' ? 'booked' : 'unbooked'} passengers match the selected filter.</div>`;
   $('#sec-travel').innerHTML = h;
   if ($('#travelDateDD')) $('#travelDateDD').onchange = e => { travelFilter = e.target.value; renderTravel(); };
+  if ($('#travelBookedDD')) $('#travelBookedDD').onchange = e => { travelBooked = e.target.value; renderTravel(); };
 }
 
 // ---------- 4. Rooms (Interactive 2-Column Allocation Board <-> Single Guests Table) ----------
@@ -2352,12 +2397,26 @@ function renderRooms() {
   </div>`;
 
   const hotels = [...new Set(D.rooms.map(r => r.hotel || 'Other'))];
-  const indexed = D.rooms.map((r, idx) => ({ r, idx })).filter(({ r }) => (roomHotel === 'all' || (r.hotel || 'Other') === roomHotel) && (!roomElderOnly || r.elderFriendly));
+  const indexed = D.rooms.map((r, idx) => ({ r, idx, occ: roomOccupants(r) })).filter(({ r, occ }) => {
+    if (roomHotel !== 'all' && (r.hotel || 'Other') !== roomHotel) return false;
+    if (roomElderOnly && !r.elderFriendly) return false;
+    const beds = Number(r.beds || 0);
+    if (roomOcc === 'assigned' && occ.pax === 0) return false;
+    if (roomOcc === 'open' && beds > 0 && occ.pax >= beds) return false;
+    if (roomOcc === 'full' && !(beds > 0 && occ.pax >= beds)) return false;
+    return true;
+  });
   if (D.rooms.length) {
     h += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <select class="dd ${roomHotel !== 'all' ? 'active' : ''}" id="roomHotelDD">
         <option value="all">${t('col_hotel')}: ${t('all')}</option>
         ${hotels.map(ht => `<option value="${esc(ht)}" ${roomHotel === ht ? 'selected' : ''}>${esc(ht)}</option>`).join('')}
+      </select>
+      <select class="dd ${roomOcc !== 'all' ? 'active' : ''}" id="roomOccDD">
+        <option value="all">${t('rm_occ_all')}</option>
+        <option value="assigned" ${roomOcc === 'assigned' ? 'selected' : ''}>${t('rm_occ_assigned')}</option>
+        <option value="open" ${roomOcc === 'open' ? 'selected' : ''}>${t('rm_occ_open')}</option>
+        <option value="full" ${roomOcc === 'full' ? 'selected' : ''}>${t('rm_occ_full')}</option>
       </select>
       <button class="chip ${roomElderOnly ? 'on' : ''}" data-relder="1">${t('elder_only')}</button>
     </div>`;
@@ -2367,7 +2426,7 @@ function renderRooms() {
   if (!D.rooms.length) {
     leftHtml = emptyCard(IC.rooms, 'rooms_empty_title', 'rooms_empty_body', 'rooms', 'add_room');
   } else if (!indexed.length) {
-    leftHtml = `<div class="card empty muted">No rooms match the selected hotel / elder-friendly filter.</div>`;
+    leftHtml = `<div class="card empty muted">No rooms match the selected filters.</div>`;
   } else {
     leftHtml = `<div class="room-cards">` + indexed.map(({ r, idx }) => {
       const occ = roomOccupants(r);
@@ -2426,13 +2485,21 @@ function renderRooms() {
   }
 
   const queue = [...needRoomList, ...unsetOutstation];
+  const assignedList = allG.filter(r => r.roomAssigned).sort((a, b) => (a.g.room || '').localeCompare(b.g.room || '') || a.g.name.localeCompare(b.g.name));
+  const queuePax = queue.reduce((s, gr) => s + Number(gr.g.count || 1), 0);
+  const assignedPax = assignedList.reduce((s, gr) => s + Number(gr.g.count || 1), 0);
+  const sideList = roomGuestTab === 'assigned' ? assignedList : queue;
   const rightHtml = `<div class="unassigned-box">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-      <h3 style="margin:0;font-size:17px">Unassigned Guests</h3>
-      <span class="pill ${needRoomList.length ? 'p-red' : 'p-grey'}">${queue.reduce((s, gr) => s + Number(gr.g.count || 1), 0)} pax</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+      <div class="seg" style="width:100%">
+        <button style="flex:1" class="${roomGuestTab === 'unassigned' ? 'on' : ''}" data-rgtab="unassigned">Unassigned (${queuePax})</button>
+        <button style="flex:1" class="${roomGuestTab === 'assigned' ? 'on' : ''}" data-rgtab="assigned">Assigned (${assignedPax})</button>
+      </div>
     </div>
-    <div class="muted" style="font-size:12px;margin-bottom:10px">${needRoomList.length ? `${needRoomList.length} marked Needs Room` : 'Outstation guests without a room yet'} · Elders (60+) shown first.</div>
-    ${queue.length ? queue.map(gr => `<div class="ua-row">
+    <div class="muted" style="font-size:12px;margin-bottom:10px">${roomGuestTab === 'assigned'
+      ? `${assignedList.length} guest(s) with rooms assigned — change or unassign anytime.`
+      : `${needRoomList.length ? `${needRoomList.length} marked Needs Room` : 'Outstation guests without a room yet'} · Elders (60+) shown first.`}</div>
+    ${sideList.length ? sideList.map(gr => `<div class="ua-row">
       <div style="flex:1;min-width:0">
         <div style="font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-gedit="${esc(gr.gid)}">${esc(gr.g.name)}${gr.g.count > 1 ? ` <span class="muted">×${gr.g.count}</span>` : ''}</div>
         <div class="muted" style="font-size:11.5px;display:flex;gap:5px;align-items:center;flex-wrap:wrap">
@@ -2441,12 +2508,13 @@ function renderRooms() {
         </div>
       </div>
       <div style="flex:none;max-width:142px">${stayRoomSelectHTML(gr, 'style="max-width:142px"')}</div>
-    </div>`).join('') : `<div class="muted" style="padding:16px 0;text-align:center">All outstation guests have rooms or own stay set!</div>`}
+    </div>`).join('') : `<div class="muted" style="padding:16px 0;text-align:center">${roomGuestTab === 'assigned' ? 'No guests assigned to a room yet.' : 'All outstation guests have rooms or own stay set!'}</div>`}
   </div>`;
 
   h += `<div class="rooms-layout"><div>${leftHtml}</div>${rightHtml}</div>`;
   $('#sec-rooms').innerHTML = h;
   if ($('#roomHotelDD')) $('#roomHotelDD').onchange = e => { roomHotel = e.target.value; renderRooms(); };
+  if ($('#roomOccDD')) $('#roomOccDD').onchange = e => { roomOcc = e.target.value; renderRooms(); };
 }
 
 // ---------- 5. Catering (Meals from unified Events tab · Type = Meal) ----------
@@ -2729,12 +2797,30 @@ function renderNotes() {
 }
 
 // ---------- 11. Guests (Single Source of Truth · Inline Edit · SVG Donut · View Switcher) ----------
+function shortSeatTag(pnr) {
+  const s = String(pnr || '').trim();
+  if (!s) return '';
+  const dot = s.lastIndexOf('·');
+  if (dot !== -1) {
+    const tail = s.slice(dot + 1).trim();
+    if (tail) return tail;
+  }
+  const m = /\b(\d{10})\b/.exec(s);
+  if (m) return 'PNR ' + m[1].slice(-4);
+  return s.length > 14 ? s.slice(0, 13) + '…' : s;
+}
+
 function guestRows() {
   return (D.guests || []).map(g => {
     const mode = modeKey(g.onwardMode || 'Own');
     const retMode = g.returnMode ? modeKey(g.returnMode) : '';
     const ageNum = /^\d+$/.test(String(g.age || '').trim()) ? Number(g.age) : null;
     const companions = /\+\s*\d+/.test(g.name || '');
+    const onwardBooked = !!String(g.onwardPnr || '').trim();
+    const returnBooked = !!String(g.returnPnr || '').trim();
+    const travelBooked = onwardBooked || returnBooked;
+    const roomAssigned = !!(String(g.room || '').trim() || g.stay === 'Room Assigned');
+    const anyBooked = travelBooked || roomAssigned;
     const missList = [];
     if ((mode === 'train' || retMode === 'train') && !g.age) missList.push(t('col_age'));
     if ((mode === 'train' || retMode === 'train') && !g.gender) missList.push(t('col_gender'));
@@ -2742,6 +2828,9 @@ function guestRows() {
     if (!g.onwardDate && mode !== 'local' && mode !== 'own') missList.push(t('col_date'));
     return {
       gid: g.id, g, mode, retMode, ageNum, companions,
+      onwardBooked, returnBooked, travelBooked, roomAssigned, anyBooked,
+      seatTag: shortSeatTag(g.onwardPnr),
+      retSeatTag: shortSeatTag(g.returnPnr),
       elder: ageNum !== null && ageNum >= 60,
       multi: Number(g.count || 1) > 1 || companions,
       missing: missList.length > 0, missList,
@@ -2758,6 +2847,15 @@ function filteredGuests() {
     if (gSide !== 'all' && (r.g.side || 'Unset') !== gSide) return false;
     if (gPrio !== 'all' && (r.g.priority || 'Unset') !== gPrio) return false;
     if (gStay !== 'all' && (r.g.stay || 'Unset') !== gStay) return false;
+    if (gBooked === 'any' && !r.anyBooked) return false;
+    if (gBooked === 'none' && r.anyBooked) return false;
+    if (gBooked === 'travel' && !r.travelBooked) return false;
+    if (gBooked === 'onward_booked' && !r.onwardBooked) return false;
+    if (gBooked === 'onward_unbooked' && (r.onwardBooked || !ORGANISED_MODES.has(r.mode))) return false;
+    if (gBooked === 'return_booked' && !r.returnBooked) return false;
+    if (gBooked === 'room' && !r.roomAssigned) return false;
+    if (gBooked === 'room_unassigned' && (r.roomAssigned || r.mode === 'local' || r.g.stay === 'Own Stay' || r.g.stay === 'Not Staying')) return false;
+    if (gBooked === 'both' && !(r.travelBooked && r.roomAssigned)) return false;
     if (gQuick === 'missing' && !r.missing) return false;
     if (gQuick === 'elders' && !r.elder) return false;
     if (gQuick === 'multi' && !r.multi) return false;
@@ -2790,7 +2888,19 @@ function renderGuests() {
   const modes = [...new Set(all.map(r => r.mode))].sort((a, b) => (MODE_ORDER[a] ?? 9) - (MODE_ORDER[b] ?? 9));
   const cities = [...new Set(all.map(r => r.g.from || '').filter(Boolean))].sort();
   const dates = [...new Set(all.map(r => r.g.onwardDate || 'none'))].sort((a, b) => cmpDate(a === 'none' ? '' : a, b === 'none' ? '' : b));
-  const activeCount = [gMode !== 'all', gCity !== 'all', gDate !== 'all', gSide !== 'all', gPrio !== 'all', gStay !== 'all', gQuick !== 'all', !!guestQuery.trim()].filter(Boolean).length;
+  const sumH = fn => all.filter(fn).reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const bkCounts = {
+    any: sumH(r => r.anyBooked),
+    none: sumH(r => !r.anyBooked),
+    travel: sumH(r => r.travelBooked),
+    onward_booked: sumH(r => r.onwardBooked),
+    onward_unbooked: sumH(r => !r.onwardBooked && ORGANISED_MODES.has(r.mode)),
+    return_booked: sumH(r => r.returnBooked),
+    room: sumH(r => r.roomAssigned),
+    room_unassigned: sumH(r => !r.roomAssigned && r.mode !== 'local' && r.g.stay !== 'Own Stay' && r.g.stay !== 'Not Staying'),
+    both: sumH(r => r.travelBooked && r.roomAssigned),
+  };
+  const activeCount = [gBooked !== 'all', gMode !== 'all', gCity !== 'all', gDate !== 'all', gSide !== 'all', gPrio !== 'all', gStay !== 'all', gQuick !== 'all', !!guestQuery.trim()].filter(Boolean).length;
 
   let h = secHead('sub_guests', 'guest', 'add_guest') + `<div id="g-agg"></div>
   <div class="toolbar">
@@ -2804,6 +2914,18 @@ function renderGuests() {
       ${DEVICE === 'mobile' ? `<button class="btn ghost sm" data-gfopen="1">${IC.sliders}<span>${t('filters')}${activeCount ? ` (${activeCount})` : ''}</span></button>` : ''}
     </div>
     <div class="dd-bar" style="${gFiltersOpen ? '' : 'display:none'}">
+      <select class="dd ${gBooked !== 'all' ? 'active' : ''}" data-gdd="booked">
+        <option value="all">${t('g_filter_booked')}: ${t('all')}</option>
+        <option value="any" ${gBooked === 'any' ? 'selected' : ''}>${t('g_booked_any')} (${bkCounts.any})</option>
+        <option value="none" ${gBooked === 'none' ? 'selected' : ''}>${t('g_booked_none')} (${bkCounts.none})</option>
+        <option value="travel" ${gBooked === 'travel' ? 'selected' : ''}>${t('g_booked_travel')} (${bkCounts.travel})</option>
+        <option value="onward_booked" ${gBooked === 'onward_booked' ? 'selected' : ''}>${t('g_booked_onward')} (${bkCounts.onward_booked})</option>
+        <option value="onward_unbooked" ${gBooked === 'onward_unbooked' ? 'selected' : ''}>${t('g_unbooked_onward')} (${bkCounts.onward_unbooked})</option>
+        <option value="return_booked" ${gBooked === 'return_booked' ? 'selected' : ''}>${t('g_booked_return')} (${bkCounts.return_booked})</option>
+        <option value="room" ${gBooked === 'room' ? 'selected' : ''}>${t('g_booked_room')} (${bkCounts.room})</option>
+        <option value="room_unassigned" ${gBooked === 'room_unassigned' ? 'selected' : ''}>${t('g_unassigned_room')} (${bkCounts.room_unassigned})</option>
+        <option value="both" ${gBooked === 'both' ? 'selected' : ''}>${t('g_booked_both')} (${bkCounts.both})</option>
+      </select>
       <select class="dd ${gMode !== 'all' ? 'active' : ''}" data-gdd="mode">
         <option value="all">${t('g_filter_mode')}: ${t('all')}</option>
         ${modes.map(m => `<option value="${m}" ${gMode === m ? 'selected' : ''}>${modeName(m)}</option>`).join('')}
@@ -2836,7 +2958,7 @@ function renderGuests() {
         <option value="checked" ${gQuick === 'checked' ? 'selected' : ''}>${t('g_only_checked')}</option>
       </select>
       ${gView === 'grouped' ? `<select class="dd active" data-gdd="group">
-        ${[['date','g_grp_date'],['mode','g_grp_mode'],['stay','g_grp_stay'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['return','g_grp_return'],['status','g_grp_status']]
+        ${[['date','g_grp_date'],['booked','g_grp_booked'],['mode','g_grp_mode'],['stay','g_grp_stay'],['city','g_grp_city'],['prio','g_grp_prio'],['side','g_grp_side'],['return','g_grp_return'],['status','g_grp_status']]
           .map(([k, lbl]) => `<option value="${k}" ${gGroupBy === k ? 'selected' : ''}>${t(lbl)}</option>`).join('')}
       </select>` : ''}
       ${activeCount ? `<button class="btn ghost sm" data-greset="1" style="margin-left:auto">${t('g_reset')}</button>` : ''}
@@ -2849,7 +2971,7 @@ function renderGuests() {
   $('#gq').addEventListener('input', e => { guestQuery = e.target.value; updateGuests(); });
   document.querySelectorAll('[data-gdd]').forEach(sel => sel.addEventListener('change', e => {
     const k = sel.dataset.gdd, v = e.target.value;
-    if (k === 'mode') gMode = v; else if (k === 'city') gCity = v; else if (k === 'date') gDate = v;
+    if (k === 'booked') gBooked = v; else if (k === 'mode') gMode = v; else if (k === 'city') gCity = v; else if (k === 'date') gDate = v;
     else if (k === 'side') gSide = v; else if (k === 'prio') gPrio = v; else if (k === 'stay') gStay = v; else if (k === 'quick') gQuick = v;
     else if (k === 'group') gGroupBy = v;
     renderGuests();
@@ -2870,7 +2992,11 @@ function guestListHTML(rows, forceCards = false) {
           <input type="checkbox" style="width:17px;height:17px;margin-top:4px;accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}>
           <span class="avatar">${esc(initials(r.g.name))}</span>
           <div style="flex:1;min-width:0">
-            <div style="font-weight:700">${esc(r.g.name)}</div>
+            <div style="font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+              <span>${esc(r.g.name)}</span>
+              ${r.onwardBooked ? `<span class="pill p-green" style="font-size:10px;padding:1px 6px" title="${esc(r.g.onwardPnr)}">✓ ${esc(r.seatTag)}</span>` : ''}
+              ${r.returnBooked ? `<span class="pill p-green" style="font-size:10px;padding:1px 6px" title="${esc(r.g.returnPnr)}">↩✓ ${esc(r.retSeatTag)}</span>` : ''}
+            </div>
             <div class="muted" style="font-size:12px">${[city(r.g.from), r.g.onwardDate ? fmtDate(r.g.onwardDate, true) : (r.mode === 'local' ? 'Local' : t('date_unset')), r.g.relation, retHint].filter(Boolean).map(esc).join(' · ')}</div>
           </div>
           <span class="pill p-gold">×${r.g.count}</span>
@@ -2909,7 +3035,7 @@ function guestListHTML(rows, forceCards = false) {
     const retHint = r.retMode ? `↩ ${modeName(r.retMode)}` : '';
     h += `<tr class="g-row ${isChk ? 'checked' : ''}" data-ginspect="${esc(r.gid)}">
       <td><input type="checkbox" style="accent-color:var(--wine)" data-gsel="${esc(r.gid)}" ${isSel ? 'checked' : ''}></td>
-      <td><div class="name-cell"><span class="avatar">${esc(initials(r.g.name))}</span><div><b>${esc(r.g.name)}</b><div class="muted" style="font-size:11.5px">${[city(r.g.from), r.g.relation, r.g.room && 'Rm ' + r.g.room, retHint].filter(Boolean).map(esc).join(' · ')}</div></div></div></td>
+      <td><div class="name-cell"><span class="avatar">${esc(initials(r.g.name))}</span><div><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><b>${esc(r.g.name)}</b>${r.onwardBooked ? `<span class="pill p-green" style="font-size:10px;padding:1px 6px" title="${esc(r.g.onwardPnr)}">✓ ${esc(r.seatTag)}</span>` : ''}${r.returnBooked ? `<span class="pill p-green" style="font-size:10px;padding:1px 6px" title="${esc(r.g.returnPnr)}">↩✓ ${esc(r.retSeatTag)}</span>` : ''}</div><div class="muted" style="font-size:11.5px">${[city(r.g.from), r.g.relation, r.g.room && 'Rm ' + r.g.room, retHint].filter(Boolean).map(esc).join(' · ')}</div></div></div></td>
       <td>${inlineSelect(prioCls(r.g.priority), `data-gsel-f="priority" data-gid="${esc(r.gid)}"`, PRIO_OPTS, r.g.priority || '')}</td>
       <td>${inlineSelect(r.g.side ? 'p-wine' : 'p-grey', `data-gsel-f="side" data-gid="${esc(r.gid)}"`, SIDE_OPTS, r.g.side || '')}</td>
       <td class="num"><b>${r.g.count}</b></td>
@@ -2932,6 +3058,8 @@ function updateGuests() {
   const readyPct = rows.length ? Math.round((readyEntries / rows.length) * 100) : 0;
   const vipHeads = rows.filter(r => r.g.priority === 'VIP' || r.g.priority === 'Close Family').reduce((s, r) => s + Number(r.g.count || 1), 0);
   const needRoomHeads = rows.filter(r => r.g.stay === 'Needs Room').reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const bookedTravelHeads = rows.filter(r => r.travelBooked).reduce((s, r) => s + Number(r.g.count || 1), 0);
+  const assignedRoomHeads = rows.filter(r => r.roomAssigned).reduce((s, r) => s + Number(r.g.count || 1), 0);
   const checkedHeads = rows.filter(r => gChecked.has(r.gid)).reduce((s, r) => s + Number(r.g.count || 1), 0);
   const ages = rows.map(r => r.ageNum).filter(a => a !== null);
   const avgAge = ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : null;
@@ -2957,6 +3085,8 @@ function updateGuests() {
     <div class="card" style="margin:0"><div class="card-title"><h3>${t('g_by_city')}</h3><span class="pill ${readyPct === 100 ? 'p-green' : 'p-amber'}">${readyPct}% ${t('g_status_ready')}</span></div>
       ${cityBars}
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)">
+        <span>${t('g_tickets_booked')}: <b style="color:var(--green)">${bookedTravelHeads}</b></span>
+        <span>${t('g_rooms_assigned')}: <b style="color:var(--green)">${assignedRoomHeads}</b></span>
         <span>${t('g_vip_count')}: <b style="color:var(--ink)">${vipHeads}</b></span>
         <span>${t('g_needs_room')}: <b style="color:${needRoomHeads ? 'var(--red)' : 'var(--ink)'}">${needRoomHeads}</b></span>
         <span>${t('g_checked')}: <b style="color:var(--green)">${checkedHeads}/${shownHeads}</b></span>
@@ -2981,12 +3111,18 @@ function updateGuests() {
     return;
   }
 
-  const grpKey = r => gGroupBy === 'date' ? (r.g.onwardDate || 'none') : gGroupBy === 'mode' ? r.mode : gGroupBy === 'stay' ? (r.g.stay || 'Unset') : gGroupBy === 'city' ? (r.g.from || 'Other') : gGroupBy === 'return' ? (r.retMode || 'none') : gGroupBy === 'prio' ? (r.g.priority || 'Unset') : gGroupBy === 'side' ? (r.g.side || 'Unset') : (r.missing ? 'missing' : 'ready');
-  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k)) : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'return' ? (k === 'none' ? 'Not Planned' : `Return · ${modeName(k)}`) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side' || gGroupBy === 'stay') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
+  const BOOKED_ORDER = { both:0, travel:1, room:2, none:3 };
+  const grpKey = r => gGroupBy === 'date' ? (r.g.onwardDate || 'none')
+    : gGroupBy === 'booked' ? (r.travelBooked && r.roomAssigned ? 'both' : r.travelBooked ? 'travel' : r.roomAssigned ? 'room' : 'none')
+    : gGroupBy === 'mode' ? r.mode : gGroupBy === 'stay' ? (r.g.stay || 'Unset') : gGroupBy === 'city' ? (r.g.from || 'Other') : gGroupBy === 'return' ? (r.retMode || 'none') : gGroupBy === 'prio' ? (r.g.priority || 'Unset') : gGroupBy === 'side' ? (r.g.side || 'Unset') : (r.missing ? 'missing' : 'ready');
+  const grpLabel = k => gGroupBy === 'date' ? (k === 'none' ? t('date_unset') : fmtDate(k))
+    : gGroupBy === 'booked' ? (k === 'both' ? t('g_booked_both') : k === 'travel' ? t('g_booked_travel') : k === 'room' ? t('g_booked_room') : t('g_booked_none'))
+    : gGroupBy === 'mode' ? modeName(k) : gGroupBy === 'return' ? (k === 'none' ? 'Not Planned' : `Return · ${modeName(k)}`) : gGroupBy === 'city' ? city(k) : (gGroupBy === 'prio' || gGroupBy === 'side' || gGroupBy === 'stay') ? (k === 'Unset' ? t('g_unset') : k) : gGroupBy === 'status' ? (k === 'missing' ? t('g_status_missing') : t('g_status_ready')) : k;
   const groups = new Map();
   for (const r of rows) { const k = grpKey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   const entries = [...groups.entries()].sort((a, b) =>
     gGroupBy === 'date' ? cmpDate(a[0] === 'none' ? '' : a[0], b[0] === 'none' ? '' : b[0]) :
+    gGroupBy === 'booked' ? (BOOKED_ORDER[a[0]] ?? 9) - (BOOKED_ORDER[b[0]] ?? 9) :
     gGroupBy === 'prio' ? (PRIO_ORDER[a[0]] ?? 9) - (PRIO_ORDER[b[0]] ?? 9) :
     b[1].reduce((s, r) => s + Number(r.g.count || 1), 0) - a[1].reduce((s, r) => s + Number(r.g.count || 1), 0));
 
@@ -3045,13 +3181,13 @@ function renderChecks() {
 function runFix(fixKey) {
   const go = sec => { current = sec; localStorage.setItem('wp_tab', sec); renderNav(); window.scrollTo(0, 0); };
   if (fixKey === 'fix_train_missing') {
-    gMode = 'train'; gQuick = 'missing'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; guestQuery = '';
+    gMode = 'train'; gQuick = 'missing'; gBooked = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; guestQuery = '';
     go('guests'); renderGuests();
   } else if (fixKey === 'fix_multi') {
-    gMode = 'all'; gQuick = 'multi'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; guestQuery = '';
+    gMode = 'all'; gQuick = 'multi'; gBooked = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; guestQuery = '';
     go('guests'); renderGuests();
   } else if (fixKey === 'fix_copy_return') {
-    travelDir = 'return'; travelFilter = 'all';
+    travelDir = 'return'; travelFilter = 'all'; travelBooked = 'all';
     go('travel'); renderTravel(); openCopyReturnDrawer();
   } else if (fixKey === 'go_rooms') go('rooms');
   else if (fixKey === 'go_travel') go('travel');
@@ -3077,15 +3213,17 @@ function renderCmdResults(rawQ) {
   const push = item => { if (out.length < 24) out.push(item); };
 
   if (!q) {
+    const bkCount = guestRows().filter(r => r.anyBooked).reduce((s, r) => s + Number(r.g.count || 1), 0);
+    push({ ic: IC.guests, title: 'Show Booked / Assigned Guests', sub: `${bkCount} pax with ticket PNR or room assigned`, tag: 'Filter', fn: () => { gBooked = 'any'; gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; gQuick = 'all'; guestQuery = ''; current = 'guests'; localStorage.setItem('wp_tab', 'guests'); renderNav(); renderGuests(); window.scrollTo(0, 0); } });
     push({ ic: IC.plus, title: 'Add Guest', sub: 'Open Master Guest Directory drawer', tag: 'Action', fn: () => openGuestDrawer(null, 'onward') });
     push({ ic: IC.rooms, title: 'Add Madurai Room', sub: 'Add hotel or mandapam room to allocation board', tag: 'Action', fn: () => openModuleModal('rooms', null) });
-    push({ ic: IC.copy, title: 'Plan Return Travel (Bulk)', sub: 'Set return mode & date for outstation guests', tag: 'Travel', fn: () => { current = 'travel'; travelDir = 'return'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); openCopyReturnDrawer(); } });
+    push({ ic: IC.copy, title: 'Plan Return Travel (Bulk)', sub: 'Set return mode & date for outstation guests', tag: 'Travel', fn: () => { current = 'travel'; travelDir = 'return'; travelBooked = 'all'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); openCopyReturnDrawer(); } });
     push({ ic: IC.checks, title: 'Review Actionable Checks', sub: `${computeIssues().filter(i => i.sev === 'high').length} urgent items`, tag: 'Checks', fn: () => { current = 'checks'; localStorage.setItem('wp_tab', 'checks'); renderNav(); window.scrollTo(0, 0); } });
     if (isLiveSync()) push({ ic: IC.globe, title: 'Pull Latest from Google Sheet', sub: 'Refresh all tabs live', tag: 'Sync', fn: () => pullFromSheet() });
   } else {
     for (const r of guestRows()) {
       const hay = `${r.g.id} ${r.g.name} ${r.g.relation} ${r.g.side} ${r.g.room} ${r.g.onwardPnr} ${r.g.returnPnr} ${r.g.from} ${r.g.notes}`.toLowerCase();
-      if (hay.includes(q)) push({ ic: IC.guests, title: r.g.name, sub: `${modeName(r.mode)} · ${city(r.g.from)}${r.g.room ? ' · ' + r.g.room : ''}`, tag: 'Guest', fn: () => { current = 'guests'; localStorage.setItem('wp_tab', 'guests'); renderNav(); openGuestDrawer(r.gid); } });
+      if (hay.includes(q)) push({ ic: IC.guests, title: r.g.name, sub: `${modeName(r.mode)} · ${city(r.g.from)}${r.onwardBooked ? ' · ✓ ' + r.seatTag : ''}${r.g.room ? ' · ' + r.g.room : ''}`, tag: 'Guest', fn: () => { current = 'guests'; localStorage.setItem('wp_tab', 'guests'); renderNav(); openGuestDrawer(r.gid); } });
     }
     (D.rooms || []).forEach((r, idx) => {
       const occ = roomOccupants(r);
@@ -3218,7 +3356,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-more]')) { openMoreSheet(); return; }
   if (e.target.closest('[data-gfopen]')) { gFiltersOpen = !gFiltersOpen; renderGuests(); return; }
   const jd = e.target.closest('[data-jumpdate]');
-  if (jd) { travelDir = 'onward'; travelFilter = jd.dataset.jumpdate; current = 'travel'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); window.scrollTo(0, 0); return; }
+  if (jd) { travelDir = 'onward'; travelFilter = jd.dataset.jumpdate; travelBooked = 'all'; current = 'travel'; localStorage.setItem('wp_tab', 'travel'); renderNav(); renderTravel(); window.scrollTo(0, 0); return; }
   const nav = e.target.closest('[data-nav],[data-go]');
   if (nav) {
     if (nav.dataset.closemodal) closeModal();
@@ -3293,8 +3431,10 @@ document.addEventListener('click', e => {
 
   // Section interactions
   const td = e.target.closest('[data-tdir]');
-  if (td) { travelDir = td.dataset.tdir; travelFilter = 'all'; renderTravel(); return; }
+  if (td) { travelDir = td.dataset.tdir; travelFilter = 'all'; travelBooked = 'all'; renderTravel(); return; }
   if (e.target.closest('[data-relder]')) { roomElderOnly = !roomElderOnly; renderRooms(); return; }
+  const rgt = e.target.closest('[data-rgtab]');
+  if (rgt) { roomGuestTab = rgt.dataset.rgtab; renderRooms(); return; }
   const npin = e.target.closest('[data-npin]');
   if (npin) { const idx = Number(npin.dataset.npin); D.notes[idx].pinned = !D.notes[idx].pinned; commitEdit(D.notes[idx].pinned ? 'Pinned' : 'Unpinned', { module: 'notes', items: D.notes }); return; }
   const nsh = e.target.closest('[data-nshare]');
@@ -3305,7 +3445,7 @@ document.addEventListener('click', e => {
   if (gv) { gView = gv.dataset.gview; renderGuests(); return; }
   const glm = e.target.closest('[data-glegmode]');
   if (glm) { gMode = gMode === glm.dataset.glegmode ? 'all' : glm.dataset.glegmode; renderGuests(); return; }
-  if (e.target.closest('[data-greset]')) { gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; gQuick = 'all'; guestQuery = ''; renderGuests(); return; }
+  if (e.target.closest('[data-greset]')) { gBooked = 'all'; gMode = 'all'; gCity = 'all'; gDate = 'all'; gSide = 'all'; gPrio = 'all'; gStay = 'all'; gQuick = 'all'; guestQuery = ''; renderGuests(); return; }
   const gs = e.target.closest('[data-gsort]');
   if (gs) { const k = gs.dataset.gsort; if (gSortKey === k) gSortDir *= -1; else { gSortKey = k; gSortDir = 1; } updateGuests(); return; }
   const gchk = e.target.closest('[data-gchk]');
